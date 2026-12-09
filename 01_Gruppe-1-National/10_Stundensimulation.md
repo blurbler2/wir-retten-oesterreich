@@ -83,6 +83,8 @@ abgeschaltet. 3 GW, 24 GWh Tagespuffer, 90 % Effizienz.
 | Max. Lastabwurf (GW) | 9,33 | 9,33 | 9,33 | 9,33 |
 | DR-Entlastung (TWh) | 0,00 | 0,15 | 0,34 | 0,15 |
 
+![Demand-Response-Vergleich](../03_Modell/abbildungen/dr_vergleich.png)
+
 **Befund:** DR verschiebt **0,15–0,34 TWh**, senkt den Lastabwurf aber kaum
 (3,39 → 3,37). Der Grund ist physikalisch: In einer Dunkelflaute gibt es
 keinen Überschuss, den man verschieben könnte. DR ist ein

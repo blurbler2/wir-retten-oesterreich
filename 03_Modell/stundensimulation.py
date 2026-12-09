@@ -401,6 +401,7 @@ def main() -> None:
         "L 9 GW + 3 TWh H2 + DR": Params(import_cap_gw=9.0, h2_twh=3.0,
                                           dr_gw=3.0, dr_gwh=24.0),
         "N 9 GW + DR 100 GWh": Params(import_cap_gw=9.0, dr_gw=3.0, dr_gwh=100.0),
+        "B2 2 GW + DR": Params(import_cap_gw=2.0, dr_gw=3.0, dr_gwh=24.0),
     }
     # Stress: 14 Tage Dunkelflaute (Wind/PV 10 %), Kälte +15 %, Import 2 GW
     stress = p.copy()
@@ -463,17 +464,22 @@ def make_charts(results: dict[str, pd.DataFrame]) -> None:
     i = int(s_res.rolling(14 * 24).sum().idxmax())
     w = d.iloc[max(0, i - 14 * 24 + 1):i + 1]
     fig, ax = plt.subplots(figsize=(11, 4.6))
-    ax.stackplot(w["time"], w["wind"], w["pv"], w["hydro_ror"], w["bio"],
-                 labels=["Wind", "PV", "Laufwasser", "Biomasse/Abfall/Gas"],
-                 colors=["#2f6f9f", "#c9a227", "#7fb3c8", "#5c8a3c"], alpha=0.9)
-    ax.plot(w["time"], w["demand"], color="#222222", lw=1.8, label="Last")
-    ax.plot(w["time"], w["import"], color="#c0504d", lw=1.2, label="Import")
-    ax.fill_between(w["time"], w["demand"] - w["unmet"], w["demand"],
+    layers = [w["wind"], w["pv"], w["hydro_ror"], w["bio"], w["hydro"],
+              w["battery"], w["h2"], w["dr"], w["import"]]
+    labels = ["Wind", "PV", "Laufwasser", "Biomasse/Abfall/Gas", "Hydro",
+              "Batterie", "H₂", "DR", "Import"]
+    colors = ["#2f6f9f", "#c9a227", "#7fb3c8", "#5c8a3c", "#1b4f72",
+              "#4f9d8a", "#a34d6f", "#b07aa1", "#c0504d"]
+    ax.stackplot(w["time"], *layers, labels=labels, colors=colors, alpha=0.92)
+    supply = sum(layers)
+    ax.fill_between(w["time"], supply, w["demand"], where=w["demand"] > supply,
                     color="#8b0000", alpha=0.55, label="Lastabwurf")
+    ax.plot(w["time"], w["demand"], color="#111111", lw=1.8, label="Last")
+    ax.set_ylim(0, 26)
     ax.set_ylabel("GW")
     ax.set_title(f"Schlimmste 14 Tage: {w['time'].iloc[0]:%d.%m.}–{w['time'].iloc[-1]:%d.%m.%Y} "
                  f"(Szenario A, 9 GW Import)", loc="left", fontsize=11)
-    ax.legend(ncol=3, frameon=False, fontsize=8, loc="upper left")
+    ax.legend(ncol=3, frameon=False, fontsize=7, loc="upper left")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(FIG / "stunden_winter.png", dpi=170)

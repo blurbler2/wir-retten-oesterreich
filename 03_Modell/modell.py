@@ -644,10 +644,14 @@ def make_charts(sens: pd.DataFrame) -> None:
         cost = annual_cost(s)
         capex = cost[cost["Posten"] != "Importe (Betrieb)"]["Jahreskosten Mrd. EUR/a"].sum()
         imports = cost[cost["Posten"] == "Importe (Betrieb)"]["Jahreskosten Mrd. EUR/a"].sum()
-        ax.bar(i, capex, width, color="#2f6f9f",
-               label="Kapitalkosten (annualisiert)" if i == 0 else None)
-        ax.bar(i, imports, width, bottom=capex, color="#c9a227",
-               label="Importe" if i == 0 else None)
+        ax.bar(i, capex, width, color="#2f6f9f")
+        ax.bar(i, imports, width, bottom=capex, color="#c9a227")
+        if capex > 1.5:
+            ax.text(i, capex / 2, "Kapital", color="white", ha="center",
+                    va="center", fontsize=8)
+        if imports > 1.0:
+            ax.text(i, capex + imports / 2, "Importe", color="#3a2a00",
+                    ha="center", va="center", fontsize=8)
         ax.text(i, capex + imports + 0.3, f"{capex+imports:.1f}".replace(".", ","),
                 ha="center", fontsize=10)
     ax.set_xticks([0, 1], ["G1 national", "G2 Europa/Welt"])
@@ -655,7 +659,6 @@ def make_charts(sens: pd.DataFrame) -> None:
     ax.set_ylim(0, 15.5)
     ax.set_title("Jahreskosten 2050: Investitionen + Importe",
                  loc="left", fontsize=11)
-    ax.legend(frameon=False, fontsize=9, loc="upper right")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(FIG / "kosten.svg", transparent=False)

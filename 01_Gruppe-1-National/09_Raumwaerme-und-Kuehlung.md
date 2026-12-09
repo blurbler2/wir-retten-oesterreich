@@ -5,6 +5,8 @@ Wir verbrennen Gas bei 1.900 °C, um einen Raum auf 21 °C zu halten. Das ist,
 als würde man mit einem Hochofen eine Kerze anzünden. Und es ist der größte
 Einzelposten im Gebäudesektor.
 
+![Exergie der Raumwärme](../03_Modell/abbildungen/exergie_raumwaerme.png)
+
 **Aber:** Genau deshalb ist das Potenzial so groß. Kein anderer Sektor hat so
 viele billige, sofort verfügbare Maßnahmen: Hülle, Niedertemperatur,
 Wärmepumpe, Abwärme, Sonne, Geothermie, passive Kühlung.

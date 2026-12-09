@@ -53,6 +53,12 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 **Was es kostet:** 13,8 Mrd. €/a gegen 317 Mrd. € Importe beim Weiter-so.
 <img src="03_Modell/abbildungen/kosten.png" alt="Jahreskosten 2050" width="760">
 
+**Raumwärme ist primitiv:** 86,5 % Exergie rein, 4,9 % raus.
+<img src="03_Modell/abbildungen/exergie_raumwaerme.png" alt="Exergie der Raumwärme" width="760">
+
+**Demand Response ist Peak-Shaving:** 0,15 TWh verschoben, kein Winterersatz.
+<img src="03_Modell/abbildungen/dr_vergleich.png" alt="Demand-Response-Vergleich" width="760">
+
 ---
 
 ## Der rote Faden
@@ -102,6 +108,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   varianten.py                  Biogas-, PV-, Wind- und Nachfragevarianten
   varianten.csv/.md             Ergebnisse der Blindspot-Varianten
   stundensimulation.py          Stundenmodell (ERA5 2024), Dispatch, Stress
+  zusatzgrafiken.py             Exergie- und DR-Grafik
   stunden_ergebnisse.csv/.md    Lastabwurf, Importe, Dunkelflauten
   data/stunden_2024.csv         Wetter-Cache (9 Standorte)
   abbildungen/                  drei Abbildungen (SVG/PNG)
@@ -112,6 +119,9 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 05_Praesentation/
   pitch-gruppe-1.md             10-Minuten-Pitch mit Folienplan
+  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 15-Folien-Präsentation
+  build_deck.py                 erzeugt die PPTX reproduzierbar
+  README.md                     Präsentieren, Export, Timing
   pruefungsfragen.md            30 Fragen mit Kurzantworten
 ```
 
@@ -119,7 +129,9 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 ## Wie man das benutzt
 
-**Für die Präsentation:** `05_Praesentation/pitch-gruppe-1.md` folgen.
+**Für die Präsentation:** `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pptx`
+öffnen — 15 Folien, Sprechernotizen in der Presenter View. Das Skript steht in
+`05_Praesentation/pitch-gruppe-1.md`.
 Jeder Pitch hat 8 Folien, eine Kernaussage pro Folie, eine Zahl pro Folie und einen
 Schlusssatz, der die Verteidigung eröffnet.
 
