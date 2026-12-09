@@ -33,6 +33,28 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 ---
 
+## Abbildungen
+
+**Endenergie 2025 vs. 2050:** Der Stromanteil wächst, Öl und Gas fallen.
+<img src="03_Modell/abbildungen/endenergie.png" alt="Endenergie 2025 und 2050" width="760">
+
+**Der Winter ist das Problem:** 23 TWh Lücke, 13 TWh Überschuss – im Monatsmittel.
+<img src="03_Modell/abbildungen/monatsbilanz.png" alt="Monatsbilanz 2050" width="760">
+
+**Die Stunde ist das Problem:** 9 GW Import decken die Energie, aber nicht die Spitze.
+<img src="03_Modell/abbildungen/stunden_winter.png" alt="Stündliche Bilanz, schlimmste 14 Tage" width="760">
+
+**Speicher sind saisonal:** Hydro und H₂ sind im Dezember leer.
+<img src="03_Modell/abbildungen/stunden_speicher.png" alt="Speicherstände 2024" width="760">
+
+**Wie oft das System importieren muss:** Dauerlinie der Residuallast.
+<img src="03_Modell/abbildungen/stunden_dauerlinie.png" alt="Dauerlinie der Residuallast" width="760">
+
+**Was es kostet:** 13,8 Mrd. €/a gegen 317 Mrd. € Importe beim Weiter-so.
+<img src="03_Modell/abbildungen/kosten.png" alt="Jahreskosten 2050" width="760">
+
+---
+
 ## Der rote Faden
 
 1. **Energie ist keine Erzeugung, sondern Umwandlung.** „Verbrauch“ ist eine Fiktion; wir verschieben Exergie in Anergie. Deshalb ist die erste Frage nicht „Wie erzeugen wir mehr?“, sondern „Wofür brauchen wir Nutzenergie – und geht das effizienter?“ (Negawatt).

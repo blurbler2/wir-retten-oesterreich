@@ -24,6 +24,23 @@ Mengenproblem, sondern ein Leistungs- und Speicherproblem.**
 | Import | 9 GW (Szenario A), 2 GW (B), 0 GW (C) |
 | Dispatch | Must-run → Hydro → Batterie → H₂ → Import → Lastabwurf |
 
+```mermaid
+flowchart LR
+  A[Wind, PV, Laufwasser, Biomasse] --> B[Residuallast]
+  B --> C{Residual > 0?}
+  C -->|ja| D[Speicherhydro]
+  D --> E[Batterie]
+  E --> F[Demand Response]
+  F --> G[H2-Reserve]
+  G --> H[Import]
+  H --> I[Lastabwurf]
+  C -->|nein| J[Überschuss]
+  J --> K[Batterie laden]
+  K --> L[DR laden]
+  L --> M[H2-Elektrolyse]
+  M --> N[Export / Abregelung]
+```
+
 **Datenkritik:** Wetter ist real (ERA5), Last und Wasser sind synthetisch, aber
 auf Jahreswerte kalibriert. Das Modell ist kein Netzmodell: keine Engpässe,
 keine Spannung, keine Intraday-Märkte, keine Nachfrageflexibilität. Es prüft
@@ -90,6 +107,8 @@ begrenzt.
 ![Stündliche Bilanz, schlimmste 14 Tage](../03_Modell/abbildungen/stunden_winter.png)
 
 ![Speicherstände über das Jahr](../03_Modell/abbildungen/stunden_speicher.png)
+
+![Dauerlinie der Residuallast](../03_Modell/abbildungen/stunden_dauerlinie.png)
 
 ---
 

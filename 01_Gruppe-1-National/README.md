@@ -21,6 +21,16 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 
 ---
 
+## Die zwei Bilder, die zählen
+
+**Monatsbilanz:** 23 TWh Winterlücke, 13 TWh Sommerüberschuss.
+![Monatsbilanz](../03_Modell/abbildungen/monatsbilanz.png)
+
+**Stundensimulation:** 9 GW Import reichen nicht; 3,4 TWh Lastabwurf.
+![Stündliche Bilanz](../03_Modell/abbildungen/stunden_winter.png)
+
+---
+
 ## Kennzahlen
 
 | Kennzahl | 2025 | 2050 (G1) | Veränderung |

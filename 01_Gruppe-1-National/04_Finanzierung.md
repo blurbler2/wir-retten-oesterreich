@@ -44,6 +44,8 @@ kommt zusätzlich, ist aber billiger als die Schäden (2 → 10 Mrd. €/a).
   Selbst mit diesen Posten bleibt die Summe unter den **~24 Mrd. €/a**, die
   Importe + Klimaschäden + externe Verkehrskosten heute verursachen.
 
+![Jahreskosten 2050](../03_Modell/abbildungen/kosten.png)
+
 **Statische Amortisation:** 144 Mrd. € / (12,7 − 2,6) Mrd. €/a ≈ **14 Jahre**.
 Das ist eine grobe Kennzahl (ohne Diskontierung, ohne O&M, ohne Preisentwicklung),
 aber sie zeigt: Es ist keine „zusätzliche“ Belastung, sondern eine **Umschichtung

@@ -26,6 +26,8 @@ niemand in der Energiepolitik führt.
    das **Auto** – nicht als Moral, sondern als Infrastruktur, Fläche, Budget
    und Gewohnheit.
 
+![Endenergie 2025 und 2050](../03_Modell/abbildungen/endenergie.png)
+
 ---
 
 ## 2. Diagnose A — Die 78 %: Wärme, Verkehr, Industrie
