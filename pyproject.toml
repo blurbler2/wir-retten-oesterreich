@@ -1,0 +1,17 @@
+[project]
+name = "wir-retten-oesterreich"
+version = "2.2.0"
+description = "Reproduzierbares Energie- und Adäquanzmodell für Österreich 2050"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+  "PyYAML>=6.0",
+  "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["03_Modell"]
+testpaths = ["tests"]
+addopts = "-q"

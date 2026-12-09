@@ -1,0 +1,34 @@
+"""Minimaltests für die flexible Elektrolyse und den Reserve-Standard."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "03_Modell"))
+
+import stundensimulation as sim  # noqa: E402
+
+
+def _run(import_gw: float, reserve_gw: float, h2_twh: float):
+    weather = sim.fetch_weather()
+    profiles = sim.build_profiles(weather)
+    demand = sim.build_demand(profiles)
+    params = sim.Params(import_cap_gw=import_gw, reserve_gw=reserve_gw,
+                        h2_twh=h2_twh)
+    return sim.dispatch(profiles, demand, params)
+
+
+def test_elektrolyse_jahresziel() -> None:
+    d = _run(9.0, 0.0, 1.5)
+    ely = d["ely"].sum() / 1000
+    assert abs(ely - 13.8) <= 0.15, f"Elektrolyse: {ely:.2f} TWh"
+    assert abs((d["demand"].sum() + d["ely"].sum()) / 1000 - 131.2) <= 0.1
+
+
+def test_basis_erfuellt_standard() -> None:
+    d = _run(12.0, 6.0, 3.0)
+    unmet = d["unmet"].sum() / 1000
+    hours = int((d["unmet"] > 1e-6).sum())
+    assert unmet <= 0.01, f"Lastabwurf: {unmet:.3f} TWh"
+    assert hours <= 3, f"LOLE: {hours} h"

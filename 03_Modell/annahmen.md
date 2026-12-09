@@ -1,3 +1,6 @@
+> **Hinweis:** Maßgeblich ist `annahmen.yaml`. Diese Datei ist die
+> lesbare Dokumentation; bei Widerspruch gilt die YAML.
+
 # Modellannahmen
 
 Alle Annahmen, die in `modell.py` stecken – mit Begründung, Quelle und

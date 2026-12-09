@@ -1,0 +1,171 @@
+# Einzige Quelle für Modellzahlen
+# Stand: 2026-12-09 (v2.2)
+# Jede Zahl hat eine Einheit, einen Kontext und – wo sinnvoll – eine Quelle.
+# Modell und Tests lesen ausschließlich diese Datei für Szenario- und
+# Kostenannahmen. Basisdaten 2025/2024 bleiben als Quellenblock erhalten.
+
+meta:
+  version: "2.2"
+  stand: "2026-12-09"
+  quellen:
+    - "BMWET, Energie in Österreich 2026"
+    - "Statistik Austria, Energiebilanz"
+    - "ÖFEIM, Narrative zu Szenarien der Energietransformation, 2026"
+    - "Open-Meteo/ERA5 2024, 9 Standorte"
+
+base_2025:
+  endenergie_twh: 292.81
+  endenergie_pj: 1054.1
+  carrier_share_pct:
+    Öl: 33.2
+    Gas: 17.3
+    Kohle: 1.0
+    Strom: 21.8
+    Fernwärme: 7.0
+    Biomasse: 15.3
+    Brennbare Abfälle: 1.4
+    Umgebungswärme: 3.3
+  sector_pj:
+    Industrie: 284.0
+    Verkehr: 335.8
+    Haushalte: 309.7
+    Dienstleistungen: 99.6
+    Landwirtschaft: 25.1
+  generation_2024_pj:
+    Laufkraft: 119.7
+    Speicherkraft: 44.8
+    Wind: 33.3
+    PV: 29.3
+    Biogen: 16.8
+    Erdgas: 27.1
+    Öl: 2.6
+    Kohlegase: 7.0
+    Brennbare Abfälle: 2.7
+    Kohle: 0.1
+  renewable_el_2024_gwh:
+    Wasserkraft: 43545
+    Wind: 8530
+    PV: 8143
+    Feste biogene Energien: 3615
+    Sonstige biogene Energien: 994
+  el_consumption_2024_twh: 72.0
+  emissions_factors_t_per_mwh:
+    Öl: 0.26
+    Gas: 0.20
+    Kohle: 0.34
+    Brennbare Abfälle: 0.20
+
+scenarios:
+  G1:
+    name: "Gruppe 1 — Der nationale Ansatz"
+    short: "G1"
+    final:
+      Industrie: {Strom: 34.0, H2: 7.0, Biomasse: 9.0, Gas: 3.0, Brennbare Abfälle: 1.0, Fernwärme: 1.0}
+      Verkehr: {Strom: 30.0, H2: 4.0, E-Fuels: 3.0, Biomasse: 1.0}
+      Haushalte: {Strom: 28.0, Fernwärme: 7.0, Biomasse: 4.0, Gas: 1.0}
+      Dienstleistungen: {Strom: 13.5, Fernwärme: 3.5, Biomasse: 1.0}
+      Landwirtschaft: {Strom: 5.0, Öl: 1.5}
+    ambient_heat: 22.0
+    generation: {Wasserkraft: 48.0, Wind: 28.0, PV: 38.0, Biomasse: 5.0, Abfälle: 1.0, Gas-CHP: 1.0}
+    h2_demand: 11.0
+    h2_domestic: 9.0
+    el_import: 14.0
+    battery_gwh: 40.0
+    battery_gw: 10.0
+    renovation_bn: 55.0
+    heatpump_bn: 14.0
+    grid_bn: 16.0
+    other_bn: 8.0
+    ccs_mt: 0.0
+    note: "Maximale heimische Wertschöpfung; Restimporte über Kuppelkapazität, Reserve inländisch."
+  G2:
+    name: "Gruppe 2 — Europa und die Welt"
+    short: "G2"
+    final:
+      Industrie: {Strom: 30.0, H2: 14.0, Biomasse: 8.0, Gas: 5.0, Brennbare Abfälle: 2.0, Fernwärme: 1.0}
+      Verkehr: {Strom: 28.0, H2: 4.0, E-Fuels: 5.0, Biomasse: 1.0, Gas: 2.0}
+      Haushalte: {Strom: 27.0, Fernwärme: 8.0, Biomasse: 5.0, Gas: 2.0}
+      Dienstleistungen: {Strom: 13.0, Fernwärme: 4.0, Biomasse: 1.0, Gas: 1.0}
+      Landwirtschaft: {Strom: 4.5, Öl: 2.0}
+    ambient_heat: 20.0
+    generation: {Wasserkraft: 48.0, Wind: 24.0, PV: 32.0, Biomasse: 5.0, Abfälle: 1.0, H2-CHP: 3.0}
+    h2_demand: 20.0
+    h2_domestic: 11.0
+    el_import: 12.0
+    battery_gwh: 30.0
+    battery_gw: 8.0
+    renovation_bn: 45.0
+    heatpump_bn: 12.0
+    grid_bn: 12.0
+    other_bn: 9.0
+    ccs_mt: 1.5
+    note: "Arbeitsteilung: Strom aus der Region, Moleküle aus Europa/Welt."
+
+cost:
+  PV: {capex_eur_per_kw: 700000, hours: 1050, life: 30, om: 0.015}
+  Wind: {capex_eur_per_kw: 1500000, hours: 2300, life: 25, om: 0.020}
+  Wasserkraft: {capex_eur_per_kw: 3000000, hours: 3400, life: 50, om: 0.010}
+  Biomasse: {capex_eur_per_kw: 2500000, hours: 5000, life: 25, om: 0.030}
+  Batterie: {capex_eur_per_kwh: 320, hours: null, life: 15, om: 0.010}
+  Elektrolyse: {capex_eur_per_kw: 900000, hours: 3500, life: 20, om: 0.020}
+  sammelposten_life: 25
+
+prices_eur_per_mwh:
+  Stromimport: 90.0
+  H2-Import: 120.0
+  E-Fuels: 220.0
+  Gas: 45.0
+  Öl: 90.0
+  CO2: 150.0
+
+base_generation_twh:
+  Wasserkraft: 43.5
+  Wind: 8.5
+  PV: 8.1
+  Biomasse: 4.6
+
+technical:
+  wacc: 0.05
+  el_loss: 0.055
+  electrolysis_eff: 0.65
+  h2_ccgt_eff: 0.55
+  winter_gap_months_twh:
+    jan: 6.5
+    feb: 5.1
+    mar: 2.3
+    nov: 2.5
+    dec: 6.5
+  winter_gap_total_twh: 23.0
+
+profiles:
+  demand: [1.28, 1.20, 1.08, 0.94, 0.84, 0.78, 0.78, 0.78, 0.84, 0.94, 1.08, 1.26]
+  hydro_ror: [0.72, 0.72, 0.82, 1.00, 1.20, 1.35, 1.32, 1.18, 1.02, 0.88, 0.78, 0.72]
+  wind: [1.38, 1.32, 1.20, 1.00, 0.84, 0.68, 0.62, 0.68, 0.86, 1.02, 1.18, 1.32]
+  pv: [0.30, 0.52, 0.92, 1.28, 1.56, 1.62, 1.60, 1.44, 1.12, 0.78, 0.42, 0.28]
+
+hourly:
+  fixed_demand_twh: 117.4
+  electrolysis_twh: 13.8
+  electrolysis_gw: 3.9
+  electrolysis_eff: 0.65
+  ely_grid_threshold_gw: 2.0
+  pv_twh: 38.0
+  pv_gw: 36.2
+  wind_twh: 28.0
+  wind_gw: 12.2
+  hydro_twh: 48.0
+  bio_twh: 7.0
+  battery_gwh: 40.0
+  battery_gw: 10.0
+  battery_eff: 0.92
+  hydro_res_twh: 3.0
+  hydro_max_gw: 6.0
+  h2_twh: 1.5
+  h2_ccgt_gw: 2.0
+  h2_eff: 0.55
+  dr_gw: 3.0
+  dr_gwh: 24.0
+  dr_eff: 0.90
+  import_cap_gw: 9.0
+  export_cap_gw: 9.0
+  reserve_gw: 6.0

@@ -12,7 +12,8 @@ gebaut, geprüft und veröffentlicht wird.
 | Mengen-/Kostenmodell, Monats- und Stundensimulation | **fertig** |
 | Review-Fixes C1–C5, Reserve, Sprachsweep | **fertig** |
 | Flexible Elektrolyse (117,4 fix + 13,8 flexibel) | **fertig** |
-| 30-Jahre-ERA5, COP(T), CI, `annahmen.yaml`, Dashboard | **offen** |
+| `annahmen.yaml`, CI, Tests, flexible Elektrolyse | **fertig** |
+| 30-Jahre-ERA5, COP(T), Dashboard | **offen** |
 
 **Eingefrorene Kernzahlen v2.2:** 23 TWh Winterlücke | 87 %
 Selbstversorgung | **146,2 Mrd. €** Investition | **13,9 Mrd. €/a** |
@@ -32,7 +33,7 @@ Gasturbinen (in „Sonstiges“ enthalten); 12 GW Kuppel + 6 GW Reserve →
 - [x] Ausarbeitung + Deck + PDF
 - [x] Modell und Stundensimulation reproduzierbar
 - [x] Review-Korrekturen und Fehlerkultur dokumentiert
-- [ ] `.github/workflows/ci.yml` (offen, Phase 1)
+- [x] `.github/workflows/ci.yml` (Phase 1)
 
 **DoD:** `git clone` + `make all` läuft auf einem fremden Rechner.
 
@@ -42,23 +43,23 @@ Gasturbinen (in „Sonstiges“ enthalten); 12 GW Kuppel + 6 GW Reserve →
 
 Ziel: Zahlenfehler strukturell unmöglich machen; jede Annahme hat eine Quelle.
 
-- [ ] **1.1 `annahmen.yaml`** als einzige Quelle für CAPEX, Lebensdauern,
+- [x] **1.1 `annahmen.yaml`** als einzige Quelle für CAPEX, Lebensdauern,
       Erzeugung, Nachfrage, Speicher und Reserve. Modell liest daraus.
-- [ ] **1.2 CI** (`.github/workflows/ci.yml`): `check_konsistenz.py` +
-      `pytest`; rot bei Summenfehlern.
+- [x] **1.2 CI** (`.github/workflows/ci.yml`): `check_konsistenz.py` +
+      `pytest`; rot bei Summenfehlern (Issues #1/#2).
 - [ ] **1.3 Tests**:
       `test_energieerhaltung` (Erzeugung + Import + Lastabwurf ≈ Last +
       Export + Abregelung ±2 %), `test_basis_erfuellt_standard`
       (12 GW + 6 GW Reserve → LOLE ≤ 3 h), `test_elektrolyse_jahresziel`
       (13,8 TWh ±0,15).
-- [ ] **1.4 Textsweep in CI**: verbotene Formulierungen
+- [x] **1.4 Textsweep in CI**: verbotene Formulierungen
       („gesicherte Importleistung“, „Import als Winterreserve“,
       „144 + 65“, „über 4 Monate“) und alte Zahlen („145,2“, „3,4 TWh“).
-- [ ] **1.5 Reserve dokumentieren**: 6 GW bestehende GT, Umrüstung ~0,5
+- [x] **1.5 Reserve dokumentieren**: 6 GW bestehende GT, Umrüstung ~0,5
       Mrd. € in „Sonstiges“, 3 TWh H₂/Biomethan; 12 GW + 6 GW → 0.
 - [ ] **1.6 `git tag v2.2-final`** und `v2.2` im README verlinken.
 
-**DoD:** CI grün, `make check` lokal grün, Tag gesetzt.
+**DoD:** CI grün, `make check` lokal grün, Tag gesetzt. (CI/checks erledigt; Tag folgt.)
 
 ---
 

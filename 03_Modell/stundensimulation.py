@@ -50,18 +50,21 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 FIG = HERE / "abbildungen"
 DATA.mkdir(exist_ok=True)
 FIG.mkdir(exist_ok=True)
+ANN = yaml.safe_load((HERE / "annahmen.yaml").read_text(encoding="utf-8"))
+H = ANN["hourly"]
 
 # Fixe Last ohne Elektrolyse: 131,2 TWh Gesamtnachfrage minus 13,8 TWh
 # Elektrolyse-Strom. Die Elektrolyse läuft als flexible Senke (siehe dispatch).
-FIXED_DEMAND_TWH = 117.4
-ELECTROLYSIS_TWH = 13.8
-ELECTROLYSIS_GW = 3.9
+FIXED_DEMAND_TWH = float(H["fixed_demand_twh"])
+ELECTROLYSIS_TWH = float(H["electrolysis_twh"])
+ELECTROLYSIS_GW = float(H["electrolysis_gw"])
 
 # ---------------------------------------------------------------------------
 # 1. Wetterdaten
@@ -123,7 +126,7 @@ def build_profiles(df: pd.DataFrame) -> pd.DataFrame:
 
     # PV: GHI -> AC, Performance Ratio 0,85, auf 38 TWh / 36,2 GW kalibrieren
     pv = np.clip(ghi / 1000 * 0.85, 0, None)
-    pv = pv / pv.mean() * (38.0 / 36.2 / 8.784)   # mittlerer CF
+    pv = pv / pv.mean() * (float(H["pv_twh"]) / float(H["pv_gw"]) / 8.784)
     out["pv_cf"] = np.clip(pv, 0, 0.95)
 
     # Wind: Leistungskurve je Standort, dann gewichtet
@@ -136,7 +139,7 @@ def build_profiles(df: pd.DataFrame) -> pd.DataFrame:
         return cf
 
     wind = sum(power_curve(df[f"wind_{s[0]}"]) * wi for s, wi in zip(SITES, w))
-    wind = wind / wind.mean() * (28.0 / 12.2 / 8.784)
+    wind = wind / wind.mean() * (float(H["wind_twh"]) / float(H["wind_gw"]) / 8.784)
     out["wind_cf"] = np.clip(wind, 0, 1)
 
     # Saisonprofil Wasser (relativ, Summe 12)
@@ -149,7 +152,7 @@ def build_profiles(df: pd.DataFrame) -> pd.DataFrame:
     for i in range(1, len(noise)):
         noise[i] = 0.85 * noise[i - 1] + 0.15 * rng.lognormal(0, 0.12)
     hydro = hydro * noise
-    hydro = hydro / hydro.mean() * (48.0 / 8.784)   # GW
+    hydro = hydro / hydro.mean() * (float(H["hydro_twh"]) / 8.784)   # GW
     out["hydro_gw"] = hydro
     out["hydro_ror_gw"] = 0.70 * hydro
     out["hydro_storage_gw"] = 0.30 * hydro
@@ -163,7 +166,7 @@ def build_profiles(df: pd.DataFrame) -> pd.DataFrame:
 def build_demand(p: pd.DataFrame, total_twh: float = FIXED_DEMAND_TWH) -> pd.Series:
     n = len(p)
     h = p["time"].dt.hour.to_numpy()
-    dow = p["time"].dt.dayofweek.to_numpy()
+    dow = p["time"].dt.day_of_week.to_numpy()
     temp = p["temp"].to_numpy()
 
     # Tagesgang: Nacht tief, Morgen/Abend hoch, Wochenende -8 %
@@ -195,28 +198,28 @@ def build_demand(p: pd.DataFrame, total_twh: float = FIXED_DEMAND_TWH) -> pd.Ser
 
 @dataclass
 class Params:
-    import_cap_gw: float = 9.0
-    export_cap_gw: float = 9.0
-    hydro_res_cap_twh: float = 3.0
-    hydro_max_gw: float = 6.0
-    battery_gwh: float = 40.0
-    battery_gw: float = 10.0
-    battery_eff: float = 0.92
-    h2_twh: float = 1.5
-    h2_ccgt_gw: float = 2.0
-    h2_eff: float = 0.55
-    electrolyzer_gw: float = 3.9
-    electrolyzer_eff: float = 0.65
-    pv_twh: float = 38.0
-    wind_twh: float = 28.0
+    import_cap_gw: float = float(H["import_cap_gw"])
+    export_cap_gw: float = float(H["export_cap_gw"])
+    hydro_res_cap_twh: float = float(H["hydro_res_twh"])
+    hydro_max_gw: float = float(H["hydro_max_gw"])
+    battery_gwh: float = float(H["battery_gwh"])
+    battery_gw: float = float(H["battery_gw"])
+    battery_eff: float = float(H["battery_eff"])
+    h2_twh: float = float(H["h2_twh"])
+    h2_ccgt_gw: float = float(H["h2_ccgt_gw"])
+    h2_eff: float = float(H["h2_eff"])
+    electrolyzer_gw: float = float(H["electrolysis_gw"])
+    electrolyzer_eff: float = float(H["electrolysis_eff"])
+    pv_twh: float = float(H["pv_twh"])
+    wind_twh: float = float(H["wind_twh"])
     dr_gw: float = 0.0
     dr_gwh: float = 0.0
-    dr_eff: float = 0.90
+    dr_eff: float = float(H["dr_eff"])
     reserve_gw: float = 0.0
     ely_twh: float = ELECTROLYSIS_TWH
     ely_gw: float = ELECTROLYSIS_GW
     ely_netzbezug: bool = True
-    ely_grid_threshold_gw: float = 2.0
+    ely_grid_threshold_gw: float = float(H["ely_grid_threshold_gw"])
 
 
 def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
@@ -224,7 +227,7 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
     wind = p["wind_cf"].to_numpy() / p["wind_cf"].mean() * (prm.wind_twh / 8.784)
     pv = p["pv_cf"].to_numpy() / p["pv_cf"].mean() * (prm.pv_twh / 8.784)
     ror = p["hydro_ror_gw"].to_numpy()
-    bio = np.full(n, 7.0 / 8.784)          # Biomasse 5 + Abfall 1 + Gas-CHP 1 TWh
+    bio = np.full(n, float(H["bio_twh"]) / 8.784)  # Biomasse+Abfall+Gas-CHP
     must = wind + pv + ror + bio
     residual = demand.to_numpy() - must
 
@@ -361,7 +364,7 @@ def _runs(mask: np.ndarray) -> tuple[int, int]:
 
 def metrics(d: pd.DataFrame) -> dict[str, float]:
     n = len(d)
-    cf = (d["wind"] / 12.2 + d["pv"] / 36.2) / 2.0
+    cf = (d["wind"] / float(H["wind_gw"]) + d["pv"] / float(H["pv_gw"])) / 2.0
     low = (cf < 0.08).to_numpy()
     events24, longest24 = _runs(low & True)
     # nur Serien >= 24 h zählen
@@ -437,14 +440,20 @@ def main() -> None:
         "I 3 TWh H2": Params(import_cap_gw=9.0, h2_twh=3.0),
         "J 15 GW + 3 TWh H2": Params(import_cap_gw=15.0, h2_twh=3.0),
         "K Stress 14 d, 9 GW + 3 TWh": Params(import_cap_gw=9.0, h2_twh=3.0),
-        "A2 9 GW + DR": Params(import_cap_gw=9.0, dr_gw=3.0, dr_gwh=24.0),
+        "A2 9 GW + DR": Params(import_cap_gw=9.0, dr_gw=float(H["dr_gw"]),
+                                dr_gwh=float(H["dr_gwh"])),
         "L 9 GW + 3 TWh H2 + DR": Params(import_cap_gw=9.0, h2_twh=3.0,
-                                          dr_gw=3.0, dr_gwh=24.0),
-        "N 9 GW + DR 100 GWh": Params(import_cap_gw=9.0, dr_gw=3.0, dr_gwh=100.0),
-        "B2 2 GW + DR": Params(import_cap_gw=2.0, dr_gw=3.0, dr_gwh=24.0),
-        "R 9 GW + 6 GW Reserve": Params(import_cap_gw=9.0, reserve_gw=6.0,
+                                          dr_gw=float(H["dr_gw"]),
+                                          dr_gwh=float(H["dr_gwh"])),
+        "N 9 GW + DR 100 GWh": Params(import_cap_gw=9.0,
+                                       dr_gw=float(H["dr_gw"]), dr_gwh=100.0),
+        "B2 2 GW + DR": Params(import_cap_gw=2.0, dr_gw=float(H["dr_gw"]),
+                                dr_gwh=float(H["dr_gwh"])),
+        "R 9 GW + 6 GW Reserve": Params(import_cap_gw=9.0,
+                                         reserve_gw=float(H["reserve_gw"]),
                                          h2_twh=3.0),
-        "S 12 GW + 6 GW Reserve": Params(import_cap_gw=12.0, reserve_gw=6.0,
+        "S 12 GW + 6 GW Reserve": Params(import_cap_gw=12.0,
+                                          reserve_gw=float(H["reserve_gw"]),
                                           h2_twh=3.0),
     }
     # Stress: 14 Tage Dunkelflaute (Wind/PV 10 %), Kälte +15 %, Import 2 GW
@@ -456,8 +465,10 @@ def main() -> None:
     demand_stress[mask] *= 1.15
     scenarios["F Stress 14 d (2 GW)"] = Params(import_cap_gw=2.0)
     scenarios["G Stress 14 d (9 GW)"] = Params(import_cap_gw=9.0)
-    scenarios["M Stress 2 GW + DR"] = Params(import_cap_gw=2.0, dr_gw=3.0, dr_gwh=24.0)
-    scenarios["O Stress 2 GW + DR 100"] = Params(import_cap_gw=2.0, dr_gw=3.0, dr_gwh=100.0)
+    scenarios["M Stress 2 GW + DR"] = Params(import_cap_gw=2.0,
+        dr_gw=float(H["dr_gw"]), dr_gwh=float(H["dr_gwh"]))
+    scenarios["O Stress 2 GW + DR 100"] = Params(import_cap_gw=2.0,
+        dr_gw=float(H["dr_gw"]), dr_gwh=100.0)
 
     rows = []
     results = {}

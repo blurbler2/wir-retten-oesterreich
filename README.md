@@ -106,7 +106,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 03_Modell/
   modell.py                     nachrechenbares Mengen-, Monats- und Kostenmodell
-  annahmen.md                   jede Annahme mit Begründung
+  annahmen.yaml                 einzige Quelle für Kosten, Szenarien, Speicher
+  annahmen.md                   lesbare Begründung (YAML ist maßgeblich)
   ergebnisse.md                 alle Kennzahlen, Sensitivitäten
   ergebnisse.csv                Maschinenlesbar
   varianten.py                  Biogas-, PV-, Wind- und Nachfragevarianten
@@ -116,6 +117,13 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   stunden_ergebnisse.csv/.md    Lastabwurf, Importe, Dunkelflauten
   data/stunden_2024.csv         Wetter-Cache (9 Standorte)
   abbildungen/                  drei Abbildungen (SVG/PNG)
+
+tests/
+  check_konsistenz.py           Summen, Winterlücke, Stundensimulation, Textsweep
+  test_stundensimulation.py     Elektrolyse-Jahresziel und Reserve-Standard
+.github/workflows/ci.yml        CI mit uv: check + pytest
+pyproject.toml / uv.lock        Reproduzierbare Umgebung
+Makefile                        make all / check / sim / test
 
 04_Vergleich/
   scorecard.md                  Bewertung nach 10 Kriterien
@@ -164,11 +172,24 @@ zehn Mythen, Klimarat-Mapping, Zahlen für die Verteidigung.
   Sektor-×-Träger-Matrix ist auf die offiziellen Randsummen kalibriert (RAS-Verfahren);
   dadurch bleiben die Summen exakt, die Aufteilung ist Modellannahme.
 - **Zielszenarien 2050** sind keine Prognosen, sondern konsistente Mengengerüste.
-  Jede Annahme steht in `03_Modell/annahmen.md`, jede Zahl ist mit `python3 modell.py`
-  reproduzierbar.
+  Jede Annahme steht in `03_Modell/annahmen.yaml` (einzige Quelle), jede Zahl ist
+  mit `uv run python 03_Modell/modell.py` reproduzierbar.
 - **Stundensimulation** mit ERA5-Wetter 2024 (9 Standorte), 8.784 Stunden,
   Dispatch für Hydro/Batterie/H₂/Import/Lastabwurf; Details in
   `03_Modell/stundensimulation.py`.
+
+### Reproduzieren (uv)
+
+```bash
+uv sync
+uv run python 03_Modell/modell.py
+uv run python 03_Modell/stundensimulation.py
+uv run pytest
+```
+
+Oder `make all` (nutzt ebenfalls `uv`). `annahmen.yaml` ist die einzige Quelle
+für CAPEX, Lebensdauern, Erzeugung, Nachfrage, Speicher und Reserve; die
+Tests prüfen Summen, Winterlücke, Elektrolyse-Jahresziel und den Reserve-Standard.
 - **Monatsbilanz** mit saisonalen Profilen für Nachfrage, Laufwasser, Wind und PV;
   Speicherhydro 3 TWh nutzbar, 5 TWh/Monat Leistungsgrenze; Iteration bis zum
   stationären Jahreszyklus. Das Modell unterschätzt Extremwochen (Dunkelflaute) –

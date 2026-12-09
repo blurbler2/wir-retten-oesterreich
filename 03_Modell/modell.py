@@ -26,7 +26,7 @@ Statistik Austria; Werte auf TWh gerundet):
   Energieimporte 2025                  12,7 Mrd. EUR, Saldo -7,8 Mrd. EUR
 
 Alle 2050-Werte sind Szenario-Annahmen, keine Prognosen. Die Annahmen stehen
-in 03_Modell/annahmen.md und als Konstanten im Kopf dieses Skripts.
+in 03_Modell/annahmen.yaml — die einzige Quelle für Szenario- und Kostenwerte.
 
 Aufruf:  python3 modell.py
 Erzeugt: ergebnisse.csv, ergebnisse.json, ergebnisse.md, abbildungen/*.svg
@@ -35,70 +35,32 @@ Erzeugt: ergebnisse.csv, ergebnisse.json, ergebnisse.md, abbildungen/*.svg
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 HERE = Path(__file__).resolve().parent
 FIG = HERE / "abbildungen"
 FIG.mkdir(exist_ok=True)
+ANN = yaml.safe_load((HERE / "annahmen.yaml").read_text(encoding="utf-8"))
+BASE = ANN["base_2025"]
 
 # ---------------------------------------------------------------------------
 # 1. Basisdaten 2025
 # ---------------------------------------------------------------------------
 
-E_2025_TWH = 292.81          # energetischer Endverbrauch, inkl. Umgebungswärme
-E_2025_PJ = 1054.1
+E_2025_TWH = float(BASE["endenergie_twh"])
+E_2025_PJ = float(BASE["endenergie_pj"])
 TWH_PER_PJ = 1 / 3.6
-
-# Struktur des energetischen Endverbrauchs 2025, in Prozent
-CARRIER_SHARE_2025 = {
-    "Öl": 33.2,
-    "Gas": 17.3,
-    "Kohle": 1.0,
-    "Strom": 21.8,
-    "Fernwärme": 7.0,
-    "Biomasse": 15.3,
-    "Brennbare Abfälle": 1.4,
-    "Umgebungswärme": 3.3,
-}
-
-# Sektoren 2025, in PJ (Energiebilanz)
-SECTOR_PJ_2025 = {
-    "Industrie": 284.0,
-    "Verkehr": 335.8,
-    "Haushalte": 309.7,
-    "Dienstleistungen": 99.6,
-    "Landwirtschaft": 25.1,
-}
-
-# Bruttostromerzeugung 2024 nach Energieträgern, in PJ (Energie in Österreich 2026)
-GEN_2024_PJ = {
-    "Laufkraft": 119.7,
-    "Speicherkraft": 44.8,
-    "Wind": 33.3,
-    "PV": 29.3,
-    "Biogen": 16.8,
-    "Erdgas": 27.1,
-    "Öl": 2.6,
-    "Kohlegase": 7.0,
-    "Brennbare Abfälle": 2.7,
-    "Kohle": 0.1,
-}
-# Erneuerbarer Strom 2024 (RED II, in GWh) — netto ohne Pumpspeicherung
-RENEWABLE_EL_2024_GWH = {
-    "Wasserkraft": 43545,
-    "Wind": 8530,
-    "PV": 8143,
-    "Feste biogene Energien": 3615,
-    "Sonstige biogene Energien": 994,
-}
-EL_CONSUMPTION_2024_TWH = 72.0
-
-# Emissionsfaktoren, t CO2 / MWh (Verbrennung, ohne Vorkette)
-EF = {"Öl": 0.26, "Gas": 0.20, "Kohle": 0.34, "Brennbare Abfälle": 0.20}
+CARRIER_SHARE_2025 = BASE["carrier_share_pct"]
+SECTOR_PJ_2025 = BASE["sector_pj"]
+GEN_2024_PJ = BASE["generation_2024_pj"]
+RENEWABLE_EL_2024_GWH = BASE["renewable_el_2024_gwh"]
+EL_CONSUMPTION_2024_TWH = float(BASE["el_consumption_2024_twh"])
+EF = BASE["emissions_factors_t_per_mwh"]
 
 # ---------------------------------------------------------------------------
 # 2. Kalibrierung der 2025-Matrix (Sektor x Energieträger)
@@ -175,71 +137,17 @@ class Scenario:
         return max(0.0, self.h2_demand - self.h2_domestic)
 
 
-G1 = Scenario(
-    name="Gruppe 1 — Der nationale Ansatz",
-    short="G1",
-    final={
-        "Industrie": {"Strom": 34.0, "H2": 7.0, "Biomasse": 9.0,
-                      "Gas": 3.0, "Brennbare Abfälle": 1.0, "Fernwärme": 1.0},
-        "Verkehr": {"Strom": 30.0, "H2": 4.0, "E-Fuels": 3.0, "Biomasse": 1.0},
-        "Haushalte": {"Strom": 28.0, "Fernwärme": 7.0, "Biomasse": 4.0, "Gas": 1.0},
-        "Dienstleistungen": {"Strom": 13.5, "Fernwärme": 3.5, "Biomasse": 1.0},
-        "Landwirtschaft": {"Strom": 5.0, "Öl": 1.5},
-    },
-    ambient_heat=22.0,
-    generation={"Wasserkraft": 48.0, "Wind": 28.0, "PV": 38.0,
-                "Biomasse": 5.0, "Abfälle": 1.0, "Gas-CHP": 1.0},
-    h2_demand=11.0,
-    h2_domestic=9.0,
-    el_import=14.0,
-    battery_gwh=40.0,
-    battery_gw=10.0,
-    renovation_bn=55.0,
-    heatpump_bn=14.0,
-    grid_bn=16.0,
-    other_bn=8.0,
-    ccs_mt=0.0,
-    note="Maximale heimische Wertschöpfung; Restimporte nur als Winterreserve.",
-)
-
-G2 = Scenario(
-    name="Gruppe 2 — Europa und die Welt",
-    short="G2",
-    final={
-        "Industrie": {"Strom": 30.0, "H2": 14.0, "Biomasse": 8.0,
-                      "Gas": 5.0, "Brennbare Abfälle": 2.0, "Fernwärme": 1.0},
-        "Verkehr": {"Strom": 28.0, "H2": 4.0, "E-Fuels": 5.0,
-                    "Biomasse": 1.0, "Gas": 2.0},
-        "Haushalte": {"Strom": 27.0, "Fernwärme": 8.0, "Biomasse": 5.0, "Gas": 2.0},
-        "Dienstleistungen": {"Strom": 13.0, "Fernwärme": 4.0,
-                             "Biomasse": 1.0, "Gas": 1.0},
-        "Landwirtschaft": {"Strom": 4.5, "Öl": 2.0},
-    },
-    ambient_heat=20.0,
-    generation={"Wasserkraft": 48.0, "Wind": 24.0, "PV": 32.0,
-                "Biomasse": 5.0, "Abfälle": 1.0, "H2-CHP": 3.0},
-    h2_demand=20.0,
-    h2_domestic=11.0,
-    el_import=12.0,
-    battery_gwh=30.0,
-    battery_gw=8.0,
-    renovation_bn=45.0,
-    heatpump_bn=12.0,
-    grid_bn=12.0,
-    other_bn=9.0,
-    ccs_mt=1.5,
-    note="Arbeitsteilung: Strom aus der Region, Moleküle aus Europa/Welt.",
-)
-
+G1 = Scenario(**ANN["scenarios"]["G1"])
+G2 = Scenario(**ANN["scenarios"]["G2"])
 SCENARIOS = [G1, G2]
 
 # ---------------------------------------------------------------------------
 # 4. Jahresbilanz Strom
 # ---------------------------------------------------------------------------
 
-EL_LOSS = 0.055              # Netzverluste + Pumpspeicherverluste
-ELECTROLYSIS_EFF = 0.65      # TWh H2 je TWh Strom
-H2_CCGT_EFF = 0.55
+EL_LOSS = float(ANN["technical"]["el_loss"])
+ELECTROLYSIS_EFF = float(ANN["technical"]["electrolysis_eff"])
+H2_CCGT_EFF = float(ANN["technical"]["h2_ccgt_eff"])
 
 
 def annual_balance(s: Scenario) -> dict[str, float]:
@@ -265,14 +173,10 @@ def annual_balance(s: Scenario) -> dict[str, float]:
 MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
 
 # Normierte Monatsprofile (Summe = 12). Annahmen, keine Messreihen:
-DEMAND_PROFILE = np.array([1.28, 1.20, 1.08, 0.94, 0.84, 0.78,
-                           0.78, 0.78, 0.84, 0.94, 1.08, 1.26])
-HYDRO_ROR_PROFILE = np.array([0.72, 0.72, 0.82, 1.00, 1.20, 1.35,
-                              1.32, 1.18, 1.02, 0.88, 0.78, 0.72])
-WIND_PROFILE = np.array([1.38, 1.32, 1.20, 1.00, 0.84, 0.68,
-                         0.62, 0.68, 0.86, 1.02, 1.18, 1.32])
-PV_PROFILE = np.array([0.30, 0.52, 0.92, 1.28, 1.56, 1.62,
-                       1.60, 1.44, 1.12, 0.78, 0.42, 0.28])
+DEMAND_PROFILE = np.array(ANN["profiles"]["demand"], dtype=float)
+HYDRO_ROR_PROFILE = np.array(ANN["profiles"]["hydro_ror"], dtype=float)
+WIND_PROFILE = np.array(ANN["profiles"]["wind"], dtype=float)
+PV_PROFILE = np.array(ANN["profiles"]["pv"], dtype=float)
 
 
 def normalized(a: np.ndarray) -> np.ndarray:
@@ -331,36 +235,26 @@ def monthly_balance(s: Scenario) -> pd.DataFrame:
 # 6. Kosten
 # ---------------------------------------------------------------------------
 
-WACC = 0.05
+WACC = float(ANN["technical"]["wacc"])
+SAMMELPOSTEN_LIFE = int(ANN["cost"]["sammelposten_life"])
 
 
 def crf(n: int, r: float = WACC) -> float:
     return r / (1 - (1 + r) ** -n)
 
 
-COST = {
-    # CAPEX in EUR/kW bzw. EUR/kWh, Vollaststunden, Laufzeit
-    "PV":        dict(capex=700_000, hours=1050, life=30, om=0.015),
-    "Wind":      dict(capex=1_500_000, hours=2300, life=25, om=0.020),
-    "Wasserkraft": dict(capex=3_000_000, hours=3400, life=50, om=0.010),
-    "Biomasse":  dict(capex=2_500_000, hours=5000, life=25, om=0.030),
-    "Batterie":  dict(capex=320, hours=None, life=15, om=0.010),   # EUR/kWh
-    "Elektrolyse": dict(capex=900_000, hours=3500, life=20, om=0.020),
-}
-PRICE = {                      # EUR/MWh, 2050, real
-    "Stromimport": 90.0,
-    "H2-Import": 120.0,
-    "E-Fuels": 220.0,
-    "Gas": 45.0,
-    "Öl": 90.0,
-    "CO2": 150.0,              # EUR/t
-}
-BASE_GEN = {                   # heimische Erzeugung 2024 in TWh (netto, gerundet)
-    "Wasserkraft": 43.5,
-    "Wind": 8.5,
-    "PV": 8.1,
-    "Biomasse": 4.6,
-}
+COST = {}
+for _tech, _c in ANN["cost"].items():
+    if _tech == "sammelposten_life":
+        continue
+    COST[_tech] = {
+        "capex": _c.get("capex_eur_per_kw", _c.get("capex_eur_per_kwh")),
+        "hours": _c["hours"],
+        "life": _c["life"],
+        "om": _c["om"],
+    }
+PRICE = ANN["prices_eur_per_mwh"]
+BASE_GEN = ANN["base_generation_twh"]
 
 
 def annual_cost(s: Scenario) -> pd.DataFrame:
@@ -391,14 +285,15 @@ def annual_cost(s: Scenario) -> pd.DataFrame:
         rows.append({"Posten": f"Elektrolyse ({s.h2_domestic:.0f} TWh H2)",
                      "Investition Mrd. EUR": capex,
                      "Jahreskosten Mrd. EUR/a":
-                         capex * (crf(COST["Elektrolyse"]["life"]) + 0.02)})
+                         capex * (crf(COST["Elektrolyse"]["life"])
+                                  + COST["Elektrolyse"]["om"])})
     # Netze, Sanierung, Wärmepumpen (Sammelposten, 25 Jahre)
     for label, bn in [("Netzausbau", s.grid_bn),
                       ("Gebäudesanierung", s.renovation_bn),
                       ("Wärmepumpen (Mehrkosten)", s.heatpump_bn),
                       ("Sonstiges (Speicher, H2, Digitalisierung)", s.other_bn)]:
         rows.append({"Posten": label, "Investition Mrd. EUR": bn,
-                     "Jahreskosten Mrd. EUR/a": bn * crf(25)})
+                     "Jahreskosten Mrd. EUR/a": bn * crf(SAMMELPOSTEN_LIFE)})
     # Importe: wirtschaftlich zählt der Winterbezug, nicht der Jahressaldo.
     bal = annual_balance(s)
     mb = monthly_balance(s)
