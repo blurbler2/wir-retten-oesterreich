@@ -43,6 +43,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 6. **Das Regal ist leer.** 36 GW PV, 10 GW Batterien und 1,3 Mio. Wärmepumpen brauchen eine Steuer-, Mess- und Cybersecurity-Schicht, die es heute nicht massentauglich gibt. Wer nur Module zählt, übersieht die Hälfte des Systems.
 7. **2030 ist die Deadline, nicht 2050.** PV muss 2 GW/a, Wind 0,7 GW/a, Wärmepumpen 60.000/a zubauen – doppelt bis dreimal so schnell wie historisch. Der Engpass ist die Genehmigung, nicht die Technologie.
 8. **Anpassung ist die Versicherung.** Österreich ist bereits ~3,1 °C über vorindustriell; Schäden ~2 Mrd. €/a, Tendenz 10 Mrd. €/a. Ohne Anpassung ist die Energiewende nicht finanzierbar.
+9. **Die Jahresbilanz lügt über die Leistung.** Die Stundensimulation zeigt: 9 GW Import decken die Energie, aber nicht die Spitze. 3,4 TWh Lastabwurf; 15 GW oder 3 TWh H₂ + Demand Response sind nötig.
 
 ---
 
@@ -66,6 +67,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   07_Autokritik.md              Fuck Cars mit Zahlen, Klimarat, Mythen
   08_Blindspots.md              Steuerbarkeit, Speed, graue Energie, Biogas, Speicher, Anpassung
   09_Raumwaerme-und-Kuehlung.md Exergie, Sanierung, Wärmepumpe, Kühlung
+  10_Stundensimulation.md       ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf
 
 02_Gruppe-2-Europa-Welt/
   README.md                     Europäische Gegenprobe auf einer Seite
@@ -77,6 +79,9 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   ergebnisse.csv                Maschinenlesbar
   varianten.py                  Biogas-, PV-, Wind- und Nachfragevarianten
   varianten.csv/.md             Ergebnisse der Blindspot-Varianten
+  stundensimulation.py          Stundenmodell (ERA5 2024), Dispatch, Stress
+  stunden_ergebnisse.csv/.md    Lastabwurf, Importe, Dunkelflauten
+  data/stunden_2024.csv         Wetter-Cache (9 Standorte)
   abbildungen/                  drei Abbildungen (SVG/PNG)
 
 04_Vergleich/
@@ -119,6 +124,9 @@ zehn Mythen, Klimarat-Mapping, Zahlen für die Verteidigung.
 - **Zielszenarien 2050** sind keine Prognosen, sondern konsistente Mengengerüste.
   Jede Annahme steht in `03_Modell/annahmen.md`, jede Zahl ist mit `python3 modell.py`
   reproduzierbar.
+- **Stundensimulation** mit ERA5-Wetter 2024 (9 Standorte), 8.784 Stunden,
+  Dispatch für Hydro/Batterie/H₂/Import/Lastabwurf; Details in
+  `03_Modell/stundensimulation.py`.
 - **Monatsbilanz** mit saisonalen Profilen für Nachfrage, Laufwasser, Wind und PV;
   Speicherhydro 3 TWh nutzbar, 5 TWh/Monat Leistungsgrenze; Iteration bis zum
   stationären Jahreszyklus. Das Modell unterschätzt Extremwochen (Dunkelflaute) –

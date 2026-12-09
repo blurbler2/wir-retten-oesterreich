@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""
+Stündliche Dunkelflaute-Simulation 2050
+=======================================
+
+Warum?
+------
+Das Monatsmodell zeigt eine Winterlücke von 23 TWh. Es mittelt aber über
+30 Tage. Eine Dunkelflaute von 10–14 Tagen kann die stündliche Lücke viel
+größer machen. Diese Simulation prüft die Physik mit echten Wetterdaten
+(Open-Meteo/ERA5, 2024) und einem synthetischen, auf Jahreswerte kalibrierten
+Lastprofil.
+
+Daten:
+  - 9 österreichische Standorte, stündlich: Temperatur, Globalstrahlung,
+    Windgeschwindigkeit 100 m (Open-Meteo Archive API, ERA5).
+  - PV: GHI × Performance Ratio, auf 38 TWh/a und 36,2 GW kalibriert.
+  - Wind: generische Leistungskurve, auf 28 TWh/a und 12,2 GW kalibriert.
+  - Laufwasser/Speicherwasser: Saisonprofil, auf 48 TWh/a kalibriert.
+  - Last: Temperatur + Tagesgang + Industrie + E-Autos, auf 131,2 TWh/a
+    kalibriert.
+
+Dispatch:
+  Must-run (Wind, PV, Laufwasser, Biomasse, Abfall, Gas-CHP) → Speicherhydro
+  → Batterien → H₂-Reserve → Importe → Lastabwurf. Überschuss → Batterie →
+  Elektrolyse → Export → Abregelung.
+
+Szenarien:
+  A  Europa hilft: 9 GW Import, 1,5 TWh H₂-Reserve
+  B  Europa ist selbst knapp: 2 GW Import
+  C  Autarkie: 0 GW Import
+  D  Kein H₂: 9 GW Import, 0 TWh H₂
+  E  Weniger PV/Wind: 31/24 TWh, 9 GW Import
+
+Aufruf: python3 stundensimulation.py
+Erzeugt: data/stunden_2024.csv (Cache), stunden_ergebnisse.csv/.md,
+         abbildungen/stunden_*.png/svg
+"""
+
+from __future__ import annotations
+
+import json
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+FIG = HERE / "abbildungen"
+DATA.mkdir(exist_ok=True)
+FIG.mkdir(exist_ok=True)
+
+# ---------------------------------------------------------------------------
+# 1. Wetterdaten
+# ---------------------------------------------------------------------------
+
+SITES = [
+    ("Wien", 48.21, 16.37, 0.22),
+    ("St. Pölten", 48.20, 15.63, 0.07),
+    ("Eisenstadt", 47.85, 16.52, 0.04),
+    ("Linz", 48.31, 14.29, 0.12),
+    ("Salzburg", 47.81, 13.05, 0.08),
+    ("Graz", 47.07, 15.44, 0.12),
+    ("Klagenfurt", 46.62, 14.31, 0.06),
+    ("Innsbruck", 47.27, 11.40, 0.09),
+    ("Bregenz", 47.50, 9.75, 0.05),
+]
+
+
+def fetch_weather() -> pd.DataFrame:
+    cache = DATA / "stunden_2024.csv"
+    if cache.exists():
+        return pd.read_csv(cache, parse_dates=["time"])
+
+    lats = ",".join(str(s[1]) for s in SITES)
+    lons = ",".join(str(s[2]) for s in SITES)
+    url = (
+        "https://archive-api.open-meteo.com/v1/archive"
+        f"?latitude={lats}&longitude={lons}"
+        "&start_date=2024-01-01&end_date=2024-12-31"
+        "&hourly=temperature_2m,shortwave_radiation,wind_speed_100m"
+        "&timezone=UTC"
+    )
+    with urllib.request.urlopen(url, timeout=180) as r:
+        data = json.load(r)
+
+    frames = []
+    for (name, _, _, w), d in zip(SITES, data):
+        h = d["hourly"]
+        frames.append(pd.DataFrame({
+            "time": pd.to_datetime(h["time"]),
+            f"temp_{name}": h["temperature_2m"],
+            f"ghi_{name}": h["shortwave_radiation"],
+            f"wind_{name}": np.array(h["wind_speed_100m"], dtype=float) / 3.6,
+        }))
+    df = frames[0]
+    for f in frames[1:]:
+        df = df.merge(f, on="time", how="inner")
+    df.to_csv(cache, index=False)
+    return df
+
+
+def build_profiles(df: pd.DataFrame) -> pd.DataFrame:
+    w = np.array([s[3] for s in SITES])
+    w = w / w.sum()
+    out = pd.DataFrame({"time": df["time"]})
+    out["temp"] = sum(df[f"temp_{s[0]}"] * wi for s, wi in zip(SITES, w))
+    ghi = sum(df[f"ghi_{s[0]}"] * wi for s, wi in zip(SITES, w))
+    out["ghi"] = ghi
+
+    # PV: GHI -> AC, Performance Ratio 0,85, auf 38 TWh / 36,2 GW kalibrieren
+    pv = np.clip(ghi / 1000 * 0.85, 0, None)
+    pv = pv / pv.mean() * (38.0 / 36.2 / 8.784)   # mittlerer CF
+    out["pv_cf"] = np.clip(pv, 0, 0.95)
+
+    # Wind: Leistungskurve je Standort, dann gewichtet
+    def power_curve(v):
+        v = np.asarray(v, dtype=float)
+        cf = np.zeros_like(v)
+        m = (v >= 3) & (v < 12)
+        cf[m] = (v[m] ** 3 - 3 ** 3) / (12 ** 3 - 3 ** 3)
+        cf[(v >= 12) & (v < 25)] = 1.0
+        return cf
+
+    wind = sum(power_curve(df[f"wind_{s[0]}"]) * wi for s, wi in zip(SITES, w))
+    wind = wind / wind.mean() * (28.0 / 12.2 / 8.784)
+    out["wind_cf"] = np.clip(wind, 0, 1)
+
+    # Saisonprofil Wasser (relativ, Summe 12)
+    month = out["time"].dt.month.to_numpy()
+    hydro_month = np.array([0.72, 0.72, 0.82, 1.00, 1.20, 1.35,
+                            1.32, 1.18, 1.02, 0.88, 0.78, 0.72])
+    hydro = hydro_month[month - 1]
+    rng = np.random.default_rng(42)
+    noise = np.ones(len(out))
+    for i in range(1, len(noise)):
+        noise[i] = 0.85 * noise[i - 1] + 0.15 * rng.lognormal(0, 0.12)
+    hydro = hydro * noise
+    hydro = hydro / hydro.mean() * (48.0 / 8.784)   # GW
+    out["hydro_gw"] = hydro
+    out["hydro_ror_gw"] = 0.70 * hydro
+    out["hydro_storage_gw"] = 0.30 * hydro
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 2. Lastprofil
+# ---------------------------------------------------------------------------
+
+def build_demand(p: pd.DataFrame) -> pd.Series:
+    n = len(p)
+    h = p["time"].dt.hour.to_numpy()
+    dow = p["time"].dt.dayofweek.to_numpy()
+    temp = p["temp"].to_numpy()
+
+    # Tagesgang: Nacht tief, Morgen/Abend hoch, Wochenende -8 %
+    shape = np.array([0.78, 0.74, 0.72, 0.72, 0.74, 0.80,
+                      0.90, 1.02, 1.08, 1.04, 1.00, 0.98,
+                      0.98, 0.98, 0.99, 1.02, 1.08, 1.14,
+                      1.16, 1.12, 1.04, 0.96, 0.88, 0.82])
+    diurnal = shape[h]
+    diurnal[dow >= 5] *= 0.92
+
+    base = 7.0 * np.ones(n)                       # Industrie/Gewerbe
+    heat = np.clip(15.0 - temp, 0, None)          # Heizlast
+    heat = heat / heat.mean() * (28.0 / 8.784)    # GW
+    cool = np.clip(temp - 20.0, 0, None)
+    cool = cool / max(cool.mean(), 1e-9) * (4.0 / 8.784)
+    traffic = diurnal / diurnal.mean() * (25.0 / 8.784)
+    ev = np.ones(n)
+    ev[(h >= 17) & (h <= 22)] = 2.2
+    ev[(h >= 0) & (h <= 5)] = 0.4
+    ev = ev / ev.mean() * (12.0 / 8.784)
+    demand = base + heat + cool + traffic + ev
+    demand = demand / demand.mean() * (131.2 / 8.784)   # GW
+    return pd.Series(demand, index=p.index)
+
+
+# ---------------------------------------------------------------------------
+# 3. Dispatch
+# ---------------------------------------------------------------------------
+
+@dataclass
+class Params:
+    import_cap_gw: float = 9.0
+    export_cap_gw: float = 9.0
+    hydro_res_cap_twh: float = 3.0
+    hydro_max_gw: float = 6.0
+    battery_gwh: float = 40.0
+    battery_gw: float = 10.0
+    battery_eff: float = 0.92
+    h2_twh: float = 1.5
+    h2_ccgt_gw: float = 2.0
+    h2_eff: float = 0.55
+    electrolyzer_gw: float = 2.6
+    electrolyzer_eff: float = 0.65
+    pv_twh: float = 38.0
+    wind_twh: float = 28.0
+
+
+def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
+    n = len(p)
+    wind = p["wind_cf"].to_numpy() / p["wind_cf"].mean() * (prm.wind_twh / 8.784)
+    pv = p["pv_cf"].to_numpy() / p["pv_cf"].mean() * (prm.pv_twh / 8.784)
+    ror = p["hydro_ror_gw"].to_numpy()
+    bio = np.full(n, 7.0 / 8.784)          # Biomasse 5 + Abfall 1 + Gas-CHP 1 TWh
+    must = wind + pv + ror + bio
+    residual = demand.to_numpy() - must
+
+    hydro_in = p["hydro_storage_gw"].to_numpy()
+    soc_h = 0.5 * prm.hydro_res_cap_twh * 1000       # GWh
+    cap_h = prm.hydro_res_cap_twh * 1000
+    soc_b = 0.5 * prm.battery_gwh
+    cap_b = prm.battery_gwh
+    soc_h2 = prm.h2_twh * 1000                       # GWh
+    cap_h2 = prm.h2_twh * 1000
+
+    imp = np.zeros(n)
+    exp = np.zeros(n)
+    unmet = np.zeros(n)
+    curt = np.zeros(n)
+    dis_h = np.zeros(n)
+    dis_b = np.zeros(n)
+    dis_h2 = np.zeros(n)
+    soc_h_arr = np.zeros(n)
+    soc_b_arr = np.zeros(n)
+    soc_h2_arr = np.zeros(n)
+
+    for i in range(n):
+        r = residual[i]
+        # natürlicher Zufluss
+        soc_h = min(cap_h, soc_h + hydro_in[i])
+        if r > 0:
+            d = min(r, soc_h, prm.hydro_max_gw)
+            soc_h -= d
+            dis_h[i] = d
+            r -= d
+        else:
+            c = min(-r, prm.hydro_max_gw, cap_h - soc_h)
+            soc_h += c
+            r += c
+
+        if r > 0:
+            d = min(r, soc_b * prm.battery_eff, prm.battery_gw)
+            soc_b -= d / prm.battery_eff
+            dis_b[i] = d
+            r -= d
+        else:
+            c = min(-r, prm.battery_gw, (cap_b - soc_b) / prm.battery_eff)
+            soc_b += c * prm.battery_eff
+            r += c
+
+        if r > 0 and prm.h2_twh > 0:
+            d = min(r, soc_h2 * prm.h2_eff, prm.h2_ccgt_gw)
+            soc_h2 -= d / prm.h2_eff
+            dis_h2[i] = d
+            r -= d
+        elif r < 0 and prm.h2_twh > 0:
+            c = min(-r, prm.electrolyzer_gw, (cap_h2 - soc_h2) / prm.electrolyzer_eff)
+            soc_h2 += c * prm.electrolyzer_eff
+            r += c
+
+        if r > 0:
+            imp[i] = min(r, prm.import_cap_gw)
+            r -= imp[i]
+            unmet[i] = max(0.0, r)
+        else:
+            exp[i] = min(-r, prm.export_cap_gw)
+            curt[i] = max(0.0, -r - exp[i])
+
+        soc_h_arr[i] = soc_h
+        soc_b_arr[i] = soc_b
+        soc_h2_arr[i] = soc_h2
+
+    return pd.DataFrame({
+        "time": p["time"], "demand": demand.to_numpy(),
+        "wind": wind, "pv": pv, "hydro_ror": ror, "bio": bio,
+        "must": must, "residual": residual,
+        "hydro": dis_h, "battery": dis_b, "h2": dis_h2,
+        "import": imp, "export": exp, "curtail": curt, "unmet": unmet,
+        "soc_hydro": soc_h_arr, "soc_battery": soc_b_arr, "soc_h2": soc_h2_arr,
+    })
+
+
+def _runs(mask: np.ndarray) -> tuple[int, int]:
+    events, longest, run = 0, 0, 0
+    for x in mask:
+        if x:
+            run += 1
+            longest = max(longest, run)
+        else:
+            if run > 0:
+                events += 1
+            run = 0
+    if run > 0:
+        events += 1
+    return events, longest
+
+
+def metrics(d: pd.DataFrame) -> dict[str, float]:
+    n = len(d)
+    cf = (d["wind"] / 12.2 + d["pv"] / 36.2) / 2.0
+    low = (cf < 0.08).to_numpy()
+    events24, longest24 = _runs(low & True)
+    # nur Serien >= 24 h zählen
+    def count_long(mask, min_len):
+        e, l, run = 0, 0, 0
+        for x in mask:
+            if x:
+                run += 1
+                l = max(l, run)
+            else:
+                if run >= min_len:
+                    e += 1
+                run = 0
+        if run >= min_len:
+            e += 1
+        return e, l
+    events24, longest24 = count_long(low, 24)
+    events48, longest48 = count_long(low, 48)
+
+    high = (d["residual"] > 15.0).to_numpy()
+    events_high, longest_high = count_long(high, 24)
+
+    # schlimmste 7/14 Tage: Defizit nach Must-run, vor Flexibilität
+    s = pd.Series(np.maximum(d["residual"], 0).to_numpy())
+    worst7 = s.rolling(7 * 24).sum().max() / 1000
+    worst14 = s.rolling(14 * 24).sum().max() / 1000
+    return {
+        "Last (TWh)": d["demand"].sum() / 1000,
+        "Erzeugung must-run (TWh)": d["must"].sum() / 1000,
+        "Importe (TWh)": d["import"].sum() / 1000,
+        "Exporte (TWh)": d["export"].sum() / 1000,
+        "Abregelung (TWh)": d["curtail"].sum() / 1000,
+        "Lastabwurf (TWh)": d["unmet"].sum() / 1000,
+        "Stunden mit Lastabwurf": int((d["unmet"] > 1e-6).sum()),
+        "Max. Lastabwurf (GW)": d["unmet"].max(),
+        "Max. Residuallast (GW)": d["residual"].max(),
+        "Schlimmste 7 Tage Defizit (TWh)": worst7,
+        "Schlimmste 14 Tage Defizit (TWh)": worst14,
+        "Dunkelflauten >24 h (CF<8%)": events24,
+        "Dunkelflauten >48 h (CF<8%)": events48,
+        "Längste Dunkelflaute (h)": longest48,
+        "Serien Residuallast >15 GW (>24h)": events_high,
+        "Längste Serie >15 GW (h)": longest_high,
+        "Min. Hydro-SOC (GWh)": max(0.0, d["soc_hydro"].min()),
+        "Min. Batterie-SOC (GWh)": max(0.0, d["soc_battery"].min()),
+        "Min. H2-SOC (GWh)": max(0.0, d["soc_h2"].min()),
+        "H2-Strom (TWh)": d["h2"].sum() / 1000,
+    }
+
+
+def main() -> None:
+    weather = fetch_weather()
+    p = build_profiles(weather)
+    demand = build_demand(p)
+    print(f"Stunden: {len(p)}  Last: {demand.sum()/1000:.1f} TWh  "
+          f"max: {demand.max():.1f} GW")
+    print(f"PV: {p['pv_cf'].mul(38*1000/len(p)).sum()/1000:.1f} TWh  "
+          f"Wind: {p['wind_cf'].mul(28*1000/len(p)).sum()/1000:.1f} TWh")
+
+    scenarios = {
+        "A Europa hilft (9 GW)": Params(import_cap_gw=9.0),
+        "B Europa knapp (2 GW)": Params(import_cap_gw=2.0),
+        "C Autarkie (0 GW)": Params(import_cap_gw=0.0),
+        "D Kein H2": Params(import_cap_gw=9.0, h2_twh=0.0),
+        "E PV 31 / Wind 24": Params(import_cap_gw=9.0, pv_twh=31.0, wind_twh=24.0),
+        "H 15 GW Import": Params(import_cap_gw=15.0),
+        "I 3 TWh H2": Params(import_cap_gw=9.0, h2_twh=3.0),
+        "J 15 GW + 3 TWh H2": Params(import_cap_gw=15.0, h2_twh=3.0),
+        "K Stress 14 d, 9 GW + 3 TWh": Params(import_cap_gw=9.0, h2_twh=3.0),
+    }
+    # Stress: 14 Tage Dunkelflaute (Wind/PV 10 %), Kälte +15 %, Import 2 GW
+    stress = p.copy()
+    mask = (stress["time"] >= "2024-01-10") & (stress["time"] < "2024-01-24")
+    stress.loc[mask, "wind_cf"] *= 0.10
+    stress.loc[mask, "pv_cf"] *= 0.10
+    demand_stress = demand.copy()
+    demand_stress[mask] *= 1.15
+    scenarios["F Stress 14 d (2 GW)"] = Params(import_cap_gw=2.0)
+    scenarios["G Stress 14 d (9 GW)"] = Params(import_cap_gw=9.0)
+
+    rows = []
+    results = {}
+    for name, prm in scenarios.items():
+        if name.startswith(("F ", "G ", "K ")):
+            d = dispatch(stress, demand_stress, prm)
+        else:
+            d = dispatch(p, demand, prm)
+        results[name] = d
+        m = metrics(d)
+        m["Szenario"] = name
+        rows.append(m)
+        print(f"\n=== {name}")
+        for k, v in m.items():
+            if k != "Szenario":
+                print(f"  {k:32s} {v:9.2f}")
+
+    df = pd.DataFrame(rows).set_index("Szenario")
+    df.round(2).to_csv(HERE / "stunden_ergebnisse.csv")
+    results["A Europa hilft (9 GW)"].to_csv(HERE / "stunden_detail_A.csv", index=False)
+
+    lines = ["# Stündliche Dunkelflaute-Simulation", "",
+             "Wetter: Open-Meteo/ERA5 2024, 9 Standorte. Last/Wasser: synthetisch,",
+             "auf Jahreswerte kalibriert. Dispatch: siehe `stundensimulation.py`.", "",
+             "| Kennzahl | " + " | ".join(df.index) + " |",
+             "|---|" + "---:|" * len(df)]
+    for col in df.columns:
+        lines.append(f"| {col} | " + " | ".join(f"{v:.1f}" for v in df[col]) + " |")
+    (HERE / "stunden_ergebnisse.md").write_text("\n".join(lines) + "\n")
+    make_charts(results)
+    print("\nGeschrieben:", HERE / "stunden_ergebnisse.csv")
+
+
+def make_charts(results: dict[str, pd.DataFrame]) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans", "font.size": 10,
+        "axes.edgecolor": "#888888", "axes.labelcolor": "#333333",
+        "text.color": "#222222", "xtick.color": "#444444", "ytick.color": "#444444",
+        "figure.facecolor": "white", "axes.facecolor": "white",
+    })
+    d = results["A Europa hilft (9 GW)"]
+    # schlimmstes 14-Tage-Fenster (Residuallast vor Flexibilität)
+    s_res = pd.Series(np.maximum(d["residual"], 0).to_numpy())
+    i = int(s_res.rolling(14 * 24).sum().idxmax())
+    w = d.iloc[max(0, i - 14 * 24 + 1):i + 1]
+    fig, ax = plt.subplots(figsize=(11, 4.6))
+    ax.stackplot(w["time"], w["wind"], w["pv"], w["hydro_ror"], w["bio"],
+                 labels=["Wind", "PV", "Laufwasser", "Biomasse/Abfall/Gas"],
+                 colors=["#2f6f9f", "#c9a227", "#7fb3c8", "#5c8a3c"], alpha=0.9)
+    ax.plot(w["time"], w["demand"], color="#222222", lw=1.8, label="Last")
+    ax.plot(w["time"], w["import"], color="#c0504d", lw=1.2, label="Import")
+    ax.fill_between(w["time"], w["demand"] - w["unmet"], w["demand"],
+                    color="#8b0000", alpha=0.55, label="Lastabwurf")
+    ax.set_ylabel("GW")
+    ax.set_title(f"Schlimmste 14 Tage: {w['time'].iloc[0]:%d.%m.}–{w['time'].iloc[-1]:%d.%m.%Y} "
+                 f"(Szenario A, 9 GW Import)", loc="left", fontsize=11)
+    ax.legend(ncol=3, frameon=False, fontsize=8, loc="upper left")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "stunden_winter.png", dpi=170)
+    fig.savefig(FIG / "stunden_winter.svg")
+    plt.close(fig)
+
+    # Speicher über das Jahr
+    fig, ax = plt.subplots(figsize=(11, 3.8))
+    ax.plot(d["time"], d["soc_hydro"] / 1000, color="#7fb3c8", lw=1.2, label="Hydro (TWh)")
+    ax.plot(d["time"], d["soc_battery"] / 1000, color="#2f6f9f", lw=1.2, label="Batterie (TWh)")
+    ax.plot(d["time"], d["soc_h2"] / 1000, color="#5c8a3c", lw=1.2, label="H₂ (TWh)")
+    ax.set_ylabel("Speicher (TWh)")
+    ax.set_title("Speicherstände 2024: Hydro saisonal, Batterie täglich, H₂ als Reserve",
+                 loc="left", fontsize=11)
+    ax.legend(frameon=False, fontsize=9, ncol=3)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "stunden_speicher.png", dpi=170)
+    fig.savefig(FIG / "stunden_speicher.svg")
+    plt.close(fig)
+
+    # Dauerlinie der Residuallast
+    fig, ax = plt.subplots(figsize=(8.2, 4.2))
+    for name, dd in results.items():
+        s = np.sort(np.maximum(dd["residual"], 0).to_numpy())[::-1]
+        ax.plot(np.arange(len(s)) / len(s) * 100, s, lw=1.4, label=name)
+    ax.set_xlabel("Stunden im Jahr (%)")
+    ax.set_ylabel("Residuallast (GW)")
+    ax.set_title("Dauerlinie: Wie oft ist das System auf Import/Speicher angewiesen?",
+                 loc="left", fontsize=11)
+    ax.legend(frameon=False, fontsize=8)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "stunden_dauerlinie.png", dpi=170)
+    fig.savefig(FIG / "stunden_dauerlinie.svg")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()

@@ -197,11 +197,33 @@ die ehrliche Grenze.
 
 ---
 
-## 8. Reproduzieren
+## 8. Stundensimulation
+
+| Annahme | Wert | Begründung |
+|---|---:|---|
+| Wetter | ERA5 2024, 9 Standorte | Open-Meteo Archive API |
+| Auflösung | 8.784 h | Schaltjahr 2024 |
+| PV | GHI × 0,85, 38 TWh / 36,2 GW | Performance Ratio, kalibriert |
+| Wind | Leistungskurve 3–12–25 m/s, 28 TWh / 12,2 GW | generische Kurve, kalibriert |
+| Wasser | 70 % Lauf / 30 % Speicher, 48 TWh | Saisonprofil |
+| Last | 131,2 TWh, Peak ~25 GW | Temperatur + Tagesgang + Industrie + EV |
+| Speicher | Hydro 3 TWh/6 GW, Batterie 40 GWh/10 GW, H₂ 1,5 TWh/2 GW | konservativ |
+| Import | 9/15/2/0 GW | Szenarien |
+| Dispatch | Must-run → Hydro → Batterie → H₂ → Import → Lastabwurf | keine Nachfrageflexibilität |
+
+**Grenzen:** ein Wetterjahr, keine Netzengpässe, keine Intraday-Märkte, keine
+Nachfrageflexibilität, keine Klimawandel-Effekte. Die Simulation ist ein
+Stress-test, keine Prognose.
+
+---
+
+## 9. Reproduzieren
 
 ```bash
 cd 03_Modell
 python3 modell.py
+python3 varianten.py
+python3 stundensimulation.py
 ```
 
 Erzeugt:

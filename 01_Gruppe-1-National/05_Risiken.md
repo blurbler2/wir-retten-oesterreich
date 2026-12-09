@@ -23,6 +23,7 @@ Risikoscore = W × A. Alles über 12 ist planungsrelevant.
 | R14 | Fachkräftemangel | 4 | 4 | **16** | offene Stellen, Ausbildungszahlen |
 | R15 | Klimaanpassung unterfinanziert | 4 | 5 | **20** | Schadenssummen, Hitzetote |
 | R16 | Graue Energie nicht bilanziert | 3 | 3 | **9** | Materialfußabdruck, Lifecycle-CO₂ |
+| R17 | Importkapazität zu klein | 4 | 5 | **20** | Stundensimulation, Lastabwurf |
 
 ---
 
@@ -114,6 +115,18 @@ Infrastruktur, die wir gerade aufbauen.
 
 **Gegenmaßnahme:** 2,3 Mrd. €/a für Begrünung, Entsiegelung, Wasser, Wald,
 Gesundheit; Anpassung als Pflichtteil jedes Infrastrukturprojekts.
+
+---
+
+### R17 — 9 GW Import sind zu wenig
+
+**Was passiert:** Die Stundensimulation zeigt mit 9 GW Import und 1,5 TWh H₂
+**3,4 TWh Lastabwurf** (1.007 h, Spitze 9,3 GW). Mit 15 GW sinkt er auf
+0,16 TWh. Eine 14-Tage-Dunkelflaute mit 9 GW hinterlässt 4,8 TWh ungedeckt.
+
+**Gegenmaßnahme:** 12–15 GW Grenzkuppel, 3 TWh H₂, 2–3 GW Demand Response;
+Stressfall mit 5–8 TWh H₂. **Das ist die wichtigste quantitative Korrektur
+des Plans.**
 
 ---
 

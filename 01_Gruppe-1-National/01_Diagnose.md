@@ -276,7 +276,7 @@ Verzögerung bei ~40 Mt Restemissionen kostet **~40 Mt CO₂**; fünf Jahre
 | „100 % erneuerbarer Strom = Energiewende“ | Strom ist 22 % der Endenergie; Wärme und Verkehr sind fossil. |
 | „Wasserstoff löst alles“ | Strom→H₂→Strom/Wärme hat 35–45 %; direkte Elektrifizierung ist 3–4× besser. |
 | „E-Auto = Verkehrswende“ | Fläche, Stau, Reifen, Material, Ausgrenzung bleiben. |
-| „Autarkie ist möglich“ | 23 TWh Winterlücke, 9 GW Importleistung, 3 TWh Speicher. |
+| „Autarkie ist möglich“ | 23 TWh Winterlücke, 12–15 GW Importleistung, 3 TWh Speicher. |
 | „Speicher löst den Winter“ | Speicher verschieben Energie, sie erzeugen keine. 3 TWh Speicher ≠ 23 TWh Winter. |
 
 ---

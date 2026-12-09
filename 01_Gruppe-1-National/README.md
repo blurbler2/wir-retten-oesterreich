@@ -82,6 +82,7 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 | `07_Autokritik.md` | Fuck Cars mit Zahlen, Klimarat, Mythen |
 | `08_Blindspots.md` | Steuerbarkeit, Speed, graue Energie, Biogas, Speicher, Anpassung |
 | `09_Raumwaerme-und-Kuehlung.md` | Exergie, Sanierung, Wärmepumpe, Kühlung |
+| `10_Stundensimulation.md` | ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf |
 
 ---
 

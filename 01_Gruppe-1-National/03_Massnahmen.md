@@ -15,7 +15,7 @@ schuld ist.
 | 2 | Sanierung + Wärmepumpen | −40 TWh fossil | 55 Mrd. € | −14 Mt |
 | 3 | PV-Offensive | +30 TWh Strom | 21 Mrd. € | −10 Mt |
 | 4 | Wind-Offensive | +19,5 TWh Strom | 13 Mrd. € | −8 Mt |
-| 5 | Netz + Speicher | 24 GW Peak, 9 GW Import | 24 Mrd. € | Voraussetzung |
+| 5 | Netz + Speicher | 24 GW Peak, 12–15 GW Import | 26–28 Mrd. € | Voraussetzung |
 | 6 | Tempolimit + autofreie Zonen | −3 TWh, −500 Tote/Verletzte | 1 Mrd. € | −1,5 Mt |
 | 7 | Öffi + Rad + Nachtzüge | −10 TWh Straße | 18 Mrd. € | −4 Mt |
 | 8 | Preise + Steuern + Verbrenner-Ende | −15 TWh Öl | −1 Mrd. € (Einnahmen) | −6 Mt |
@@ -129,8 +129,8 @@ will, muss mehr Fläche und mehr Netz finanzieren – und mehr Konflikt.
 
 ## 5. Netz- und Speicheroffensive
 
-**Ziel:** 24 GW Spitzenlast, 9 GW Import, 3 TWh Speicherhydro, 40 GWh
-Batterien, 1–2 TWh H₂-Speicher.
+**Ziel:** 24 GW Spitzenlast, **12–15 GW Import**, 3 TWh Speicherhydro, 40 GWh
+Batterien, 3 TWh H₂-Speicher (Stundensimulation: 9 GW → 3,4 TWh Lastabwurf).
 
 | Element | Menge | Kosten |
 |---|---:|---:|
@@ -138,7 +138,8 @@ Batterien, 1–2 TWh H₂-Speicher.
 | 110-kV-Verteilnetz | Verstärkung, Digitalisierung | 5 Mrd. € |
 | Batterien | 10 GW / 40 GWh | 12 Mrd. € |
 | Pumpspeicher | +1 GW / +0,5 TWh | 2 Mrd. € |
-| H₂-Speicher | 1–2 TWh | 1 Mrd. € |
+| H₂-Speicher | 3 TWh | 2 Mrd. € |
+| Grenzkuppel | 12–15 GW | 2–4 Mrd. € |
 
 **Akteur:** APG, Landesnetzbetreiber, E-Control, Länder.
 **Rechtsgrundlage:** ElWOG, TAEV, UVP-G, EU-TEN-E.

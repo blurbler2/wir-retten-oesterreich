@@ -217,7 +217,7 @@ Dimensionen meinen – nicht nur die Jahresbilanz.
 ## 7. Was das für die Pläne bedeutet
 
 - **G1** setzt auf heimische Erzeugung und Speicher, muss aber im Winter
-  23 TWh importieren. Die kritische Größe ist die **Importkapazität** (9 GW),
+  23 TWh importieren. Die kritische Größe ist die **Importkapazität** (12–15 GW; 9 GW → 3,4 TWh Lastabwurf).
   nicht die Jahresmenge.
 - **G2** setzt auf europäische Arbeitsteilung und muss die **Verfügbarkeit** der
   Importe sichern (H₂, Strom, CO₂). Die kritische Größe ist die

@@ -12,7 +12,7 @@ stimmt, gewinnt Glaubwürdigkeit.
 das Ziel. Die 23 TWh sind keine Jahreslücke, sondern eine saisonale
 Verschiebung: Im Sommer exportieren wir 13 TWh, im Winter importieren wir 23.
 Das ist günstiger als 20 TWh zusätzlichen Speicher zu bauen, der 9 Monate leer
-steht. Entscheidend ist, dass die **9 GW Importkapazität** vertraglich und
+steht. Entscheidend ist, dass die **12–15 GW Importkapazität** vertraglich und
 physisch gesichert sind – nicht, dass wir sie nicht brauchen.
 
 **Konzession:** Wer 100 % Autarkie will, braucht entweder 30 % weniger
@@ -102,7 +102,7 @@ vergleichbar – nur das eine produziert Strom, das andere steht.
 ## 8. „Das Netz schafft das nicht.“
 
 **Antwort:** Deshalb ist der Netzausbau **Maßnahme 5** und die erste im
-Zeitplan. 24 GW Peak statt 12 GW, 9 GW Import, 380-kV-Ring, digitale
+Zeitplan. 24 GW Peak statt 12 GW, 12–15 GW Import, 380-kV-Ring, digitale
 Leitungsauskunft. Das ist teuer (16 Mrd. €), aber es ist die Voraussetzung –
 nicht die Folge.
 
@@ -125,7 +125,7 @@ Wärmepumpe.
 ## 10. „Speicher gibt es nicht.“
 
 **Antwort:** Wir haben 3 TWh Speicherhydro, 40 GWh Batterien, 1–2 TWh
-H₂-Speicher und 9 GW Import. Das ist keine Woche Autarkie, aber es ist
+H₂-Speicher und 12–15 GW Import. Das ist keine Woche Autarkie, aber es ist
 **genug für die Residuallast**. Die Batterien verschieben Tag/Nacht, die
 Pumpspeicher Wochen, H₂ den Winter.
 
@@ -137,7 +137,7 @@ Dunkelflaute braucht es H₂ und Import. Deshalb die Reserve.
 ## 11. „Im Winter gibt es Dunkelflaute – dann steht alles.“
 
 **Antwort:** Deshalb planen wir **gesicherte Leistung**: 1 TWh Gas-CHP,
-3 TWh Speicherhydro, 9 GW Import, Lastmanagement, H₂. Eine Dunkelflaute ist
+3 TWh Speicherhydro, 12–15 GW Import, Lastmanagement, H₂. Eine Dunkelflaute ist
 kein Argument gegen Erneuerbare, sondern für **Reserve**. Jedes System hat
 Reserve – auch das heutige (Gaskraftwerke, Pumpspeicher, Import).
 
@@ -248,7 +248,7 @@ größte Unsicherheit – deshalb die Sensitivität „schwaches Jahr“.
 ## 20. „Was, wenn die EU nicht mitmacht?“
 
 **Antwort:** Dann ist G1 die **Versicherung**. Wir haben 87 %
-Selbstversorgung, 3 TWh Speicher, 9 GW Import, 121 TWh heimische Erzeugung.
+Selbstversorgung, 3 TWh Speicher, 12–15 GW Import, 121 TWh heimische Erzeugung.
 G2 wäre ohne EU-Kooperation nicht lebensfähig; G1 wäre langsamer, aber
 weiterhin funktionsfähig.
 
@@ -325,9 +325,22 @@ vergüten.
 
 ---
 
+## 26. „Eure 9 GW Import reichen nicht.“
+
+**Antwort:** Richtig. Die Stundensimulation mit ERA5-Wetter 2024 zeigt:
+9 GW + 1,5 TWh H₂ → **3,4 TWh Lastabwurf** (1.007 h, Spitze 9,3 GW).
+Mit **15 GW** sind es **0,16 TWh**. Deshalb fordern wir **12–15 GW
+Grenzkuppel** oder **3 TWh H₂ + 2–3 GW Demand Response**. Die Jahresbilanz
+war richtig, die Leistungsbilanz war zu optimistisch.
+
+**Konzession:** 15 GW sind nur mit europäischer Kooperation und Netzausbau
+möglich. Genau deshalb ist G1 keine Autarkie.
+
+---
+
 ## Die fünf gefährlichsten Fragen
 
-1. **„Wie viel importiert ihr im Winter?“** → 23 TWh, 9 GW, 4 Monate.
+1. **„Wie viel importiert ihr im Winter?“** → 23 TWh, 12–15 GW, 4 Monate.
    Sofort einräumen, dann erklären, warum das günstiger ist als 20 TWh
    Speicher.
 2. **„Was kostet es pro Haushalt?“** → 633 €/Person/a Investition, aber
@@ -347,7 +360,7 @@ vergüten.
 
 - **Nicht die Prämisse akzeptieren.** „Autarkie“ ist keine physikalische
   Notwendigkeit. „Verbot“ ist ein Framing. „Zu teuer“ ist eine Behauptung.
-- **Zahlen zuerst.** „23 TWh, 9 GW, 13,8 Mrd. €“ – dann die Erklärung.
+- **Zahlen zuerst.** „23 TWh, 12–15 GW, 13,8 Mrd. €“ – dann die Erklärung.
 - **Konzession einbauen.** „Ja, das ist der schwächste Punkt.“ Wer alles
   verteidigt, wirkt unglaubwürdig.
 - **Nicht improvisieren.** Die drei Kernzahlen (23 TWh, 87 %, 13,8 Mrd. €)

@@ -358,7 +358,28 @@ Monitoring, Klimarat-Jahresbericht, Gemeinde-Beteiligung, Bodenschutz-Ziel
 
 ---
 
-## 9. Die fünf Sätze für die Verteidigung
+## 9. Stundensimulation: Die Leistung fehlt
+
+Die stündliche Simulation mit ERA5-Wetter 2024 (Kapitel
+`10_Stundensimulation.md`) bestätigt die **Energie**, aber nicht die
+**Leistung**:
+
+| Fall | Lastabwurf | Stunden | Spitze |
+|---|---:|---:|---:|
+| 9 GW Import + 1,5 TWh H₂ | **3,4 TWh** | 1.007 | 9,3 GW |
+| 15 GW Import | **0,16 TWh** | 144 | 3,3 GW |
+| 3 TWh H₂, 9 GW | 3,07 TWh | 918 | 9,3 GW |
+| 15 GW + 3 TWh H₂ | 0,15 TWh | 128 | 3,3 GW |
+| 14-Tage-Stress, 9 GW | **4,8 TWh** | 1.169 | 13,6 GW |
+| 14-Tage-Stress, 2 GW | **17,0 TWh** | 2.337 | 20,6 GW |
+
+**Die Korrektur:** 9 GW Import sind zu wenig. Der Plan braucht **12–15 GW**
+oder **3 TWh H₂ + 2–3 GW Demand Response**. Eine europaweite 14-Tage-
+Dunkelflaute ist der echte Stress – dann helfen Importe nicht.
+
+---
+
+## 10. Die sechs Sätze für die Verteidigung
 
 1. **„Das Regal ist leer.“** 36 GW PV brauchen eine Steuer- und
    Kommunikationsschicht, die es heute nicht massentauglich gibt. Das ist
@@ -372,18 +393,24 @@ Monitoring, Klimarat-Jahresbericht, Gemeinde-Beteiligung, Bodenschutz-Ziel
    Nettoimport um 4 TWh; 20 TWh Strom sind nicht gedeckt.
 5. **„Anpassung ist die Versicherung.“** 2 Mrd. €/a Schäden heute, bis
    10 Mrd. €/a drohen; 2,3 Mrd. €/a Anpassung sind billiger.
+6. **„Die Jahresbilanz lügt über die Leistung.“** 9 GW Import decken die
+   Energie, aber nicht die Spitze: 3,4 TWh Lastabwurf. 15 GW oder 3 TWh H₂
+   plus Demand Response sind nötig.
 
 ---
 
-## 10. Was ich als Nächstes in den Plan aufnehmen würde
+## 11. Was bereits eingebaut ist
 
-- [ ] Maßnahme 13: **Steuerbarkeit, Observability, Cybersecurity** (2–3 Mrd. €).
-- [ ] Maßnahme 14: **Suffizienz, Reparierbarkeit, graue Energie** (Ziel −20 % Material).
-- [ ] Kapitel **Klimaanpassung** mit 2,3 Mrd. €/a und Indikatoren.
-- [ ] **Speed-Check** als eigene Folie (2030-Raten vs. historisch).
-- [ ] **Biogas-Variante** als Winterreserve (4 TWh) und Potenzialgrenze.
-- [ ] **Speicher-Bilanz** (Stunden-CO₂, keine Förderung ohne Kriterium).
-- [ ] **Klimarat-Monitoring** und Verfassungs-/Bodenschutz-Forderung.
-- [ ] **CO₂-Grenze** im Modell klarstellen: Betrieb + Prozess, nicht Lifecycle.
+- [x] Maßnahme 13: **Steuerbarkeit, Observability, Cybersecurity** (2–3 Mrd. €).
+- [x] Maßnahme 14: **Suffizienz, Reparierbarkeit, graue Energie** (Ziel −20 % Material).
+- [x] Kapitel **Klimaanpassung** mit 2,3 Mrd. €/a und Indikatoren.
+- [x] **Speed-Check** als eigene Folie (2030-Raten vs. historisch).
+- [x] **Biogas-Variante** als Winterreserve (4 TWh) und Potenzialgrenze.
+- [x] **Speicher-Bilanz** (Stunden-CO₂, keine Förderung ohne Kriterium).
+- [x] **Klimarat-Monitoring** und Verfassungs-/Bodenschutz-Forderung.
+- [x] **CO₂-Grenze** im Modell klarstellen: Betrieb + Prozess, nicht Lifecycle.
+- [x] **Stündliche Dunkelflaute-Simulation** mit ERA5-Wetter 2024.
 
-Die ersten drei sind die wichtigsten. Alles andere ist Detail.
+Offen bleibt: **Nachfrageflexibilität** (2–3 GW) als eigener Dispatch-Block,
+**stündliche CO₂-Bilanz** des Speichers und ein **europäisches
+Korrelationsszenario** (Dunkelflaute in mehreren Ländern gleichzeitig).

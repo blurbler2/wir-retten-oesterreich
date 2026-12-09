@@ -30,6 +30,7 @@ europäisch denkt.
 | 17 | **Suffizienz/graue Energie** | billigste Dekarbonisierung | −14 Mt einmalig | 2 Mrd. € |
 | 18 | **Klimaanpassung** | Schäden 2 → 10 Mrd. €/a | 2,3 Mrd. €/a | 2,3 Mrd. €/a |
 | 19 | **Biogas-Winterreserve** | dispatchbar, heimisch | +4 TWh | 0,4 Mrd. €/a |
+| 20 | **12–15 GW Importkapazität** | Stundensimulation: 9 GW → 3,4 TWh Lastabwurf | 12–15 GW | 2–4 Mrd. € |
 
 ---
 
