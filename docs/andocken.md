@@ -16,6 +16,9 @@ Diese Datei ist der Entscheidungs- und Outreach-Pack.
 
 **Empfehlung:** Spur B zuerst, weil sie in 90 Tagen realen Kontakt erzeugt;
 Spur A parallel nur, wenn eine Abschlussarbeit ohnehin ansteht.
+**Gewählt:** Spur B, Pilotregion **Römerland Carnuntum** —
+Screening und sendefertige Mail in `docs/kem-pilot-carnuntum.md` und
+`docs/outreach/kem-email-carnuntum.md`.
 
 ## Spur B: KEM-Region
 
