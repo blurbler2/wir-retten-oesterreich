@@ -249,6 +249,8 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
     dis_b = np.zeros(n)
     dis_h2 = np.zeros(n)
     dis_dr = np.zeros(n)
+    chg_h = np.zeros(n)
+    chg_b = np.zeros(n)
     chg_dr = np.zeros(n)
     reserve = np.zeros(n)
     ely = np.zeros(n)
@@ -270,6 +272,7 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
         else:
             c = min(-r, prm.hydro_max_gw, cap_h - soc_h)
             soc_h += c
+            chg_h[i] = c
             r += c
 
         if r > 0:
@@ -280,6 +283,7 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
         else:
             c = min(-r, prm.battery_gw, (cap_b - soc_b) / prm.battery_eff)
             soc_b += c * prm.battery_eff
+            chg_b[i] = c
             r += c
 
         # Demand Response: virtueller Speicher (Last verschieben, nicht abschalten)
@@ -338,6 +342,7 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
         "wind": wind, "pv": pv, "hydro_ror": ror, "bio": bio,
         "must": must, "residual": residual,
         "hydro": dis_h, "battery": dis_b, "h2": dis_h2,
+        "hydro_charge": chg_h, "battery_charge": chg_b,
         "dr": dis_dr, "dr_charge": chg_dr,
         "import": imp, "reserve": reserve, "ely": ely,
         "export": exp, "curtail": curt, "unmet": unmet,

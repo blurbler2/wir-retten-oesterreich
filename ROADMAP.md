@@ -47,7 +47,7 @@ Ziel: Zahlenfehler strukturell unmöglich machen; jede Annahme hat eine Quelle.
       Erzeugung, Nachfrage, Speicher und Reserve. Modell liest daraus.
 - [x] **1.2 CI** (`.github/workflows/ci.yml`): `check_konsistenz.py` +
       `pytest`; rot bei Summenfehlern (Issues #1/#2).
-- [ ] **1.3 Tests**:
+- [x] **1.3 Tests**:
       `test_energieerhaltung` (Erzeugung + Import + Lastabwurf ≈ Last +
       Export + Abregelung ±2 %), `test_basis_erfuellt_standard`
       (12 GW + 6 GW Reserve → LOLE ≤ 3 h), `test_elektrolyse_jahresziel`
@@ -59,7 +59,7 @@ Ziel: Zahlenfehler strukturell unmöglich machen; jede Annahme hat eine Quelle.
       Mrd. € in „Sonstiges“, 3 TWh H₂/Biomethan; 12 GW + 6 GW → 0.
 - [ ] **1.6 `git tag v2.2-final`** und `v2.2` im README verlinken.
 
-**DoD:** CI grün, `make check` lokal grün, Tag gesetzt. (CI/checks erledigt; Tag folgt.)
+**DoD:** CI grün, `make check` lokal grün, Tag gesetzt. (CI/checks und drei Tests erledigt; Tag folgt.)
 
 ---
 

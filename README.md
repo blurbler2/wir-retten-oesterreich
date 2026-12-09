@@ -120,7 +120,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 tests/
   check_konsistenz.py           Summen, Winterlücke, Stundensimulation, Textsweep
-  test_stundensimulation.py     Elektrolyse-Jahresziel und Reserve-Standard
+  test_stundensimulation.py     Energieerhaltung, Elektrolyse-Ziel, Reserve-Standard
 .github/workflows/ci.yml        CI mit uv: check + pytest
 pyproject.toml / uv.lock        Reproduzierbare Umgebung
 Makefile                        make all / check / sim / test

@@ -19,6 +19,16 @@ def _run(import_gw: float, reserve_gw: float, h2_twh: float):
     return sim.dispatch(profiles, demand, params)
 
 
+def test_energieerhaltung() -> None:
+    """Erzeugung + Import + Lastabwurf ≈ Last + Export + Abregelung + Laden."""
+    d = _run(9.0, 0.0, 1.5)
+    supply = (d["must"] + d["hydro"] + d["battery"] + d["h2"] + d["dr"]
+              + d["import"] + d["reserve"] + d["unmet"]).sum()
+    sink = (d["demand"] + d["ely"] + d["export"] + d["curtail"]
+            + d["hydro_charge"] + d["battery_charge"] + d["dr_charge"]).sum()
+    assert abs(supply - sink) / sink < 0.02, f"Bilanz: {supply:.1f} vs {sink:.1f}"
+
+
 def test_elektrolyse_jahresziel() -> None:
     d = _run(9.0, 0.0, 1.5)
     ely = d["ely"].sum() / 1000
