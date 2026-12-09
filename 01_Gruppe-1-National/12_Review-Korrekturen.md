@@ -73,17 +73,16 @@ Konsistent: 48 TWh / 3.400 h = **14,1 GW** (Bestand + ~1,4 GW Zubau).
 
 ### A4 — Nettoimport ist nicht 3,6 TWh
 
-Stundensimulation A (nach Fix der Elektrolyse-Doppelzählung): Import
-**17,4 TWh**, Export **8,6 TWh**, Abregelung **1,9 TWh**. Nettoimport =
-17,4 − 8,6 = **8,8 TWh** — plausibel nahe am Monatsmodell (10,2 TWh).
-Die Differenz ist Speicherverlust/Abregelung.
+Stundensimulation A (flexible Elektrolyse): Import **19,5 TWh**, Export
+**8,3 TWh**, Abregelung **1,2 TWh**. Nettoimport = 19,5 − 8,3 = **11,2 TWh**
+— plausibel nahe am Monatsmodell (10,2 TWh).
 
-**Wichtiger Fix (B-Restfrage):** Die Elektrolyse ist als fixe Last in den
-131,2 TWh enthalten. Der H₂-Speicher wurde zusätzlich aus Überschuss geladen
-— das war eine Doppelzählung. Jetzt ist der H₂-Speicher eine strategische
-Reserve; Überschuss geht nur in Batterie/DR/Export/Abregelung. Die alten
-Werte 16,4/6,8/9,6 sind damit überholt. Das Review-Rechnung 3,6 bleibt
-falsch, weil sie den Sommerüberschuss vollständig exportiert annimmt.
+**Wichtiger Fix (B-Restfrage):** Die Elektrolyse ist jetzt **flexibel**:
+117,4 TWh fixe Last + 13,8 TWh Jahresziel als Senke (max. 3,9 GW), zuerst
+Überschuss, dann Netzbezug in Schwachlast. Der H₂-Speicher ist strategische
+Reserve und wird nicht zusätzlich aus Überschuss geladen. Die alten Werte
+16,4/6,8/9,6 sind überholt; das Review-Rechnung 3,6 bleibt falsch, weil sie
+den Sommerüberschuss vollständig exportiert annimmt.
 
 ### B9 — Batterie-Ersatz ist enthalten
 

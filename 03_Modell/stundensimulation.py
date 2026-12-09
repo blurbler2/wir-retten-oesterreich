@@ -57,6 +57,12 @@ FIG = HERE / "abbildungen"
 DATA.mkdir(exist_ok=True)
 FIG.mkdir(exist_ok=True)
 
+# Fixe Last ohne Elektrolyse: 131,2 TWh Gesamtnachfrage minus 13,8 TWh
+# Elektrolyse-Strom. Die Elektrolyse läuft als flexible Senke (siehe dispatch).
+FIXED_DEMAND_TWH = 117.4
+ELECTROLYSIS_TWH = 13.8
+ELECTROLYSIS_GW = 3.9
+
 # ---------------------------------------------------------------------------
 # 1. Wetterdaten
 # ---------------------------------------------------------------------------
@@ -154,7 +160,7 @@ def build_profiles(df: pd.DataFrame) -> pd.DataFrame:
 # 2. Lastprofil
 # ---------------------------------------------------------------------------
 
-def build_demand(p: pd.DataFrame) -> pd.Series:
+def build_demand(p: pd.DataFrame, total_twh: float = FIXED_DEMAND_TWH) -> pd.Series:
     n = len(p)
     h = p["time"].dt.hour.to_numpy()
     dow = p["time"].dt.dayofweek.to_numpy()
@@ -179,7 +185,7 @@ def build_demand(p: pd.DataFrame) -> pd.Series:
     ev[(h >= 0) & (h <= 5)] = 0.4
     ev = ev / ev.mean() * (12.0 / 8.784)
     demand = base + heat + cool + traffic + ev
-    demand = demand / demand.mean() * (131.2 / 8.784)   # GW
+    demand = demand / demand.mean() * (total_twh / 8.784)   # GW
     return pd.Series(demand, index=p.index)
 
 
@@ -207,6 +213,10 @@ class Params:
     dr_gwh: float = 0.0
     dr_eff: float = 0.90
     reserve_gw: float = 0.0
+    ely_twh: float = ELECTROLYSIS_TWH
+    ely_gw: float = ELECTROLYSIS_GW
+    ely_netzbezug: bool = True
+    ely_grid_threshold_gw: float = 2.0
 
 
 def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
@@ -238,6 +248,8 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
     dis_dr = np.zeros(n)
     chg_dr = np.zeros(n)
     reserve = np.zeros(n)
+    ely = np.zeros(n)
+    ely_remaining = prm.ely_twh * 1000.0          # GWh Elektrolyse-Strom
     soc_h_arr = np.zeros(n)
     soc_b_arr = np.zeros(n)
     soc_h2_arr = np.zeros(n)
@@ -287,6 +299,22 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
         # Kein zusätzliches Laden des H2-Speichers aus Überschuss: die
         # Elektrolyse ist bereits in der fixen Last (131,2 TWh) enthalten.
 
+        # Flexible Elektrolyse: zuerst Überschuss, dann Netzbezug in
+        # Schwachlaststunden (Residuallast < Schwellwert). Max. 3,9 GW,
+        # Jahresziel 13,8 TWh. Kein zusätzliches H2-Speicherladen.
+        if ely_remaining > 1e-9:
+            if r < 0:
+                x = min(-r, prm.ely_gw, ely_remaining)
+                ely[i] = x
+                ely_remaining -= x
+                r += x
+            elif prm.ely_netzbezug and r < prm.ely_grid_threshold_gw:
+                x = min(prm.ely_grid_threshold_gw - r, prm.ely_gw,
+                        ely_remaining)
+                ely[i] = x
+                ely_remaining -= x
+                r += x
+
         if r > 0:
             imp[i] = min(r, prm.import_cap_gw)
             r -= imp[i]
@@ -308,8 +336,9 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
         "must": must, "residual": residual,
         "hydro": dis_h, "battery": dis_b, "h2": dis_h2,
         "dr": dis_dr, "dr_charge": chg_dr,
-        "import": imp, "reserve": reserve, "export": exp, "curtail": curt,
-        "unmet": unmet,
+        "import": imp, "reserve": reserve, "ely": ely,
+        "export": exp, "curtail": curt, "unmet": unmet,
+        "ely_remaining_gwh": ely_remaining,
         "soc_hydro": soc_h_arr, "soc_battery": soc_b_arr,
         "soc_h2": soc_h2_arr, "soc_dr": soc_dr_arr,
     })
@@ -360,7 +389,10 @@ def metrics(d: pd.DataFrame) -> dict[str, float]:
     worst7 = s.rolling(7 * 24).sum().max() / 1000
     worst14 = s.rolling(14 * 24).sum().max() / 1000
     return {
-        "Last (TWh)": d["demand"].sum() / 1000,
+        "Last fix (TWh)": d["demand"].sum() / 1000,
+        "Elektrolyse (TWh)": d["ely"].sum() / 1000,
+        "Gesamtnachfrage (TWh)": (d["demand"].sum() + d["ely"].sum()) / 1000,
+        "Elektrolyse-Rest (TWh)": d["ely_remaining_gwh"].iloc[-1] / 1000,
         "Erzeugung must-run (TWh)": d["must"].sum() / 1000,
         "Importe (TWh)": d["import"].sum() / 1000,
         "Reserve (TWh)": d["reserve"].sum() / 1000,

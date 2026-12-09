@@ -3,7 +3,7 @@
 **Warum dieses Kapitel?** Das Monatsmodell sagt: 23 TWh Winterlücke, 10 TWh
 Nettoimport, 9 GW Importkapazität. Die Stundensimulation sagt: **Die Energie
 stimmt, die Leistung nicht.** Mit 9 GW Import und 1,5 TWh H₂-Reserve bleiben
-**3,4 TWh Last ungedeckt** – 1.023 Stunden im Jahr, Spitze 9,3 GW.
+**1,2 TWh Last ungedeckt** – 481 Stunden im Jahr, Spitze 6,9 GW.
 
 Das ist der wichtigste Blindspot des ganzen Plans: **Der Winter ist kein
 Mengenproblem, sondern ein Leistungs- und Speicherproblem.**
@@ -54,12 +54,12 @@ die **Physik der Bilanz**, nicht die Netzsicherheit im Detail.
 
 | Kennzahl | A 9 GW | B 2 GW | C 0 GW | D kein H₂ | E PV 31/Wind 24 |
 |---|---:|---:|---:|---:|---:|
-| Importe (TWh) | 17,4 | 5,3 | 0,0 | 17,9 | 20,7 |
-| Exporte (TWh) | 8,6 | 8,6 | 8,6 | 8,6 | 4,3 |
-| **Lastabwurf (TWh)** | **3,40** | **15,5** | **20,8** | **3,7** | **4,3** |
-| Stunden mit Lastabwurf | 1.023 | 2.448 | 2.801 | 1.091 | 1.279 |
-| Max. Lastabwurf (GW) | 9,3 | 16,3 | 18,3 | 9,9 | 9,9 |
-| Max. Residuallast (GW) | 20,6 | 20,6 | 20,6 | 20,6 | 20,6 |
+| Importe (TWh) | 19,5 | 11,5 | 0,0 | 20,1 | 24,0 |
+| Exporte (TWh) | 8,3 | 8,3 | 8,3 | 8,2 | 4,1 |
+| **Lastabwurf (TWh)** | **1,17** | **9,21** | **20,70** | **1,35** | **1,78** |
+| Stunden mit Lastabwurf | 481 | 1.857 | 5.837 | 534 | 729 |
+| Max. Lastabwurf (GW) | 6,9 | 13,9 | 15,9 | 7,4 | 6,9 |
+| Max. Residuallast (GW) | 18,0 | 18,0 | 18,0 | 18,0 | 18,0 |
 | Schlimmste 14 Tage (TWh) | 4,3 | 4,3 | 4,3 | 4,3 | 4,5 |
 | Längste Dunkelflaute (h) | 42 | 42 | 42 | 42 | 89 |
 
@@ -67,14 +67,14 @@ die **Physik der Bilanz**, nicht die Netzsicherheit im Detail.
 
 | Kennzahl | A 9 GW | H 15 GW | I 3 TWh H₂ | J 15 GW + 3 TWh H₂ |
 |---|---:|---:|---:|---:|
-| Lastabwurf (TWh) | 3,40 | **0,16** | 3,11 | **0,15** |
-| Stunden mit Lastabwurf | 1.023 | 144 | 958 | 128 |
-| Max. Lastabwurf (GW) | 9,33 | 3,33 | 9,33 | 3,33 |
-| Importe (TWh) | 17,4 | 20,6 | 16,8 | 19,8 |
+| Lastabwurf (TWh) | 1,17 | **0,01** | 1,07 | **0,01** |
+| Stunden mit Lastabwurf | 481 | 17 | 423 | 17 |
+| Max. Lastabwurf (GW) | 6,90 | 0,90 | 6,90 | 0,90 |
+| Importe (TWh) | 19,5 | 20,7 | 18,8 | 19,9 |
 
 **Reserve:** Mit **12 GW Kuppel + 6 GW inländischer Reserve** (Modell S)
-sinkt der Lastabwurf auf **0,00 TWh** (7 h mit minimalem Restdefizit,
-Importe 19,0 TWh, Reserve 1,0 TWh). Die Reserve ist die Versicherung, nicht
+sinkt der Lastabwurf auf **0,00 TWh** (0 h; Importe 19,7 TWh,
+Reserve 0,2 TWh). Die Reserve ist die Versicherung, nicht
 der Import.
 
 ### Demand Response: 3 GW, 24 GWh
@@ -84,14 +84,14 @@ abgeschaltet. 3 GW, 24 GWh Tagespuffer, 90 % Effizienz.
 
 | Kennzahl | A 9 GW | A2 + DR | N + DR 100 GWh | L + 3 TWh H₂ + DR |
 |---|---:|---:|---:|---:|
-| Lastabwurf (TWh) | 3,40 | 3,40 | 3,40 | 3,11 |
-| Max. Lastabwurf (GW) | 9,33 | 9,33 | 9,33 | 9,33 |
+| Lastabwurf (TWh) | 1,17 | 1,17 | 1,16 | 1,07 |
+| Max. Lastabwurf (GW) | 6,90 | 6,90 | 6,90 | 6,90 |
 | DR-Entlastung (TWh) | 0,00 | 0,15 | 0,34 | 0,15 |
 
 ![Demand-Response-Vergleich](../03_Modell/abbildungen/dr_vergleich.png)
 
 **Befund:** DR verschiebt **0,15–0,34 TWh**, senkt den Lastabwurf aber kaum
-(3,40 → 3,40). Der Grund ist physikalisch: In einer Dunkelflaute gibt es
+(1,17 → 1,17). Der Grund ist physikalisch: In einer Dunkelflaute gibt es
 keinen Überschuss, den man verschieben könnte. DR ist ein
 **Leistungs-/Peak-Werkzeug**, kein Energie- oder Saisonspeicher.
 
@@ -106,10 +106,10 @@ begrenzt.
 
 | Kennzahl | F 2 GW | G 9 GW | K 9 GW + 3 TWh H₂ |
 |---|---:|---:|---:|
-| Lastabwurf (TWh) | **17,0** | **4,8** | **4,5** |
-| Max. Lastabwurf (GW) | 20,6 | 13,6 | 12,1 |
+| Lastabwurf (TWh) | **11,2** | **2,05** | **1,85** |
+| Max. Lastabwurf (GW) | 16,7 | 9,7 | 8,7 |
 | Längste Serie >15 GW (h) | 212 | 212 | 212 |
-| Importe (TWh) | 5,3 | 18,1 | 17,7 |
+| Importe (TWh) | 11,3 | 20,5 | 19,9 |
 
 ![Stündliche Bilanz, schlimmste 14 Tage](../03_Modell/abbildungen/stunden_winter.png)
 
@@ -124,26 +124,26 @@ begrenzt.
 ### 1. Die Jahresenergie stimmt – die Leistung nicht
 
 Das Monatsmodell sagt 23 TWh Winterlücke; die Stundensimulation deckt
-**20,8 TWh** davon (17,4 TWh Import + 3,4 TWh Lastabwurf). Die Größenordnung
+**20,7 TWh** davon (19,5 TWh Import + 1,2 TWh Lastabwurf). Die Größenordnung
 ist konsistent. Aber die **Verteilung** ist anders: 9 GW Import reichen nicht,
 um die Lücke in der Spitze zu schließen.
 
 ### 2. 9 GW Import sind zu wenig
 
-Mit 9 GW bleiben **3,4 TWh** ungedeckt, in 1.023 Stunden, Spitze 9,3 GW.
-Mit **15 GW** sinkt der Lastabwurf auf **0,16 TWh**. Die Importkapazität ist
+Mit 9 GW bleiben **1,2 TWh** ungedeckt, in 481 Stunden, Spitze 6,9 GW.
+Mit **15 GW** sinkt der Lastabwurf auf **0,01 TWh**. Die Importkapazität ist
 die kritische Größe – nicht die Jahresmenge.
 
 ### 3. 3 TWh H₂ allein reicht nicht
 
-3 TWh H₂-Reserve senken den Lastabwurf nur auf 3,07 TWh. Erst
-**15 GW + 3 TWh H₂** machen das System robust (0,15 TWh). H₂ ist ein
+3 TWh H₂-Reserve senken den Lastabwurf nur auf 1,07 TWh. Erst
+**15 GW + 3 TWh H₂** machen das System robust (0,01 TWh). H₂ ist ein
 **Energie**-Baustein, kein **Leistungs**-Baustein.
 
 ### 4. Eine 14-Tage-Dunkelflaute ist der echte Stress
 
-Mit 9 GW Import bleiben in einem 14-Tage-Stress **4,8 TWh** ungedeckt; mit
-2 GW sind es **17 TWh**. Das ist kein Wetterjahr-Problem, sondern ein
+Mit 9 GW Import bleiben in einem 14-Tage-Stress **2,1 TWh** ungedeckt; mit
+2 GW sind es **11,2 TWh**. Das ist kein Wetterjahr-Problem, sondern ein
 **europäisches Korrelationsproblem**: Wenn halb Europa gleichzeitig
 Dunkelflaute hat, helfen Importe nicht. Dagegen braucht es:
 **5–8 TWh H₂-Speicher**, **15+ GW Import** und eine **gesicherte Reserve**
@@ -171,13 +171,13 @@ kein saisonaler Speicher – sie sind ein Puffer.
 | Importkapazität | 9–10 GW | **12–15 GW** (DR ersetzt sie nicht) |
 | Demand Response | nicht modelliert | **3 GW / 24 GWh** für Peak-Shaving |
 | H₂-Reserve | 1–2 TWh | **3 TWh** (Stress: 5–8 TWh) |
-| Winterlücke | 23 TWh | 23 TWh **Energie**, aber **20,6 GW Residuallast** |
-| Lastabwurf | nicht quantifiziert | 3,4 TWh bei 9 GW; 0,2 TWh bei 15 GW |
+| Winterlücke | 23 TWh | 23 TWh **Energie**, aber **18,0 GW Residuallast** |
+| Lastabwurf | nicht quantifiziert | 1,2 TWh bei 9 GW; 0,01 TWh bei 15 GW; 0 bei 12 GW + Reserve |
 | Kosten | 146 Mrd. € | +2–4 Mrd. € Grenzkuppel/Netz, +1–2 Mrd. € H₂-Speicher |
 
 **Die politische Konsequenz:** „9 GW Import“ war eine Annahme, kein Beweis.
 Die Stundensimulation zeigt, dass sie zu knapp ist. Wer 9 GW baut, plant
-**3,4 TWh Lastabwurf** ein – das ist kein Blackout, aber Abschaltung von
+**1,2 TWh Lastabwurf** ein – das ist kein Blackout, aber Abschaltung von
 Industrie, Wärmepumpen oder E-Autos. Das muss man ehrlich sagen.
 
 **DR ist kein Ersatz:** 3 GW Demand Response sind für den Peak sinnvoll,

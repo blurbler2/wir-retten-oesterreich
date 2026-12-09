@@ -329,9 +329,9 @@ vergüten.
 ## 26. „Eure 9 GW Import reichen nicht.“
 
 **Antwort:** Richtig. Die Stundensimulation mit ERA5-Wetter 2024 zeigt:
-9 GW + 1,5 TWh H₂ → **3,4 TWh Lastabwurf** (1.023 h, Spitze 9,3 GW).
-Mit **15 GW** sind es **0,16 TWh**; mit **12 GW Kuppel + 6 GW inländischer
-Reserve** sind es **0,00 TWh** (Modell S). Deshalb fordern wir **12–15 GW
+9 GW + 1,5 TWh H₂ → **1,2 TWh Lastabwurf** (481 h, Spitze 6,9 GW).
+Mit **15 GW** sind es **0,01 TWh**; mit **12 GW Kuppel + 6 GW inländischer
+Reserve** sind es **0,00 TWh** (Modell S, 0 h). Deshalb fordern wir **12–15 GW
 Grenzkuppel plus 6 GW Reserve**, **3 TWh H₂** und **3 GW Demand Response**. DR allein hilft
 nicht: 3 GW/24 GWh verschieben nur 0,15 TWh, weil in der Dunkelflaute nichts
 zu verschieben ist. Die Jahresbilanz war richtig, die Leistungsbilanz war zu

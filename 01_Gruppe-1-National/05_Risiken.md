@@ -121,8 +121,8 @@ Gesundheit; Anpassung als Pflichtteil jedes Infrastrukturprojekts.
 ### R17 — 9 GW Import sind zu wenig
 
 **Was passiert:** Die Stundensimulation zeigt mit 9 GW Import und 1,5 TWh H₂
-**3,4 TWh Lastabwurf** (1.023 h, Spitze 9,3 GW). Mit 15 GW sinkt er auf
-0,16 TWh. Eine 14-Tage-Dunkelflaute mit 9 GW hinterlässt 4,8 TWh ungedeckt.
+**1,2 TWh Lastabwurf** (481 h, Spitze 6,9 GW). Mit 15 GW sinkt er auf
+0,01 TWh. Eine 14-Tage-Dunkelflaute mit 9 GW hinterlässt 2,1 TWh ungedeckt.
 
 **Gegenmaßnahme:** 12–15 GW Grenzkuppel, 3 TWh H₂, 3 GW Demand Response.
 DR ist Peak-Shaving, **kein Ersatz** für Import oder Saisonspeicher

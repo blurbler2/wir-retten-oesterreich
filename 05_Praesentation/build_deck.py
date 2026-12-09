@@ -385,19 +385,19 @@ def slide_hour(prs, n):
     title(s, "9 GW reichen nicht.")
     rule(s)
     add_picture_fit(s, FIG / "stunden_winter.png", 0.55, 1.9, 8.5, 4.7)
-    textbox(s, 9.25, 1.95, 3.4, 0.8, "3,4 TWh", size=40, bold=True, color=RED)
+    textbox(s, 9.25, 1.95, 3.4, 0.8, "1,17 TWh", size=40, bold=True, color=RED)
     textbox(s, 9.25, 2.65, 3.4, 0.5, "Lastabwurf bei 9 GW", size=12, color=GRAY)
-    textbox(s, 9.25, 3.25, 3.4, 0.8, "1.023 h", size=40, bold=True, color=NAVY)
+    textbox(s, 9.25, 3.25, 3.4, 0.8, "481 h", size=40, bold=True, color=NAVY)
     textbox(s, 9.25, 3.95, 3.4, 0.5, "Stunden mit Defizit", size=12, color=GRAY)
-    textbox(s, 9.25, 4.55, 3.4, 0.8, "9,3 GW", size=40, bold=True, color=ORANGE)
+    textbox(s, 9.25, 4.55, 3.4, 0.8, "6,9 GW", size=40, bold=True, color=ORANGE)
     textbox(s, 9.25, 5.25, 3.4, 0.5, "Spitze", size=12, color=GRAY)
-    textbox(s, 9.25, 5.85, 3.5, 0.45, "15 GW → 0,16 TWh", size=13, bold=True, color=GREEN)
+    textbox(s, 9.25, 5.85, 3.5, 0.45, "15 GW → 0,01 TWh", size=13, bold=True, color=GREEN)
     textbox(s, 9.25, 6.25, 3.5, 0.45, "12 GW + 6 GW Reserve → 0,00", size=12, bold=True, color=GREEN)
     footer(s, n, "ERA5 2024, 9 Standorte, 8.784 h; Dispatch in 03_Modell/stundensimulation.py.")
     notes(s, "Jetzt der Punkt, an dem der Plan unbequem wird. Die Stundensimulation mit "
              "echtem Wetter 2024 zeigt: 9 Gigawatt Import decken die Energie, aber nicht "
-             "die Spitze. 3,4 Terawattstunden Lastabwurf, 1.023 Stunden, bis 9,3 Gigawatt. "
-             "Mit 15 Gigawatt sinkt es auf 0,16 Terawattstunden. Mit 12 Gigawatt "
+             "die Spitze. 1,17 Terawattstunden Lastabwurf, 481 Stunden, bis 6,9 Gigawatt. "
+             "Mit 15 Gigawatt sinkt es auf 0,01 Terawattstunden. Mit 12 Gigawatt "
              "Kuppel plus 6 Gigawatt inländischer Reserve auf null.")
 
 
@@ -512,7 +512,7 @@ def slide_conditions(prs, n):
         ("1", "Netze + Verfahren", "10–15 Jahre Vorlauf — jetzt starten"),
         ("2", "Wind 0,7 GW/a", "2–3× schneller als historisch"),
         ("3", "Wärmepumpen 60.000/a", "2× schneller; Vorlauf ≤ 45 °C"),
-        ("4", "12–15 GW Kuppel + 6 GW Reserve", "9 GW → 3,4 TWh; Reserve → 0"),
+        ("4", "12–15 GW Kuppel + 6 GW Reserve", "9 GW → 1,2 TWh; Reserve → 0"),
         ("5", "3 TWh H₂ + 3 GW DR", "Winterreserve und Peak-Shaving"),
         ("6", "Steuerbarkeit + Cyber", "Millionen Geräte, NIS2, offenes Protokoll"),
     ]
@@ -568,7 +568,7 @@ def slide_sources(prs, n):
         ["Zahl", "Quelle"],
         ["292,8 TWh; 64 %; 12,7 Mrd. €", "BMWET, Energie in Österreich 2026"],
         ["121 TWh; 13,9 Mrd. €/a", "eigenes Modell, 03_Modell/"],
-        ["3,4 TWh Lastabwurf", "ERA5 2024, 9 Standorte, 9 GW Import"],
+        ["1,2 TWh Lastabwurf", "ERA5 2024, 9 Standorte, 9 GW Import"],
         ["5,29 Mio. Pkw; 573/1.000", "Statistik Austria, Kfz-Bestand 2025"],
         ["19 Mrd. € externe Kosten", "VCÖ 2022"],
         ["93 Empfehlungen", "Klimarat der Bürger:innen 2022"],
@@ -797,22 +797,22 @@ def slide_balance(prs, n):
     rule(s)
     rows = [
         ["Szenario", "Import", "Export", "Abregelung", "Netto", "Lastabwurf"],
-        ["A: 9 GW", "17,4", "8,6", "1,9", "8,8", "3,40"],
-        ["H: 15 GW", "20,6", "8,6", "1,9", "12,0", "0,16"],
-        ["S: 12 GW + 6 GW Reserve", "19,0", "8,6", "1,9", "10,4", "0,00"],
+        ["A: 9 GW", "19,5", "8,3", "1,2", "11,2", "1,17"],
+        ["H: 15 GW", "20,7", "8,3", "1,2", "12,4", "0,01"],
+        ["S: 12 GW + 6 GW Reserve", "19,7", "8,3", "1,2", "11,4", "0,00"],
     ]
     table(s, rows, 0.7, 2.0, 11.9, 2.7, [3.8, 1.5, 1.5, 1.7, 1.5, 1.9], font_size=12)
     textbox(s, 0.7, 5.05, 11.9, 0.7,
             "Netto = Import − Export. Abregelung ist weder Import noch Export.",
             size=16, bold=True, color=ORANGE)
     textbox(s, 0.7, 5.75, 11.9, 0.8,
-            "Monatsmodell 10,2 TWh vs. Stunde 8,8 TWh: Differenz aus Speicherverlusten, "
+            "Monatsmodell 10,2 TWh vs. Stunde 11,2 TWh: Differenz aus Speicherverlusten, "
             "Abregelung und der fixen Elektrolyse-Last. Keine Doppelzählung.",
             size=11, color=GRAY)
     footer(s, n, "ERA5 2024; Details in 03_Modell/stunden_ergebnisse.md.")
     notes(s, "Diese Backup-Folie beantwortet die Nettoimport-Frage. Import, Export "
-             "und Abregelung werden getrennt ausgewiesen. A: 17,4 minus 8,6 ergibt "
-             "8,8 Terawattstunden netto. H: 20,6 minus 8,6 ergibt 12,0. S mit "
+             "und Abregelung werden getrennt ausgewiesen. A: 19,5 minus 8,3 ergibt "
+             "11,2 Terawattstunden netto. H: 20,7 minus 8,3 ergibt 12,4. S mit "
              "12 Gigawatt Kuppel und 6 Gigawatt Reserve hat null Lastabwurf. "
              "Die Elektrolyse ist fixe Last; der H2-Speicher wird nicht zusätzlich "
              "aus Überschuss geladen.")

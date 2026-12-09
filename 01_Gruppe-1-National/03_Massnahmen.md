@@ -131,7 +131,7 @@ will, muss mehr Fläche und mehr Netz finanzieren – und mehr Konflikt.
 ## 5. Netz- und Speicheroffensive
 
 **Ziel:** 24 GW Spitzenlast, **12–15 GW Import**, 3 TWh Speicherhydro, 40 GWh
-Batterien, 3 TWh H₂-Speicher (Stundensimulation: 9 GW → 3,4 TWh Lastabwurf).
+Batterien, 3 TWh H₂-Speicher (Stundensimulation: 9 GW → 1,2 TWh Lastabwurf).
 
 | Element | Menge | Kosten |
 |---|---:|---:|
@@ -428,7 +428,7 @@ Importrampen glätten. **Kein Ersatz für Import oder Saisonspeicher.**
 **KPI:** GW, GWh, Reaktionszeit, Peak-Reduktion, Importrampen.
 
 **Befund der Stundensimulation:** 3 GW / 24 GWh verschieben 0,15 TWh und
-senken den Lastabwurf kaum (3,40 → 3,40). In der Dunkelflaute gibt es keinen
+senken den Lastabwurf kaum (1,17 → 1,17). In der Dunkelflaute gibt es keinen
 Überschuss zum Verschieben. DR ist **Peak-Shaving**, kein Winterreserve-
 Ersatz. Trotzdem: 3 GW weniger Spitze sparen Netz- und Importkapazität.
 
