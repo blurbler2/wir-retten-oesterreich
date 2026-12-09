@@ -84,7 +84,7 @@ einen Punktwert.
 
 ## Phase 3 — Sichtbarkeit (W7–W8, ~16 h)
 
-- [ ] **3.1 Streamlit-Dashboard**: Slider für PV, Wind, Kuppel, Reserve,
+- [x] **3.1 Dashboard (GitHub Pages)**: Slider für PV, Wind, Kuppel, Reserve,
       H₂-Speicher, Wetterjahr; Live-Metriken Lastabwurf, LOLE, Nettoimport.
       Deploy auf Streamlit Community Cloud, Link ins README.
 - [ ] **3.2 Erklärtext** (max. 1.500 Wörter): „Warum Österreichs

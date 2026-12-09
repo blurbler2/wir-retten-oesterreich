@@ -133,6 +133,7 @@ Makefile                        make all / check / sim / test
   no-regret.md                  was in beiden Plänen steckt
 
 ROADMAP.md                     90-Tage-Plan, Phasen, DoD, GitHub-Issues
+dashboard/                     statisches GitHub-Pages-Dashboard (index.html, data.json)
 
 05_Praesentation/
   pitch-gruppe-1.md             10-Minuten-Pitch mit Folienplan

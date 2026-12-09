@@ -26,6 +26,9 @@ adaequanz:
 hydro:
 	$(UV) run python 03_Modell/hydro_sensitivitaet.py --jahre 1995-2024
 
+dashboard-data:
+	$(UV) run python 03_Modell/dashboard_data.py
+
 test:
 	$(UV) run pytest
 

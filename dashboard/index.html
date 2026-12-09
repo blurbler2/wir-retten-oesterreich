@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Österreich 2050 — Adäquanz-Dashboard</title>
+<style>
+  :root{
+    --navy:#12303f; --navy2:#1b4357; --orange:#e87722; --teal:#2f7f7a;
+    --bg:#f4f1eb; --card:#ffffff; --text:#17242b; --muted:#5b6b73;
+    --border:#d9d4c8; --ok:#2e7d4f; --bad:#b23a3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:32px 28px 26px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .kicker{color:#f4a261;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.02em}
+  header p{color:#c9d8de;max-width:820px;margin:0}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .badge{border:1px solid #3d5a67;color:#dce8ec;padding:5px 10px;border-radius:999px;font-size:12px}
+  main{max-width:1180px;margin:24px auto 60px;padding:0 20px;display:grid;
+       grid-template-columns:340px 1fr;gap:20px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+        box-shadow:0 1px 2px rgba(18,48,63,.05)}
+  .controls{padding:18px}
+  .controls h2,.metrics h2,.chart h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+        color:var(--muted);margin:0 0 14px}
+  .row{margin:0 0 16px}
+  .row label{display:flex;justify-content:space-between;font-weight:650;font-size:14px;margin-bottom:6px}
+  .row label output{color:var(--orange);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--orange)}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+  .presets button{border:1px solid var(--border);background:#faf8f3;color:var(--navy);
+        border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer}
+  .presets button:hover{border-color:var(--orange)}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  .right{display:grid;gap:20px}
+  .metrics{padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .metric{background:#faf8f3;border:1px solid var(--border);border-radius:10px;padding:12px}
+  .metric .v{font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .metric .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+  .metric.ok .v{color:var(--ok)} .metric.bad .v{color:var(--bad)}
+  .chart{padding:18px}
+  .chart svg{width:100%;height:auto;display:block}
+  .verdict{padding:14px 18px;border-left:4px solid var(--orange);background:#fff8ef;
+        font-size:14px;border-radius:8px}
+  .verdict.ok{border-color:var(--ok);background:#f1f8f3}
+  .verdict.bad{border-color:var(--bad);background:#fbf1f1}
+  footer{max-width:1180px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:13px}
+  footer a{color:var(--teal)}
+  @media(max-width:900px){
+    main{grid-template-columns:1fr}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Wir retten Österreich · Modell v2.2</div>
+  <h1>Bau dir dein Österreich 2050.</h1>
+  <p>30 ERA5-Wetterjahre, stündliche Adäquanz. Wähle PV, Wind, Kuppelkapazität,
+     inländische Reserve und H₂-Speicher — und sieh, ob der 3-h-Standard hält.</p>
+  <div class="badges">
+    <span class="badge">1995–2024</span><span class="badge">8.760/8.784 h je Jahr</span>
+    <span class="badge">LOLE ≤ 3 h/a</span><span class="badge">exakte Grid-Punkte</span>
+  </div>
+</div></header>
+
+<main>
+  <section class="card controls">
+    <h2>Szenario</h2>
+    <div class="presets">
+      <button data-preset="standard">12 GW + 6 GW Reserve</button>
+      <button data-preset="nine">9 GW, keine Reserve</button>
+      <button data-preset="autark">Autarkie</button>
+    </div>
+    <div id="sliders"></div>
+    <p class="hint">Die Regler springen zwischen vorberechneten Grid-Punkten.
+      H₂ bezeichnet den Speicher, nicht den Jahresbedarf. Exakte Werte, keine Interpolation.</p>
+  </section>
+
+  <section class="right">
+    <section class="card metrics">
+      <div class="metric" id="m-lole"><div class="v">–</div><div class="k">LOLE max</div></div>
+      <div class="metric" id="m-years"><div class="v">–</div><div class="k">Jahre ≤ 3 h</div></div>
+      <div class="metric" id="m-eens"><div class="v">–</div><div class="k">EENS max</div></div>
+      <div class="metric" id="m-net"><div class="v">–</div><div class="k">Nettoimport ⌀</div></div>
+    </section>
+    <section class="card chart">
+      <h2>Lastabwurf je Wetterjahr</h2>
+      <svg id="chart" viewBox="0 0 800 270" role="img" aria-label="LOLE je Jahr"></svg>
+    </section>
+    <div class="verdict" id="verdict">Lade Daten …</div>
+  </section>
+</main>
+
+<footer>
+  Quelle: Open-Meteo/ERA5, 9 Standorte; eigenes Modell.
+  <a href="https://github.com/blurbler2/wir-retten-oesterreich">Repo</a> ·
+  <a href="https://github.com/blurbler2/wir-retten-oesterreich/blob/main/ROADMAP.md">Roadmap</a> ·
+  <a href="https://github.com/blurbler2/wir-retten-oesterreich/blob/main/01_Gruppe-1-National/10_Stundensimulation.md">Methodik</a>
+</footer>
+
+<script>
+const CFG = [
+  {id:"pv", label:"PV", unit:"TWh", fmt:v=>v.toFixed(0)},
+  {id:"wind", label:"Wind", unit:"TWh", fmt:v=>v.toFixed(0)},
+  {id:"import", label:"Kuppelkapazität", unit:"GW", fmt:v=>v.toFixed(0)},
+  {id:"reserve", label:"Inländische Reserve", unit:"GW", fmt:v=>v.toFixed(0)},
+  {id:"h2", label:"H₂-Speicher", unit:"TWh", fmt:v=>v.toFixed(1)},
+];
+let data, state = {};
+const $ = id => document.getElementById(id);
+
+fetch("data.json").then(r=>r.json()).then(d=>{
+  data = d;
+  const box = $("sliders");
+  for (const c of CFG) {
+    const vals = d.grid[c.id];
+    const row = document.createElement("div"); row.className="row";
+    row.innerHTML = `<label>${c.label}<output id="out-${c.id}"></output></label>
+      <input type="range" id="in-${c.id}" min="0" max="${vals.length-1}" step="1">`;
+    box.appendChild(row);
+    const inp = row.querySelector("input");
+    inp.addEventListener("input", ()=>{ state[c.id]=vals[+inp.value]; update(); });
+    state[c.id] = vals[vals.length-1];
+  }
+  applyPreset("standard");
+  document.querySelectorAll("[data-preset]").forEach(b=>{
+    b.addEventListener("click",()=>applyPreset(b.dataset.preset));
+  });
+});
+
+function setSlider(id, value){
+  const vals = data.grid[id];
+  let best=0;
+  vals.forEach((v,i)=>{ if(Math.abs(v-value)<Math.abs(vals[best]-value)) best=i; });
+  const inp = $("in-"+id); inp.value = best; state[id]=vals[best];
+}
+function applyPreset(name){
+  if(!data) return;
+  if(name==="standard"){ setSlider("pv",38); setSlider("wind",28); setSlider("import",12); setSlider("reserve",6); setSlider("h2",3); }
+  if(name==="nine"){ setSlider("pv",38); setSlider("wind",28); setSlider("import",9); setSlider("reserve",0); setSlider("h2",1.5); }
+  if(name==="autark"){ setSlider("pv",38); setSlider("wind",28); setSlider("import",0); setSlider("reserve",6); setSlider("h2",3); }
+  update();
+}
+function same(a,b){ return Math.abs(a-b)<1e-9; }
+function current(){
+  return data.results.find(r=>CFG.every(c=>same(r[c.id],state[c.id])));
+}
+function update(){
+  for(const c of CFG) $("out-"+c.id).textContent = c.fmt(state[c.id])+" "+c.unit;
+  const r = current();
+  if(!r){ $("verdict").textContent="Kein Grid-Punkt gefunden."; return; }
+  $("m-lole").querySelector(".v").textContent = r.lole_max.toFixed(0)+" h";
+  $("m-years").querySelector(".v").textContent = r.years_ok+"/30";
+  $("m-eens").querySelector(".v").textContent = r.eens_max.toFixed(2)+" TWh";
+  $("m-net").querySelector(".v").textContent = r.net_mean.toFixed(1)+" TWh";
+  $("m-lole").classList.toggle("ok", r.lole_max<=3); $("m-lole").classList.toggle("bad", r.lole_max>3);
+  $("m-years").classList.toggle("ok", r.years_ok===30); $("m-years").classList.toggle("bad", r.years_ok<30);
+  const v=$("verdict");
+  if(r.years_ok===30){ v.className="verdict ok"; v.innerHTML=`<b>Standard erfüllt:</b> LOLE ≤ 3 h in allen 30 Jahren. Maximum ${r.lole_max.toFixed(0)} h, EENS max ${r.eens_max.toFixed(2)} TWh.`; }
+  else { v.className="verdict bad"; v.innerHTML=`<b>Standard verfehlt:</b> nur ${r.years_ok}/30 Jahre unter 3 h. Maximum ${r.lole_max.toFixed(0)} h, EENS max ${r.eens_max.toFixed(2)} TWh.`; }
+  draw(r);
+}
+function draw(r){
+  const svg=$("chart"), W=800,H=270,pad={l:42,r:14,t:18,b:34};
+  svg.innerHTML="";
+  const maxY=Math.max(10, ...r.years.map(y=>y.lole));
+  const x=i=>pad.l+(W-pad.l-pad.r)*i/(r.years.length-1);
+  const y=v=>pad.t+(H-pad.t-pad.b)*(1-v/maxY);
+  const ns="http://www.w3.org/2000/svg";
+  const add=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!=null)e.textContent=text;svg.appendChild(e);return e;};
+  for(let g=0;g<=4;g++){ const val=maxY*g/4; add("line",{x1:pad.l,x2:W-pad.r,y1:y(val),y2:y(val),stroke:"#e5e0d6","stroke-width":1}); add("text",{x:pad.l-8,y:y(val)+4,"text-anchor":"end","font-size":11,fill:"#5b6b73"},Math.round(val)); }
+  add("line",{x1:pad.l,x2:W-pad.r,y1:y(3),y2:y(3),stroke:"#b23a3a","stroke-dasharray":"5 4","stroke-width":1.2});
+  add("text",{x:W-pad.r,y:y(3)-6,"text-anchor":"end","font-size":11,fill:"#b23a3a"},"3 h");
+  r.years.forEach((d,i)=>{
+    const bw=(W-pad.l-pad.r)/r.years.length*0.64;
+    const e=add("rect",{x:x(i)-bw/2,y:y(d.lole),width:bw,height:Math.max(1,y(0)-y(d.lole)),fill:d.lole<=3?"#2e7d4f":"#2f6f9f",opacity:.9});
+    const t=document.createElementNS(ns,"title"); t.textContent=`${d.year}: ${d.lole.toFixed(1)} h, EENS ${d.eens.toFixed(3)} TWh`; e.appendChild(t);
+    if(i%5===0) add("text",{x:x(i),y:H-12,"text-anchor":"middle","font-size":10,fill:"#5b6b73"},d.year);
+  });
+  add("text",{x:pad.l,y:12,"font-size":11,fill:"#5b6b73"},"h/a");
+}
+</script>
+</body>
+</html>
