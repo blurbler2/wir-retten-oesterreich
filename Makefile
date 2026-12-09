@@ -17,6 +17,9 @@ sim:
 sim-voll:
 	$(UV) run python 03_Modell/stundensimulation.py --jahre 1995-2024
 
+wp:
+	$(UV) run python 03_Modell/wp_spitze.py --jahre 1995-2024
+
 test:
 	$(UV) run pytest
 

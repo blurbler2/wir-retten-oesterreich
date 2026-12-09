@@ -54,7 +54,7 @@ def main() -> int:
     a = hourly.loc["A Europa hilft (9 GW)"]
     s = hourly.loc["S 12 GW + 6 GW Reserve"]
     check("Stunde A: Import - Export (TWh)", a["Importe (TWh)"] - a["Exporte (TWh)"],
-          11.2, 0.06)
+          11.0, 0.05)
     check("Stunde S: Lastabwurf (TWh)", s["Lastabwurf (TWh)"], 0.0, 0.01)
     check("Stunde S: Stunden mit Lastabwurf", s["Stunden mit Lastabwurf"], 0, 0.01)
     check("Elektrolyse A (TWh)", a["Elektrolyse (TWh)"], 13.8, 0.01)

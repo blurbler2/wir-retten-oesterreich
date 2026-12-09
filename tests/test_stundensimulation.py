@@ -4,6 +4,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "03_Modell"))
 
@@ -17,6 +19,12 @@ def _run(import_gw: float, reserve_gw: float, h2_twh: float):
     params = sim.Params(import_cap_gw=import_gw, reserve_gw=reserve_gw,
                         h2_twh=h2_twh)
     return sim.dispatch(profiles, demand, params)
+
+
+def test_cop_temperatur() -> None:
+    assert float(np.asarray(sim.wp_cop(-20.0))) == 1.0
+    assert float(np.asarray(sim.wp_cop(0.0))) > 3.0
+    assert float(np.asarray(sim.wp_cop(10.0))) <= float(sim.H["cop_max"])
 
 
 def test_wetter_cache() -> None:

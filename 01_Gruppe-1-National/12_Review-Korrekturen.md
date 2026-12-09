@@ -73,8 +73,8 @@ Konsistent: 48 TWh / 3.400 h = **14,1 GW** (Bestand + ~1,4 GW Zubau).
 
 ### A4 — Nettoimport ist nicht 3,6 TWh
 
-Stundensimulation A (flexible Elektrolyse): Import **19,5 TWh**, Export
-**8,3 TWh**, Abregelung **1,2 TWh**. Nettoimport = 19,5 − 8,3 = **11,2 TWh**
+Stundensimulation A (flexible Elektrolyse): Import **19,4 TWh**, Export
+**8,4 TWh**, Abregelung **1,2 TWh**. Nettoimport = 19,4 − 8,4 = **11,0 TWh**
 — plausibel nahe am Monatsmodell (10,2 TWh).
 
 **Wichtiger Fix (B-Restfrage):** Die Elektrolyse ist jetzt **flexibel**:

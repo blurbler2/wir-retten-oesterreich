@@ -182,6 +182,42 @@ def build_profiles(df: pd.DataFrame) -> pd.DataFrame:
 # 2. Lastprofil
 # ---------------------------------------------------------------------------
 
+def wp_cop(temp_c: np.ndarray | float, vorlauf_c: float = None) -> np.ndarray:
+    """Carnot-Gütegrad-Modell für Luft-Wasser-Wärmepumpen.
+
+    COP = 0,45 × (T_vorlauf + 273,15) / max(T_vorlauf − T_außen, 10 K),
+    gedeckelt auf [1, cop_max]. Unter heizstab_below_c läuft der Heizstab
+    (COP = 1). Defaults kommen aus annahmen.yaml.
+    """
+    t = np.asarray(temp_c, dtype=float)
+    if vorlauf_c is None:
+        vorlauf_c = float(H["cop_vorlauf_c"])
+    guete = float(H["cop_guetegrad"])
+    cop_max = float(H["cop_max"])
+    heizstab = float(H["heizstab_below_c"])
+    cop = guete * (vorlauf_c + 273.15) / np.maximum(vorlauf_c - t, 10.0)
+    cop = np.where(t < heizstab, 1.0, cop)
+    return np.clip(cop, 1.0, cop_max)
+
+
+def wp_electric_load(p: pd.DataFrame) -> pd.Series:
+    """WP-Stromlast in GW: thermische Heizlast / COP(T), auf 28 TWh/a
+    elektrisch kalibriert. Die Kalibrierung hält die Jahresmenge vergleichbar,
+    verändert aber die Stundenform (Kältespitze)."""
+    temp = p["temp"].to_numpy()
+    heat_shape = np.clip(15.0 - temp, 0, None)
+    cop = wp_cop(temp)
+    load = heat_shape / cop
+    if load.mean() <= 0:
+        return pd.Series(np.zeros(len(p)), index=p.index)
+    load = load / load.mean() * (float(H["heat_twh"]) / 8.784)
+    # Hybrid-Backup: oberhalb der Designspitze übernimmt ein Kessel, nicht
+    # das Stromnetz. Ohne diesen Cap würde die naive COP(T)-Kurve bei
+    # -20 °C eine unrealistische 50-GW-Spitze erzeugen.
+    load = np.minimum(load, float(H["wp_peak_gw"]))
+    return pd.Series(load, index=p.index)
+
+
 def build_demand(p: pd.DataFrame, total_twh: float = FIXED_DEMAND_TWH) -> pd.Series:
     n = len(p)
     h = p["time"].dt.hour.to_numpy()
@@ -196,20 +232,18 @@ def build_demand(p: pd.DataFrame, total_twh: float = FIXED_DEMAND_TWH) -> pd.Ser
     diurnal = shape[h]
     diurnal[dow >= 5] *= 0.92
 
-    base = 7.0 * np.ones(n)                       # Industrie/Gewerbe
-    heat = np.clip(15.0 - temp, 0, None)          # Heizlast
-    heat = heat / heat.mean() * (28.0 / 8.784)    # GW
+    base = float(H["base_gw"]) * np.ones(n)
+    heat = wp_electric_load(p).to_numpy()       # COP(T)-abhängig
     cool = np.clip(temp - 20.0, 0, None)
-    cool = cool / max(cool.mean(), 1e-9) * (4.0 / 8.784)
-    traffic = diurnal / diurnal.mean() * (25.0 / 8.784)
+    cool = cool / max(cool.mean(), 1e-9) * (float(H["cool_twh"]) / 8.784)
+    traffic = diurnal / diurnal.mean() * (float(H["traffic_twh"]) / 8.784)
     ev = np.ones(n)
     ev[(h >= 17) & (h <= 22)] = 2.2
     ev[(h >= 0) & (h <= 5)] = 0.4
-    ev = ev / ev.mean() * (12.0 / 8.784)
+    ev = ev / ev.mean() * (float(H["ev_twh"]) / 8.784)
     demand = base + heat + cool + traffic + ev
     demand = demand / demand.mean() * (total_twh / 8.784)   # GW
     return pd.Series(demand, index=p.index)
-
 
 # ---------------------------------------------------------------------------
 # 3. Dispatch
@@ -576,12 +610,6 @@ def main(years: list[int] | None = None) -> None:
     print(summary.round(1).to_string())
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--jahre", default="2024",
-                        help="2024, 1995-2024 oder 1995,2000,2024")
-    args = parser.parse_args()
-    main(parse_years(args.jahre))
 
 
 def make_charts(results: dict[str, pd.DataFrame]) -> None:
@@ -653,3 +681,11 @@ def make_charts(results: dict[str, pd.DataFrame]) -> None:
     fig.savefig(FIG / "stunden_dauerlinie.png", dpi=170)
     fig.savefig(FIG / "stunden_dauerlinie.svg")
     plt.close(fig)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--jahre", default="2024",
+                        help="2024, 1995-2024 oder 1995,2000,2024")
+    args = parser.parse_args()
+    main(parse_years(args.jahre))

@@ -166,6 +166,16 @@ hourly:
   dr_gw: 3.0
   dr_gwh: 24.0
   dr_eff: 0.90
+  heat_twh: 28.0
+  cool_twh: 4.0
+  base_gw: 7.0
+  traffic_twh: 25.0
+  ev_twh: 12.0
+  cop_vorlauf_c: 40.0
+  cop_guetegrad: 0.45
+  cop_max: 4.5
+  heizstab_below_c: -18.0
+  wp_peak_gw: 12.0
   import_cap_gw: 9.0
   export_cap_gw: 9.0
   reserve_gw: 6.0

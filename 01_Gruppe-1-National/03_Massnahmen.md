@@ -131,7 +131,7 @@ will, muss mehr Fläche und mehr Netz finanzieren – und mehr Konflikt.
 ## 5. Netz- und Speicheroffensive
 
 **Ziel:** 24 GW Spitzenlast, **12–15 GW Import**, 3 TWh Speicherhydro, 40 GWh
-Batterien, 3 TWh H₂-Speicher (Stundensimulation: 9 GW → 1,2 TWh Lastabwurf).
+Batterien, 3 TWh H₂-Speicher (Stundensimulation: 9 GW → 1,5 TWh Lastabwurf).
 
 | Element | Menge | Kosten |
 |---|---:|---:|

@@ -43,7 +43,7 @@ oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 
 1. **Strom ist nur 22 %** – die anderen 78 % sind das Problem.
 2. **Der Winter entscheidet** – 23 TWh Lücke, nicht Jahresbilanz.
-3. **Die Stunde entscheidet** – 9 GW Import → 1,2 TWh Lastabwurf.
+3. **Die Stunde entscheidet** – 9 GW Import → 1,5 TWh Lastabwurf.
 4. **Raumwärme ist primitiv** – 4,9 % Exergie bei 35 °C.
 5. **Das Auto ist der größte Block** – 93 TWh, 19 Mrd. € externe Kosten.
 6. **DR ist kein Winterersatz** – Peak-Shaving, 0,15 TWh.

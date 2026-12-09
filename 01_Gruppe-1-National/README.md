@@ -26,7 +26,7 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 **Monatsbilanz:** 23 TWh Winterlücke, 13 TWh Sommerüberschuss.
 ![Monatsbilanz](../03_Modell/abbildungen/monatsbilanz.png)
 
-**Stundensimulation:** 9 GW Import reichen nicht; 1,2 TWh Lastabwurf.
+**Stundensimulation:** 9 GW Import reichen nicht; 1,5 TWh Lastabwurf.
 ![Stündliche Bilanz](../03_Modell/abbildungen/stunden_winter.png)
 
 ---

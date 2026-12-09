@@ -67,7 +67,7 @@ Ziel: Zahlenfehler strukturell unmöglich machen; jede Annahme hat eine Quelle.
 
 - [x] **2.1 Mehrjahres-ERA5 (1995–2024)**: Cache als Parquet, Jahre als
       Parameter; Schaltjahre über `len(idx)`, nie 8.760 hartcodieren.
-- [ ] **2.2 COP(T) endogen**: Luft-WP, Carnot × 0,45, Heizstab < −18 °C;
+- [x] **2.2 COP(T) endogen**: Luft-WP, Carnot × 0,45, Heizstab < −18 °C;
       Auswertung `wp_spitze.csv` + Grafik „WP-Last vs. Temperatur“.
 - [ ] **2.3 30-Jahre-Adäquanz**: LOLE/EENS als Verteilung (Mittel, Median,
       p95, Worst Year); Boxplot mit 3-h-Linie; benötigte Reserve in

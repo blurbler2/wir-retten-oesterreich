@@ -366,14 +366,14 @@ Die stündliche Simulation mit ERA5-Wetter 2024 (Kapitel
 
 | Fall | Lastabwurf | Stunden | Spitze |
 |---|---:|---:|---:|
-| 9 GW Import + 1,5 TWh H₂ | **1,2 TWh** | 481 | 6,9 GW |
-| 15 GW Import | **0,01 TWh** | 17 | 0,9 GW |
-| 3 TWh H₂, 9 GW | 1,07 TWh | 423 | 6,9 GW |
-| 15 GW + 3 TWh H₂ | 0,01 TWh | 17 | 0,9 GW |
-| 14-Tage-Stress, 9 GW | **2,05 TWh** | 668 | 9,7 GW |
-| 14-Tage-Stress, 2 GW | **11,2 TWh** | 1.961 | 16,7 GW |
-| 3 GW DR, 24 GWh | 1,17 TWh | 481 | 6,9 GW |
-| 3 GW DR, 100 GWh | 1,16 TWh | 480 | 6,9 GW |
+| 9 GW Import + 1,5 TWh H₂ | **1,49 TWh** | 501 | 8,2 GW |
+| 15 GW Import | **0,04 TWh** | 40 | 2,2 GW |
+| 3 TWh H₂, 9 GW | 1,36 TWh | 453 | 8,2 GW |
+| 15 GW + 3 TWh H₂ | 0,04 TWh | 37 | 2,2 GW |
+| 14-Tage-Stress, 9 GW | **2,53 TWh** | 729 | 10,6 GW |
+| 14-Tage-Stress, 2 GW | **11,72 TWh** | 1.917 | 17,6 GW |
+| 3 GW DR, 24 GWh | 1,49 TWh | 501 | 8,2 GW |
+| 3 GW DR, 100 GWh | 1,49 TWh | 500 | 8,2 GW |
 
 **Die Korrektur:** 9 GW Import sind zu wenig. Der Plan braucht **12–15 GW**,
 **3 TWh H₂** und **3 GW Demand Response**. DR ist **Peak-Shaving**, kein
@@ -398,7 +398,7 @@ der echte Stress – dann helfen Importe nicht.
 5. **„Anpassung ist die Versicherung.“** 2 Mrd. €/a Schäden heute, bis
    10 Mrd. €/a drohen; 2,3 Mrd. €/a Anpassung sind billiger.
 6. **„Die Jahresbilanz lügt über die Leistung.“** 9 GW Import decken die
-   Energie, aber nicht die Spitze: 1,2 TWh Lastabwurf. 15 GW oder 3 TWh H₂
+   Energie, aber nicht die Spitze: 1,5 TWh Lastabwurf. 15 GW oder 3 TWh H₂
    plus Demand Response sind nötig.
 
 ---
