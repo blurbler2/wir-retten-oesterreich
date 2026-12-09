@@ -276,7 +276,7 @@ oder Pkw.
 | Hochtemperatur/Chemie | 3 TWh | stofflich/Prozess |
 | Winterreserve | 1 TWh | gesicherte Leistung |
 
-**Kosten:** 4 Mrd. € (2,6 GW Elektrolyse, Speicher).
+**Kosten:** 5 Mrd. € (3,9 GW Elektrolyse, Speicher).
 **Akteur:** Industrie, APG, BMWET.
 **Rechtsgrundlage:** EGG, EAG, EU-Beihilfe, TEN-E.
 **KPI:** kg H₂, €/kg, Volllaststunden, Importanteil.
@@ -405,7 +405,7 @@ Emissionen in die Produktion und nennen es Klimaschutz.
 **Rechtsgrundlage:** Raumordnung, Wasserrecht, Katastrophenschutz.
 **KPI:** Hitzetote, versiegelte Fläche, Schadenssummen, Waldzustand.
 
-**Das ist zusätzlich zum 144-Mrd.-€-Mitigationsbudget.** Es ist die
+**Das ist zusätzlich zum 146-Mrd.-€-Mitigationsbudget.** Es ist die
 Versicherung der Energiewende – und billiger als die Schäden.
 
 ---

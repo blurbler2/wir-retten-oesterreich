@@ -25,8 +25,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 | heimische Erzeugung | 121 TWh | 113 TWh |
 | Winterlücke | 23 TWh | 23 TWh |
 | Importquote Endenergie | **13 %** | **23 %** |
-| Investitionen bis 2050 | 144 Mrd. € | 120 Mrd. € |
-| Jahreskosten 2050 | 13,8 Mrd. €/a | 13,6 Mrd. €/a |
+| Investitionen bis 2050 | 146 Mrd. € | 122 Mrd. € |
+| Jahreskosten 2050 | 13,9 Mrd. €/a | 13,8 Mrd. €/a |
 | CO₂ 2050 (brutto) | 9,6 Mt | 9,6 Mt |
 
 **Die zentrale Erkenntnis:** Der nationale Weg ist physikalisch möglich, aber **nicht autark**. Auch bei maximalem Ausbau bleiben 23 TWh Winterimport – nicht weil im Jahr zu wenig Strom da ist, sondern weil im Jänner zu wenig Sonne und zu viel Heizlast da sind. Der europäische Weg ist ähnlich teuer, aber importabhängiger und resilienter gegen einzelne Ausfälle. Beide brauchen **dieselben No-regret-Maßnahmen**: Effizienz, Wärmepumpen, Netze, PV, Wind – und eine Verkehrswende, die den Autoverkehr reduziert statt ihn nur zu elektrifizieren.
@@ -50,7 +50,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 **Wie oft das System importieren muss:** Dauerlinie der Residuallast.
 <img src="03_Modell/abbildungen/stunden_dauerlinie.png" alt="Dauerlinie der Residuallast" width="760">
 
-**Was es kostet:** 13,8 Mrd. €/a gegen 317 Mrd. € Importe beim Weiter-so.
+**Was es kostet:** 13,9 Mrd. €/a gegen 317 Mrd. € Importe beim Weiter-so.
 <img src="03_Modell/abbildungen/kosten.png" alt="Jahreskosten 2050" width="760">
 
 **Raumwärme ist primitiv:** 86,5 % Exergie rein, 4,9 % raus.
@@ -97,6 +97,9 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   09_Raumwaerme-und-Kuehlung.md Exergie, Sanierung, Wärmepumpe, Kühlung
   10_Stundensimulation.md       ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf
   11_Aufgabenstellung-Check.md  Mapping aller Aspekte, Recht, Geschäftsmodelle, Nutzen
+  12_Review-Korrekturen.md      Review-Antwort: Fehler, Fixes, offene Punkte
+  13_Ehrliche-Antwort.md        Wie rettet man Österreich wirklich? Umsetzung, persönliche Hebel
+  14_Welt-Ehrliche-Antwort.md    Die Welt rettet man anders: Lernkurven, Kapital, Leapfrogging
 
 02_Gruppe-2-Europa-Welt/
   README.md                     Europäische Gegenprobe auf einer Seite
@@ -120,8 +123,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 05_Praesentation/
   pitch-gruppe-1.md             10-Minuten-Pitch mit Folienplan
-  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 18-Folien-Präsentation (15 + 3 Backup)
-  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF (18 Seiten)
+  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 20-Folien-Präsentation (15 + 5 Backup)
+  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF (20 Seiten)
   build_deck.py                 erzeugt die PPTX reproduzierbar
   README.md                     Präsentieren, Export, Timing
   pruefungsfragen.md            30 Fragen mit Kurzantworten
@@ -132,7 +135,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 ## Wie man das benutzt
 
 **Für die Präsentation:** `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pptx`
-öffnen — 18 Folien (15 Haupt + 3 Backup), Sprechernotizen in der Presenter View. Fertig zum Zeigen
+öffnen — 20 Folien (15 Haupt + 5 Backup), Sprechernotizen in der Presenter View. Fertig zum Zeigen
 auch als `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pdf`. Das Skript steht
 in `05_Praesentation/pitch-gruppe-1.md`.
 Jeder Pitch hat 8 Folien, eine Kernaussage pro Folie, eine Zahl pro Folie und einen

@@ -1,4 +1,4 @@
-# 04 Finanzierung — 144 Mrd. €, wer zahlt, was zurückkommt
+# 04 Finanzierung — 146 Mrd. €, wer zahlt, was zurückkommt
 
 ## 1. Die Summe
 
@@ -11,12 +11,12 @@
 | Batterien (40 GWh) | 12,8 | 1,36 |
 | Wind (+19,5 TWh) | 12,7 | 1,16 |
 | Sonstiges (Speicher, H₂, Digitalisierung) | 8,0 | 0,57 |
-| Elektrolyse (2,6 GW) | 2,3 | 0,23 |
-| Wasserkraft (+4,5 TWh) | 3,0 | 0,19 |
+| Elektrolyse (3,9 GW) | 3,6 | 0,36 |
+| Wasserkraft (+4,5 TWh) | 4,0 | 0,26 |
 | Biomasse | 0,2 | 0,02 |
-| **Investitionen** | **144,0** | **11,2** |
+| **Investitionen** | **146,2** | **11,35** |
 | Importe (Betrieb) | – | **2,6** |
-| **Gesamt** | **144,0** | **13,8 Mrd. €/a** |
+| **Gesamt** | **146,2** | **13,9 Mrd. €/a** |
 
 **Nicht enthalten (aber nötig):**
 
@@ -27,18 +27,18 @@
 | **Klimaanpassung** | **2,3 Mrd. €/a** | Hitze, Wasser, Wald, Gesundheit |
 | Klimaschäden (Status quo) | **2 → 10 Mrd. €/a** | steigen ohne Anpassung |
 
-Die 144 Mrd. € sind **Mitigation**. Anpassung ist die Versicherung – sie
+Die 146 Mrd. € sind **Mitigation**. Anpassung ist die Versicherung – sie
 kommt zusätzlich, ist aber billiger als die Schäden (2 → 10 Mrd. €/a).
 
 **Einordnung:**
 
-- 144 Mrd. € über 25 Jahre = **5,8 Mrd. €/a** undurchsichtig, **11,2 Mrd. €/a**
+- 146 Mrd. € über 25 Jahre = **5,8 Mrd. €/a** undurchsichtig, **11,4 Mrd. €/a**
   annualisiert (WACC 5 %).
-- Das sind **633 €/Person/a** bzw. **~2.500 €/Haushalt/a** – aber nicht als
+- Das sind **643 €/Person/a** bzw. **~2.500 €/Haushalt/a** – aber nicht als
   Zusatzrechnung, sondern als **Ersatz** für heutige Importe, Heizkosten und
   Autokosten.
 - Die heutige Energieimportrechnung beträgt **12,7 Mrd. €/a**. Die
-  Jahreskosten 2050 liegen bei **13,8 Mrd. €/a** – also in derselben
+  Jahreskosten 2050 liegen bei **13,9 Mrd. €/a** – also in derselben
   Größenordnung, aber mit heimischer Wertschöpfung statt Importabhängigkeit.
 - Dazu kommen **2,3 Mrd. €/a Anpassung** und **2–3 Mrd. € Steuerbarkeit**.
   Selbst mit diesen Posten bleibt die Summe unter den **~24 Mrd. €/a**, die
@@ -46,7 +46,7 @@ kommt zusätzlich, ist aber billiger als die Schäden (2 → 10 Mrd. €/a).
 
 ![Jahreskosten 2050](../03_Modell/abbildungen/kosten.png)
 
-**Statische Amortisation:** 144 Mrd. € / (12,7 − 2,6) Mrd. €/a ≈ **14 Jahre**.
+**Statische Amortisation:** 146 Mrd. € / (12,7 − 2,6) Mrd. €/a ≈ **14 Jahre**.
 Das ist eine grobe Kennzahl (ohne Diskontierung, ohne O&M, ohne Preisentwicklung),
 aber sie zeigt: Es ist keine „zusätzliche“ Belastung, sondern eine **Umschichtung
 von Betriebs- zu Kapitalkosten**.
@@ -57,7 +57,7 @@ von Betriebs- zu Kapitalkosten**.
 
 ```mermaid
 flowchart LR
-  A[Private Haushalte] -->|Sanierung, WP, Auto, PV| B[144 Mrd. €]
+  A[Private Haushalte] -->|Sanierung, WP, Auto, PV| B[146 Mrd. €]
   C[Unternehmen] -->|Industrie, Gewerbe, Flotten| B
   D[Netzentgelte] -->|16 Mrd. € Netz| B
   E[Öffentliche Budgets] -->|Förderung, Bahn, Rad| B
@@ -147,7 +147,7 @@ können.
 
 ## 5. Was es nicht ist
 
-- **Keine neue Schulden in Höhe von 144 Mrd. €.** Ein großer Teil ist
+- **Keine neue Schulden in Höhe von 146 Mrd. €.** Ein großer Teil ist
   privat finanziert und ohnehin fällige Ersatzinvestition (Heizungen, Autos,
   Dächer).
 - **Keine Subvention für Reiche.** PV und E-Auto sind heute noch
@@ -156,7 +156,7 @@ können.
   steigenden Ausgaben in den 2030ern und sinkenden nach 2040.
 - **Kein Nullsummenspiel.** Die Alternative (weiter importieren) kostet
   ebenfalls, nur ohne heimische Wertschöpfung und mit Preisrisiko.
-- **Keine Anpassung.** Die 144 Mrd. € sind Mitigation; Hitze, Hochwasser,
+- **Keine Anpassung.** Die 146 Mrd. € sind Mitigation; Hitze, Hochwasser,
   Waldbrand und Gesundheit kosten zusätzlich – und wachsen ohne Anpassung.
 
 ---
@@ -166,7 +166,7 @@ können.
 | Szenario | Kosten 2025–2050 | Risiko |
 |---|---:|---|
 | **Weiter wie heute** | 25 × 12,7 = **317 Mrd. €** Importe + **50–250 Mrd. €** Klimaschäden | Ölpreis, Gaspreis, Geopolitik, CO₂-Preis, Extremwetter |
-| **G1** | **144 Mrd. €** Investition + 25 × 2,6 = 65 Mrd. € Importe + **58 Mrd. €** Anpassung = **267 Mrd. €** | Baukosten, Genehmigungen, Akzeptanz |
+| **G1** | **146 Mrd. €** Investition + 25 × 2,6 = 65 Mrd. € Importe + **58 Mrd. €** Anpassung = **269 Mrd. €** | Baukosten, Genehmigungen, Akzeptanz |
 | **Differenz** | **~50–300 Mrd. €** weniger (je nach Klimaschaden) | – |
 
 Diese Rechnung ist bewusst einfach: Sie lässt Diskontierung, Inflation,

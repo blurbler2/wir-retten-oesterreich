@@ -23,12 +23,12 @@ Industrie oder 20 TWh mehr H₂-Speicher. Beides ist teurer und langsamer.
 
 ---
 
-## 2. „13,8 Mrd. €/a ist teurer als die heutige Importrechnung.“
+## 2. „13,9 Mrd. €/a ist teurer als die heutige Importrechnung.“
 
-**Antwort:** Die 13,8 Mrd. € sind **annualisierte Investitionen plus Importe**,
+**Antwort:** Die 13,9 Mrd. € sind **annualisierte Investitionen plus Importe**,
 nicht die gesamte Energierechnung. Die heutige Importrechnung beträgt
 12,7 Mrd. €/a – und danach ist nichts gebaut. Nach 2050 sinken die Kosten auf
-Betrieb und Ersatz. Über 25 Jahre: **144 Mrd. € Investition + 65 Mrd. €
+Betrieb und Ersatz. Über 25 Jahre: **146 Mrd. € Investition + 65 Mrd. €
 Importe = 209 Mrd. €** gegenüber **317 Mrd. €** Importen beim Weiter-so.
 
 **Konzession:** Die Rechnung ist undiskontiert und ohne O&M. Bei 3 % Diskont
@@ -45,7 +45,7 @@ weniger als die **1,04 Mrd. €/a** klimaschädlicher Subventionen plus
 **570 Mio. €/a** Kerosinbefreiung. Es ist eine **Umschichtung**, keine neue
 Last.
 
-**Zahl:** 633 €/Person/a Investition, aber 12,7 Mrd. €/a Importe = 1.400
+**Zahl:** 643 €/Person/a Investition, aber 12,7 Mrd. €/a Importe = 1.400
 €/Person/a, die heute das Land verlassen.
 
 ---
@@ -197,7 +197,7 @@ als jede Zeitersparnis.
 
 ## 16. „Ihr gefährdet Arbeitsplätze.“
 
-**Antwort:** 144 Mrd. € Investition in Bau, Elektro, Handwerk, Planung, IT –
+**Antwort:** 146 Mrd. € Investition in Bau, Elektro, Handwerk, Planung, IT –
 Berufe, die **nicht ausgelagert** werden. Die fossilen Importketten
 beschäftigen im Ausland. Der Fahrzeugbau (OÖ, Steiermark) ist ein Cluster,
 das den Antriebsstrangwechsel überleben muss – mit Batterie, Elektronik,
@@ -345,7 +345,7 @@ möglich. Genau deshalb ist G1 keine Autarkie.
 1. **„Wie viel importiert ihr im Winter?“** → 23 TWh, 12–15 GW, 4 Monate.
    Sofort einräumen, dann erklären, warum das günstiger ist als 20 TWh
    Speicher.
-2. **„Was kostet es pro Haushalt?“** → 633 €/Person/a Investition, aber
+2. **„Was kostet es pro Haushalt?“** → 643 €/Person/a Investition, aber
    1.400 €/Person/a heutige Importe. Nicht „pro Haushalt“ rechnen, ohne die
    Gegenrechnung.
 3. **„Warum nicht 100 %?“** → Weil die letzten 10 % teurer sind als die
@@ -362,10 +362,10 @@ möglich. Genau deshalb ist G1 keine Autarkie.
 
 - **Nicht die Prämisse akzeptieren.** „Autarkie“ ist keine physikalische
   Notwendigkeit. „Verbot“ ist ein Framing. „Zu teuer“ ist eine Behauptung.
-- **Zahlen zuerst.** „23 TWh, 12–15 GW, 13,8 Mrd. €“ – dann die Erklärung.
+- **Zahlen zuerst.** „23 TWh, 12–15 GW, 13,9 Mrd. €“ – dann die Erklärung.
 - **Konzession einbauen.** „Ja, das ist der schwächste Punkt.“ Wer alles
   verteidigt, wirkt unglaubwürdig.
-- **Nicht improvisieren.** Die drei Kernzahlen (23 TWh, 87 %, 13,8 Mrd. €)
+- **Nicht improvisieren.** Die drei Kernzahlen (23 TWh, 87 %, 13,9 Mrd. €)
   sitzen. Alles andere ist Detail.
 - **Zurückgeben.** „Welche Alternative schlagen Sie vor – und was kostet
   sie?“ Wer den Plan angreift, muss einen besseren haben.

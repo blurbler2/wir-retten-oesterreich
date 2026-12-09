@@ -31,8 +31,8 @@ sie?*
 | Winterlücke | 23,0 TWh | 23,1 TWh |
 | H₂-Bedarf | 11 TWh (9 heimisch) | 20 TWh (11 heimisch, 9 Import) |
 | Importquote Endenergie | **13,1 %** | **23,3 %** |
-| Investitionen | 144 Mrd. € | 119,7 Mrd. € |
-| Jahreskosten 2050 | 13,8 Mrd. €/a | 13,6 Mrd. €/a |
+| Investitionen | 146 Mrd. € | 122,2 Mrd. € |
+| Jahreskosten 2050 | 13,9 Mrd. €/a | 13,8 Mrd. €/a |
 | CO₂ brutto | 9,6 Mt | 9,6 Mt |
 | CCS | 0 | 1,5 Mt |
 
@@ -40,7 +40,7 @@ sie?*
 
 ## Wo G2 stärker ist
 
-- **Weniger Kapitalbedarf** (120 vs. 144 Mrd. €), weil weniger heimische
+- **Weniger Kapitalbedarf** (122 vs. 146 Mrd. €), weil weniger heimische
   Erzeugung gebaut wird.
 - **Diversifizierte Lieferketten** statt einer großen Abhängigkeit von
   heimischer Fläche und Akzeptanz.
@@ -63,7 +63,7 @@ sie?*
 
 ## Die entscheidende Frage
 
-> Ist es klüger, 144 Mrd. € im Land zu investieren und 13 % zu importieren –
+> Ist es klüger, 146 Mrd. € im Land zu investieren und 13 % zu importieren –
 > oder 120 Mrd. € zu investieren und 23 % zu importieren, dafür aber die
 > Risiken zu teilen?
 

@@ -135,18 +135,18 @@ DR ist Peak-Shaving, **kein Ersatz** für Import oder Saisonspeicher
 
 | Szenario | Fall | Winterlücke | Stromimport | Jahreskosten |
 |---|---|---:|---:|---:|
-| G1 | Basis | 23,0 TWh | 10,2 TWh | 13,8 Mrd. €/a |
-| G1 | Nachfrage +10 % | 31,0 | 23,3 | 14,7 |
-| G1 | schwaches Wind-/PV-Jahr (−15 %) | 31,4 | 27,3 | 15,0 |
-| G1 | kein H₂-Import | 24,9 | 13,4 | 14,0 |
-| G2 | Basis | 23,1 | 13,0 | 13,6 |
-| G2 | Nachfrage +10 % | 31,3 | 25,6 | 14,6 |
-| G2 | schwaches Wind-/PV-Jahr (−15 %) | 31,3 | 28,6 | 14,7 |
-| G2 | kein H₂-Import | 32,8 | 27,6 | 14,7 |
-| G1 | PV nur 31 TWh | 25,0 | 17,2 | 14,2 |
-| G1 | Wind nur 24 TWh | 25,5 | 14,2 | 14,1 |
-| G1 | PV 31 + Wind 24 | 27,8 | 21,2 | 14,5 |
-| G1 | +4 TWh Biogas-CHP | 21,0 | 6,2 | 13,9 |
+| G1 | Basis | 23,0 TWh | 10,2 TWh | 13,9 Mrd. €/a |
+| G1 | Nachfrage +10 % | 31,0 | 23,3 | 14,9 |
+| G1 | schwaches Wind-/PV-Jahr (−15 %) | 31,4 | 27,3 | 15,2 |
+| G1 | kein H₂-Import | 24,9 | 13,4 | 14,2 |
+| G2 | Basis | 23,1 | 13,0 | 13,8 |
+| G2 | Nachfrage +10 % | 31,3 | 25,6 | 14,8 |
+| G2 | schwaches Wind-/PV-Jahr (−15 %) | 31,3 | 28,6 | 14,9 |
+| G2 | kein H₂-Import | 32,8 | 27,6 | 14,9 |
+| G1 | PV nur 31 TWh | 25,0 | 17,2 | 14,4 |
+| G1 | Wind nur 24 TWh | 25,5 | 14,2 | 14,2 |
+| G1 | PV 31 + Wind 24 | 27,8 | 21,2 | 14,7 |
+| G1 | +4 TWh Biogas-CHP | 21,0 | 6,2 | 14,1 |
 
 **Lesart:** Ein schwaches Jahr erhöht die Winterlücke um **8 TWh** und die
 Kosten um **1,2 Mrd. €/a**. Das ist verkraftbar – aber nur, wenn die

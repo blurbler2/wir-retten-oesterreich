@@ -58,7 +58,7 @@ weicht der Modell-Stromverbrauch (63,6 TWh) leicht von der amtlichen Zahl
 | Netzverluste + Pumpspeicher | 5,5 % | 4–6 % Netzverluste, Pumpzyklus |
 | H₂-Bedarf G1 | 11 TWh | Stahl 7, Chemie/Hochtemp 3, Reserve 1 |
 | H₂-Bedarf G2 | 20 TWh | plus Kraftwerke, schwerer Verkehr |
-| H₂ heimisch G1 | 9 TWh | 2,6 GW Elektrolyse, 3.500 h |
+| H₂ heimisch G1 | 9 TWh | 3,9 GW Elektrolyse (elektrisch), 3.500 h |
 | H₂ heimisch G2 | 11 TWh | 3,1 GW Elektrolyse |
 | H₂-Import G1 | 2 TWh | Versicherung |
 | H₂-Import G2 | 9 TWh | europäischer Markt |
@@ -120,7 +120,7 @@ Kosten erhöhen. Die Sensitivität zeigt die Richtung.
 | Wind CAPEX | 1.500 €/kW | 2025: 1.300–1.800 €/kW |
 | Wind O&M | 2,0 %/a | typisch |
 | Wind Lebensdauer | 25 Jahre | |
-| Hydro CAPEX | 3.000 €/kW | Neubau/Repowering, inkl. Wasserbau |
+| Hydro CAPEX | 3.000 €/kW | Neubau/Repowering, inkl. Wasserbau; 3.400 VLS |
 | Hydro Lebensdauer | 50 Jahre | |
 | Batterie CAPEX | 320 €/kWh | 2025: 250–400 €/kWh |
 | Batterie Lebensdauer | 15 Jahre | 4.000–6.000 Zyklen |

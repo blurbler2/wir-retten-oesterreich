@@ -43,8 +43,8 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 | Sommerüberschuss | – | **13 TWh** | – |
 | H₂-Bedarf | ~0 | **11 TWh** | 9 heimisch, 2 importiert |
 | Importquote Endenergie | 64 % | **13 %** | −51 pp |
-| Investitionen 2025–2050 | – | **144 Mrd. €** | – |
-| Jahreskosten 2050 | 12,7 Mrd. € Importe | **13,8 Mrd. €/a** | +1,1 |
+| Investitionen 2025–2050 | – | **146 Mrd. €** | – |
+| Jahreskosten 2050 | 12,7 Mrd. € Importe | **13,9 Mrd. €/a** | +1,1 |
 | CO₂ (brutto) | ~68 Mt | **9,6 Mt** | −86 % |
 
 > Die Jahreskosten sind annualisierte Investitionen plus Importe, nicht die
@@ -86,7 +86,7 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 | `01_Diagnose.md` | Das Problem in Zahlen, fünf Diagnosen, fünf Irrtümer |
 | `02_Plan-2040.md` | Zielszenario, Erzeugung, Leistung, Speicher, Sektoren, Zeitplan |
 | `03_Massnahmen.md` | 16 Maßnahmen mit Akteur, Kosten, Rechtsgrundlage, KPI |
-| `04_Finanzierung.md` | 144 Mrd. €, wer zahlt, was zurückkommt |
+| `04_Finanzierung.md` | 146 Mrd. €, wer zahlt, was zurückkommt |
 | `05_Risiken.md` | Risikomatrix, Sensitivitäten, Gegenmaßnahmen |
 | `06_Verteidigung.md` | 26 Angriffe und Antworten |
 | `07_Autokritik.md` | Fuck Cars mit Zahlen, Klimarat, Mythen |
@@ -94,6 +94,9 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 | `09_Raumwaerme-und-Kuehlung.md` | Exergie, Sanierung, Wärmepumpe, Kühlung |
 | `10_Stundensimulation.md` | ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf |
 | `11_Aufgabenstellung-Check.md` | Mapping aller Aspekte, Recht, Geschäftsmodelle, Nutzen |
+| `12_Review-Korrekturen.md` | Review-Antwort: Fehler, Fixes, offene Punkte |
+| `13_Ehrliche-Antwort.md` | Wie rettet man Österreich wirklich? |
+| `14_Welt-Ehrliche-Antwort.md` | Die Welt rettet man anders: Lernkurven, Kapital, Leapfrogging |
 
 ---
 

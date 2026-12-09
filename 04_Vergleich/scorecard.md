@@ -8,7 +8,7 @@ der Übung.
 |---|---:|---:|---:|---|
 | Klimawirksamkeit | 20 % | 4 | 4 | beide 9,6 Mt; G2 mit CCS, G1 mit Senken |
 | Versorgungssicherheit | 15 % | 4 | 3 | G1 87 % selbst; G2 77 %, aber europäische Reserve |
-| Kosten | 15 % | 3 | 4 | G2 13,6 vs. G1 13,8 Mrd. €/a; G1 mehr CAPEX |
+| Kosten | 15 % | 3 | 4 | G2 13,8 vs. G1 13,9 Mrd. €/a; G1 mehr CAPEX |
 | Importabhängigkeit | 10 % | 5 | 2 | G1 13 %, G2 23 % |
 | Umsetzbarkeit | 10 % | 3 | 4 | G1 braucht mehr Fläche/Netze; G2 mehr Verträge |
 | Soziale Gerechtigkeit | 10 % | 4 | 3 | G1 mehr Umverteilung/Verkehrswende, aber höhere Investition |

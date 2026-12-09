@@ -74,7 +74,7 @@ Fronius, Siemens, AT&S, Forschung – das ist ein **Exportprodukt**, kein
 Cost-Center.
 
 **Aufwand:** 2–3 Mrd. € für Steuerboxen, Telemetrie, IT-Sicherheit und
-Marktprozesse; im 144-Mrd.-€-Rahmen ist das eine Rundungsdifferenz – aber
+Marktprozesse; im 146-Mrd.-€-Rahmen ist das eine Rundungsdifferenz – aber
 ohne es funktioniert der Rest nicht.
 
 ---
@@ -91,7 +91,7 @@ aber keine **Geschwindigkeitsrechnung**. Die ist unbequem.
 | PV | ~8 GW | 20 GW | 36 GW | **+2,0 GW/a** | +0,8 GW/a | ~1,5–2 GW/a |
 | Wind | ~4 GW | 8 GW | 12 GW | **+0,7 GW/a** | +0,2 GW/a | ~0,2–0,3 GW/a |
 | Wärmepumpen | ~0,3 Mio. | 0,6 Mio. | 1,3 Mio. | **+60.000/a** | +35.000/a | ~30.000/a |
-| Elektrolyse | <0,1 GW | 0,8 GW | 2,6 GW | +0,14 GW/a | +0,09 GW/a | – |
+| Elektrolyse | <0,1 GW | 0,8 GW | 3,9 GW | +0,14 GW/a | +0,09 GW/a | – |
 | Netz | – | +8 Mrd. € | +16 Mrd. € | **+1,6 Mrd. €/a** | +0,4 Mrd. €/a | – |
 
 **Lesart:**
@@ -218,7 +218,7 @@ Das ist **teilweise richtig**, aber die Einheit entscheidet.
 
 | Variante | Winterlücke | Stromimport netto | Jahreskosten |
 |---|---:|---:|---:|
-| G1 Basis | 23,0 TWh | 10,2 TWh | 13,8 Mrd. €/a |
+| G1 Basis | 23,0 TWh | 10,2 TWh | 13,9 Mrd. €/a |
 | **+4 TWh Biogas-CHP** | **21,0 TWh** | **6,2 TWh** | 13,9 Mrd. €/a |
 | PV nur 31 TWh | 25,0 | 17,2 | 14,2 |
 | Wind nur 24 TWh | 25,5 | 14,2 | 14,1 |
@@ -299,7 +299,7 @@ fast nichts über Anpassung.
 | Landwirtschaft | Sorten, Bewässerung, Bodenschutz | 0,3 Mrd. €/a |
 | **Summe** | | **~2,3 Mrd. €/a** |
 
-**Das ist nicht im 144-Mrd.-€-Mitigationsbudget.** Es kommt **zusätzlich** –
+**Das ist nicht im 146-Mrd.-€-Mitigationsbudget.** Es kommt **zusätzlich** –
 und es ist billiger als die Schäden (2 → 10 Mrd. €/a).
 
 **Die politische Konsequenz:** Klimaanpassung ist keine Konkurrenz zur

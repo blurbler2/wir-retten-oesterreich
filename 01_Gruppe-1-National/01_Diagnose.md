@@ -304,7 +304,7 @@ Verzögerung bei ~40 Mt Restemissionen kostet **~40 Mt CO₂**; fünf Jahre
 Das ist keine saubere volkswirtschaftliche Rechnung (Doppelzählungen möglich),
 aber die Größenordnung ist klar: **Österreich gibt mehr für die Folgen des
 fossilen und autoabhängigen Systems aus als für die Energiewende.** Die
-Investitionen von 144 Mrd. € über 25 Jahre sind **5,8 Mrd. €/a** und damit
+Investitionen von 146 Mrd. € über 25 Jahre sind **5,8 Mrd. €/a** und damit
 weniger als die externen Kosten des Verkehrs allein.
 
 ---

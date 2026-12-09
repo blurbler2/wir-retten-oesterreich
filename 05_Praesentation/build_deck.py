@@ -236,7 +236,7 @@ def slide_title(prs):
 
     textbox(s, 0.8, 5.15, 3.2, 0.75, "87 %", size=48, bold=True, color=ORANGE)
     textbox(s, 0.8, 5.95, 3.6, 0.4, "Selbstversorgung 2050", size=13, color=WHITE)
-    textbox(s, 4.7, 5.15, 3.2, 0.75, "13,8", size=48, bold=True, color=ORANGE)
+    textbox(s, 4.7, 5.15, 3.2, 0.75, "13,9", size=48, bold=True, color=ORANGE)
     textbox(s, 4.7, 5.95, 4.2, 0.4, "Mrd. €/a Systemkosten", size=13, color=WHITE)
     textbox(s, 8.6, 5.15, 3.2, 0.75, "23", size=48, bold=True, color=ORANGE)
     textbox(s, 8.6, 5.95, 4.0, 0.4, "TWh Winterlücke", size=13, color=WHITE)
@@ -245,7 +245,7 @@ def slide_title(prs):
             "9. Dezember 2026 · Gruppe 1 · Daten: BMWET 2026, Statistik Austria, ERA5 2024",
             size=9, color=RGBColor(0x8F, 0xAA, 0xB6))
     notes(s, "Einstieg: Wir zeigen keinen Wunschzettel, sondern eine Bilanz. "
-             "Drei Zahlen: 87 Prozent Selbstversorgung, 13,8 Milliarden Euro pro Jahr, "
+             "Drei Zahlen: 87 Prozent Selbstversorgung, 13,9 Milliarden Euro pro Jahr, "
              "23 Terawattstunden Winterlücke. Die letzte Zahl ist die ehrlichste.")
 
 
@@ -327,8 +327,8 @@ def slide_plan(prs, n):
         ["Wasserstoff", "11 TWh (9 heimisch)"],
         ["Netto-Stromimport", "10,2 TWh (7,8 %)"],
         ["Importquote Endenergie", "13 %"],
-        ["Investitionen bis 2050", "144 Mrd. €"],
-        ["Jahreskosten", "13,8 Mrd. €/a"],
+        ["Investitionen bis 2050", "146 Mrd. €"],
+        ["Jahreskosten", "13,9 Mrd. €/a"],
     ]
     table(s, rows, 0.7, 1.95, 5.7, 4.4, [3.3, 2.4], font_size=12)
     textbox(s, 6.9, 2.0, 5.6, 0.5, "121 TWh heimisch", size=22, bold=True, color=TEAL)
@@ -359,7 +359,7 @@ def slide_build(prs, n):
         ["Technologie", "2050", "Zubau"],
         ["Photovoltaik", "36 GW", "+30 TWh"],
         ["Wind", "12 GW", "+19,5 TWh"],
-        ["Wasserkraft", "10,7 GW", "+4,5 TWh"],
+        ["Wasserkraft", "14,1 GW", "+4,5 TWh"],
         ["Batterien", "10 GW / 40 GWh", "neu"],
         ["H₂-Speicher", "3 TWh", "neu"],
         ["Importkapazität", "12–15 GW", "+2–5 GW"],
@@ -373,7 +373,7 @@ def slide_build(prs, n):
             "9 GW Import reichen nicht —\n12–15 GW sind nötig.",
             size=16, bold=True, color=RED, spacing=1.15)
     footer(s, n, "Flächen: 60 % Dach, 40 % vorbelastete Flächen; Wind in Vorrangzonen.")
-    notes(s, "Die Mengen: 36 Gigawatt PV, 12 Gigawatt Wind, 10,7 Wasserkraft, "
+    notes(s, "Die Mengen: 36 Gigawatt PV, 12 Gigawatt Wind, 14,1 Wasserkraft, "
              "40 Gigawattstunden Batterien, 3 Terawattstunden Wasserstoff. "
              "350 Quadratkilometer PV, 0,4 Prozent Österreichs. 1.200 bis 1.700 Windräder. "
              "Und: 9 Gigawatt Import reichen nicht.")
@@ -482,22 +482,22 @@ def slide_dr(prs, n):
 def slide_money(prs, n):
     s = blank(prs, WHITE)
     kicker(s, "Das Geld")
-    title(s, "144 Milliarden gegen 317 Milliarden.")
+    title(s, "146 Milliarden gegen 317 Milliarden.")
     rule(s)
     add_picture_fit(s, FIG / "kosten.png", 0.55, 1.9, 8.3, 4.5)
-    textbox(s, 9.1, 2.0, 3.6, 0.7, "13,8", size=42, bold=True, color=TEAL)
+    textbox(s, 9.1, 2.0, 3.6, 0.7, "13,9", size=42, bold=True, color=TEAL)
     textbox(s, 9.1, 2.65, 3.6, 0.4, "Mrd. €/a Systemkosten", size=12, color=GRAY)
-    textbox(s, 9.1, 3.25, 3.6, 0.7, "633 €", size=42, bold=True, color=ORANGE)
+    textbox(s, 9.1, 3.25, 3.6, 0.7, "643 €", size=42, bold=True, color=ORANGE)
     textbox(s, 9.1, 3.9, 3.6, 0.4, "pro Person und Jahr", size=12, color=GRAY)
-    textbox(s, 9.1, 4.5, 3.6, 0.7, "14 Jahre", size=42, bold=True, color=GREEN)
+    textbox(s, 9.1, 4.5, 3.6, 0.7, "14,5 Jahre", size=42, bold=True, color=GREEN)
     textbox(s, 9.1, 5.15, 3.6, 0.4, "statische Amortisation", size=12, color=GRAY)
     textbox(s, 9.1, 5.8, 3.6, 0.8,
             "Weiter-so: 25 × 12,7 = 317 Mrd. € Importe.",
             size=12, color=INK, spacing=1.1)
     footer(s, n, "Annualisierte CAPEX (WACC 5 %) + Importe; nicht die gesamte Energierechnung.")
-    notes(s, "144 Milliarden Investition über 25 Jahre, 13,8 Milliarden pro Jahr. "
+    notes(s, "146 Milliarden Investition über 25 Jahre, 13,9 Milliarden pro Jahr. "
              "Das klingt viel, bis man es mit 317 Milliarden Importen im gleichen "
-             "Zeitraum vergleicht. Die statische Amortisation liegt bei 14 Jahren. "
+             "Zeitraum vergleicht. Die statische Amortisation liegt bei 14,5 Jahren. "
              "Es ist eine Umschichtung von Betriebs- zu Kapitalkosten.")
 
 
@@ -565,7 +565,7 @@ def slide_sources(prs, n):
     rows = [
         ["Zahl", "Quelle"],
         ["292,8 TWh; 64 %; 12,7 Mrd. €", "BMWET, Energie in Österreich 2026"],
-        ["121 TWh; 13,8 Mrd. €/a", "eigenes Modell, 03_Modell/"],
+        ["121 TWh; 13,9 Mrd. €/a", "eigenes Modell, 03_Modell/"],
         ["3,4 TWh Lastabwurf", "ERA5 2024, 9 Standorte, 9 GW Import"],
         ["5,29 Mio. Pkw; 573/1.000", "Statistik Austria, Kfz-Bestand 2025"],
         ["19 Mrd. € externe Kosten", "VCÖ 2022"],
@@ -709,6 +709,85 @@ def slide_value(prs, n):
 
 
 
+def slide_honest(prs, n):
+    s = blank(prs, NAVY)
+    kicker(s, "Ehrliche Antwort", color=ORANGE)
+    title(s, "Wie retten wir Österreich wirklich?", color=WHITE)
+    rule(s)
+    textbox(s, 0.8, 1.95, 5.6, 0.35, "Die fünf Hebel", size=15, bold=True, color=ORANGE)
+    bullets(s, 0.8, 2.4, 5.7, 2.9, [
+        "Verfahren + Netze: 10–15 Jahre Vorlauf — jetzt",
+        "Preise ehrlich: 1,04 Mrd. €/a Subventionen weg",
+        "Bestand + Mietrecht: 18,2 TWh Gas im Gebäude",
+        "Institutionen: Sektorziele, Klimarat binden",
+        "Anpassung: 2,3 Mrd. €/a, sonst 10 Mrd. €/a Schaden",
+    ], size=11.5, color=WHITE, space_after=6)
+    textbox(s, 6.9, 1.95, 5.6, 0.35, "Was du tun kannst", size=15, bold=True, color=ORANGE)
+    bullets(s, 6.9, 2.4, 5.6, 2.9, [
+        "Beruf > Konsum: Netze, WP, Steuerung bauen",
+        "Lokal Ja sagen: Wind, Rad, Energiegemeinschaft",
+        "Heizung, Auto, Flug: die großen Posten",
+        "Erzählweise: Ausgabenverschiebung, nicht Verzicht",
+    ], size=11.5, color=WHITE, space_after=6)
+    textbox(s, 0.8, 3.95, 11.8, 0.8,
+            "Österreich rettet nicht das Weltklima — aber es kann sich selbst retten.",
+            size=22, bold=True, color=WHITE)
+    textbox(s, 0.8, 4.75, 11.8, 0.5,
+            "68 Mt CO₂e = 0,13 % global · 12,7 Mrd. € Importe · +3,1 °C bereits erreicht",
+            size=12, color=RGBColor(0xC9, 0xD8, 0xDE))
+    textbox(s, 0.8, 5.75, 11.8, 0.7,
+            "Die Machbarkeit ist nicht das Problem — die Umsetzung ist es.",
+            size=18, bold=True, color=ORANGE)
+    textbox(s, 0.8, 6.45, 11.8, 0.5,
+            "Die Physik ist gelöst, die Ökonomie rechnet sich, die Legitimation liegt vor. Was fehlt, ist Beharrlichkeit.",
+            size=10, color=RGBColor(0xC9, 0xD8, 0xDE))
+    footer(s, n, "Details: 01_Gruppe-1-National/13_Ehrliche-Antwort.md")
+    notes(s, "Die ehrliche Antwort: Österreich rettet nicht das Weltklima, aber "
+             "sich selbst vor Abhängigkeit und Schäden. Der Engpass ist nicht "
+             "Technik oder Geld, sondern Umsetzung. Fünf Hebel: Verfahren/Netze, "
+             "Preise, Bestand/Mietrecht, Institutionen, Anpassung. Und persönlich: "
+             "Beruf, lokal Ja sagen, die großen Posten, die Erzählweise.")
+
+
+
+def slide_world(prs, n):
+    s = blank(prs, NAVY)
+    kicker(s, "Ehrliche Antwort — Welt", color=ORANGE)
+    title(s, "Die Welt rettet man anders.", color=WHITE)
+    rule(s)
+    textbox(s, 0.8, 1.95, 5.8, 0.35, "Die Mechanik: Lernkurven", size=15, bold=True, color=ORANGE)
+    bullets(s, 0.8, 2.4, 5.9, 2.6, [
+        "PV seit 1990: >99 % billiger; Batterien ~97 %; Wind ~70 %",
+        "Sauber muss billiger sein als dreckig — dann skaliert es",
+        "Jedes gebaute GW senkt den Preis für alle, weltweit",
+        "China baut PV nicht wegen Paris, sondern wegen des Preises",
+    ], size=11.5, color=WHITE, space_after=6)
+    textbox(s, 6.9, 1.95, 5.6, 0.35, "Vier Schlachtfelder", size=15, bold=True, color=ORANGE)
+    bullets(s, 6.9, 2.4, 5.6, 2.6, [
+        "Kapital: 10–15 % Zinsen im Süden statt 3–5 %",
+        "Harte Reste: Zement, Schifffahrt, Luftfahrt, Dünger",
+        "Leapfrogging: 3 Mrd. Menschen bauen neu — ohne Auto-Fehler",
+        "Kooperation: CBAM, Standards, Klubs statt Weltgesetz",
+    ], size=11.5, color=WHITE, space_after=6)
+    textbox(s, 0.8, 4.55, 11.8, 0.7,
+            "Du musst nicht die Emissionen senken — du musst die Kostenkurve senken.",
+            size=21, bold=True, color=ORANGE)
+    textbox(s, 0.8, 5.3, 11.8, 0.5,
+            "Karriere im Engpass > Konsum: Netze, Speicher-Systemtechnik, Steuerung, Klimafinanzierung.",
+            size=12, color=RGBColor(0xC9, 0xD8, 0xDE))
+    textbox(s, 0.8, 6.0, 11.8, 0.5,
+            "Österreich ist dein Pilotprojekt. Du bist in der Ausbildung zum Betriebspersonal.",
+            size=10, italic=True, color=RGBColor(0xC9, 0xD8, 0xDE))
+    footer(s, n, "Details: 01_Gruppe-1-National/14_Welt-Ehrliche-Antwort.md")
+    notes(s, "Die Welt wird nicht von Helden oder Konferenzen gerettet, sondern "
+             "von Kostenkurven, Kapitalströmen und Kopiervorlagen. PV ist seit "
+             "1990 um über 99 Prozent billiger geworden — deshalb skaliert sie. "
+             "Die vier Engpässe: billiges Kapital, harte Reste (Zement, Schiffe, "
+             "Flug), Leapfrogging für 3 Milliarden Menschen, Kooperation. "
+             "Persönlich: Karriere im Engpass ist der größte Hebel.")
+
+
+
 def main():
     prs = new_deck()
     slide_title(prs)
@@ -729,6 +808,8 @@ def main():
     slide_law(prs, 16)
     slide_business(prs, 17)
     slide_value(prs, 18)
+    slide_honest(prs, 19)
+    slide_world(prs, 20)
     prs.save(OUT)
     print("Geschrieben:", OUT)
 

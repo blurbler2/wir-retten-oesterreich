@@ -15,11 +15,11 @@
       "Sommerüberschuss (TWh)": 12.833400948516294,
       "Max. Monatsdefizit (TWh)": 6.539374892712064,
       "Max. Defizitleistung (GW)": 8.958047798235704,
-      "Investitionen (Mrd. EUR)": 143.96501035196687,
-      "Jahreskosten (Mrd. EUR/a)": 13.752310166314224,
+      "Investitionen (Mrd. EUR)": 146.18175243341483,
+      "Jahreskosten (Mrd. EUR/a)": 13.94009938927353,
       "Importquote Endenergie (%)": 13.133455433455422,
       "Spitzenlast (GW, Schätzung)": 23.960765718299964,
-      "Investition je Kopf (EUR/a)": 632.8132323163378,
+      "Investition je Kopf (EUR/a)": 642.5571535534717,
       "CO2 Verbrennung (Mt)": 1.3900000000000001,
       "Restemissionen (Mt)": 8.2,
       "CO2 brutto (Mt)": 9.59
@@ -39,11 +39,11 @@
       "Sommerüberschuss (TWh)": 10.101226277686767,
       "Max. Monatsdefizit (TWh)": 6.417533339423669,
       "Max. Defizitleistung (GW)": 8.79114156085434,
-      "Investitionen (Mrd. EUR)": 119.67060041407868,
-      "Jahreskosten (Mrd. EUR/a)": 13.591003854803251,
+      "Investitionen (Mrd. EUR)": 122.16426557244971,
+      "Jahreskosten (Mrd. EUR/a)": 13.806552563446136,
       "Importquote Endenergie (%)": 23.2784156142365,
       "Spitzenlast (GW, Schätzung)": 23.012118018967332,
-      "Investition je Kopf (EUR/a)": 526.0246172047414,
+      "Investition je Kopf (EUR/a)": 536.9857827360427,
       "CO2 Verbrennung (Mt)": 2.92,
       "Restemissionen (Mt)": 6.699999999999999,
       "CO2 brutto (Mt)": 9.62
@@ -275,8 +275,8 @@
     "G1": [
       {
         "Posten": "Wasserkraft (Zubau 4.5 TWh)",
-        "Investition Mrd. EUR": 3.0,
-        "Jahreskosten Mrd. EUR/a": 0.194
+        "Investition Mrd. EUR": 3.971,
+        "Jahreskosten Mrd. EUR/a": 0.257
       },
       {
         "Posten": "Wind (Zubau 19.5 TWh)",
@@ -300,8 +300,8 @@
       },
       {
         "Posten": "Elektrolyse (9 TWh H2)",
-        "Investition Mrd. EUR": 2.314,
-        "Jahreskosten Mrd. EUR/a": 0.232
+        "Investition Mrd. EUR": 3.56,
+        "Jahreskosten Mrd. EUR/a": 0.357
       },
       {
         "Posten": "Netzausbau",
@@ -332,8 +332,8 @@
     "G2": [
       {
         "Posten": "Wasserkraft (Zubau 4.5 TWh)",
-        "Investition Mrd. EUR": 3.0,
-        "Jahreskosten Mrd. EUR/a": 0.194
+        "Investition Mrd. EUR": 3.971,
+        "Jahreskosten Mrd. EUR/a": 0.257
       },
       {
         "Posten": "Wind (Zubau 15.5 TWh)",
@@ -357,8 +357,8 @@
       },
       {
         "Posten": "Elektrolyse (11 TWh H2)",
-        "Investition Mrd. EUR": 2.829,
-        "Jahreskosten Mrd. EUR/a": 0.284
+        "Investition Mrd. EUR": 4.352,
+        "Jahreskosten Mrd. EUR/a": 0.436
       },
       {
         "Posten": "Netzausbau",
@@ -393,7 +393,7 @@
       "Fall": "Basis",
       "Winterlücke (TWh)": 23.02,
       "Stromimport (TWh)": 10.19,
-      "Jahreskosten (Mrd. EUR/a)": 13.75,
+      "Jahreskosten (Mrd. EUR/a)": 13.94,
       "H2-Import (TWh)": 2.0
     },
     {
@@ -401,7 +401,7 @@
       "Fall": "Nachfrage +10 %",
       "Winterlücke (TWh)": 31.01,
       "Stromimport (TWh)": 23.3,
-      "Jahreskosten (Mrd. EUR/a)": 14.75,
+      "Jahreskosten (Mrd. EUR/a)": 14.94,
       "H2-Import (TWh)": 2.2
     },
     {
@@ -409,7 +409,7 @@
       "Fall": "Schwaches Wind-/PV-Jahr (-15 %)",
       "Winterlücke (TWh)": 31.38,
       "Stromimport (TWh)": 27.29,
-      "Jahreskosten (Mrd. EUR/a)": 14.98,
+      "Jahreskosten (Mrd. EUR/a)": 15.16,
       "H2-Import (TWh)": 2.0
     },
     {
@@ -417,7 +417,7 @@
       "Fall": "Kein H2-Import",
       "Winterlücke (TWh)": 24.9,
       "Stromimport (TWh)": 13.43,
-      "Jahreskosten (Mrd. EUR/a)": 14.0,
+      "Jahreskosten (Mrd. EUR/a)": 14.18,
       "H2-Import (TWh)": 0.0
     },
     {
@@ -425,7 +425,7 @@
       "Fall": "Basis",
       "Winterlücke (TWh)": 23.09,
       "Stromimport (TWh)": 12.99,
-      "Jahreskosten (Mrd. EUR/a)": 13.59,
+      "Jahreskosten (Mrd. EUR/a)": 13.81,
       "H2-Import (TWh)": 9.0
     },
     {
@@ -433,7 +433,7 @@
       "Fall": "Nachfrage +10 %",
       "Winterlücke (TWh)": 31.35,
       "Stromimport (TWh)": 25.59,
-      "Jahreskosten (Mrd. EUR/a)": 14.57,
+      "Jahreskosten (Mrd. EUR/a)": 14.78,
       "H2-Import (TWh)": 9.9
     },
     {
@@ -441,7 +441,7 @@
       "Fall": "Schwaches Wind-/PV-Jahr (-15 %)",
       "Winterlücke (TWh)": 31.28,
       "Stromimport (TWh)": 28.59,
-      "Jahreskosten (Mrd. EUR/a)": 14.73,
+      "Jahreskosten (Mrd. EUR/a)": 14.94,
       "H2-Import (TWh)": 9.0
     },
     {
@@ -449,7 +449,7 @@
       "Fall": "Kein H2-Import",
       "Winterlücke (TWh)": 32.81,
       "Stromimport (TWh)": 27.6,
-      "Jahreskosten (Mrd. EUR/a)": 14.73,
+      "Jahreskosten (Mrd. EUR/a)": 14.95,
       "H2-Import (TWh)": 0.0
     }
   ]

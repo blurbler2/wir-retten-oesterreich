@@ -342,7 +342,7 @@ COST = {
     # CAPEX in EUR/kW bzw. EUR/kWh, Vollaststunden, Laufzeit
     "PV":        dict(capex=700_000, hours=1050, life=30, om=0.015),
     "Wind":      dict(capex=1_500_000, hours=2300, life=25, om=0.020),
-    "Wasserkraft": dict(capex=3_000_000, hours=4500, life=50, om=0.010),
+    "Wasserkraft": dict(capex=3_000_000, hours=3400, life=50, om=0.010),
     "Biomasse":  dict(capex=2_500_000, hours=5000, life=25, om=0.030),
     "Batterie":  dict(capex=320, hours=None, life=15, om=0.010),   # EUR/kWh
     "Elektrolyse": dict(capex=900_000, hours=3500, life=20, om=0.020),
@@ -386,7 +386,7 @@ def annual_cost(s: Scenario) -> pd.DataFrame:
                      cap * (crf(COST["Batterie"]["life"]) + COST["Batterie"]["om"])})
     # Elektrolyse
     if s.h2_domestic > 0:
-        kw = s.h2_domestic * 1e6 / COST["Elektrolyse"]["hours"]
+        kw = (s.h2_domestic / ELECTROLYSIS_EFF) * 1e6 / COST["Elektrolyse"]["hours"]
         capex = kw * COST["Elektrolyse"]["capex"] / 1e9
         rows.append({"Posten": f"Elektrolyse ({s.h2_domestic:.0f} TWh H2)",
                      "Investition Mrd. EUR": capex,

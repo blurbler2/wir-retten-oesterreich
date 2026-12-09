@@ -18,11 +18,11 @@ Erzeugt von `modell.py`. Alle Werte TWh bzw. Mrd. EUR, gerundet.
 | Sommerüberschuss (TWh) | 12.8 | 10.1 |
 | Max. Monatsdefizit (TWh) | 6.5 | 6.4 |
 | Max. Defizitleistung (GW) | 9.0 | 8.8 |
-| Investitionen (Mrd. EUR) | 144.0 | 119.7 |
-| Jahreskosten (Mrd. EUR/a) | 13.8 | 13.6 |
+| Investitionen (Mrd. EUR) | 146.2 | 122.2 |
+| Jahreskosten (Mrd. EUR/a) | 13.9 | 13.8 |
 | Importquote Endenergie (%) | 13.1 | 23.3 |
 | Spitzenlast (GW, Schätzung) | 24.0 | 23.0 |
-| Investition je Kopf (EUR/a) | 632.8 | 526.0 |
+| Investition je Kopf (EUR/a) | 642.6 | 537.0 |
 | CO2 Verbrennung (Mt) | 1.4 | 2.9 |
 | Restemissionen (Mt) | 8.2 | 6.7 |
 | CO2 brutto (Mt) | 9.6 | 9.6 |
@@ -31,11 +31,11 @@ Erzeugt von `modell.py`. Alle Werte TWh bzw. Mrd. EUR, gerundet.
 
 | Szenario | Fall | Winterlücke TWh | Stromimport TWh | Jahreskosten Mrd. EUR/a |
 |---|---|---:|---:|---:|
-| G1 | Basis | 23.0 | 10.2 | 13.8 |
-| G1 | Nachfrage +10 % | 31.0 | 23.3 | 14.7 |
-| G1 | Schwaches Wind-/PV-Jahr (-15 %) | 31.4 | 27.3 | 15.0 |
-| G1 | Kein H2-Import | 24.9 | 13.4 | 14.0 |
-| G2 | Basis | 23.1 | 13.0 | 13.6 |
-| G2 | Nachfrage +10 % | 31.3 | 25.6 | 14.6 |
-| G2 | Schwaches Wind-/PV-Jahr (-15 %) | 31.3 | 28.6 | 14.7 |
-| G2 | Kein H2-Import | 32.8 | 27.6 | 14.7 |
+| G1 | Basis | 23.0 | 10.2 | 13.9 |
+| G1 | Nachfrage +10 % | 31.0 | 23.3 | 14.9 |
+| G1 | Schwaches Wind-/PV-Jahr (-15 %) | 31.4 | 27.3 | 15.2 |
+| G1 | Kein H2-Import | 24.9 | 13.4 | 14.2 |
+| G2 | Basis | 23.1 | 13.0 | 13.8 |
+| G2 | Nachfrage +10 % | 31.3 | 25.6 | 14.8 |
+| G2 | Schwaches Wind-/PV-Jahr (-15 %) | 31.3 | 28.6 | 14.9 |
+| G2 | Kein H2-Import | 32.8 | 27.6 | 14.9 |

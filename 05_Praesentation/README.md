@@ -1,13 +1,13 @@
 # Präsentation
 
-**Öffnen:** `Wir-retten-Oesterreich_Gruppe1.pptx` (18 Folien: 15 Haupt + 3 Backup, 16:9).
-**PDF:** `Wir-retten-Oesterreich_Gruppe1.pdf` (18 Seiten, 16:9) — zum Zeigen
+**Öffnen:** `Wir-retten-Oesterreich_Gruppe1.pptx` (20 Folien: 15 Haupt + 5 Backup, 16:9).
+**PDF:** `Wir-retten-Oesterreich_Gruppe1.pdf` (20 Seiten, 16:9) — zum Zeigen
 oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 
 - **Presenter View** zeigt die Sprechernotizen; jede Folie hat 2–4 Sätze.
 - **Dauer:** 10–12 Minuten. Bei 10 Minuten Folien 3, 5, 7, 9, 10, 12, 14
   priorisieren; Folien 15–18 sind Backup.
-- **PDF:** bereits erzeugt (`Wir-retten-Oesterreich_Gruppe1.pdf`, 18 Seiten).
+- **PDF:** bereits erzeugt (`Wir-retten-Oesterreich_Gruppe1.pdf`, 20 Seiten).
   Neu exportieren: in PowerPoint/Keynote „Exportieren → PDF“; die PPTX bleibt
   die editierbare Quelle.
 - **Reproduzieren:** `python3 build_deck.py` (benötigt `python-pptx`, `Pillow`).
@@ -35,6 +35,8 @@ oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 | 16 | Backup: Recht — der Engpass ist das Recht | – |
 | 17 | Backup: Geschäftsmodelle — das ist ein Markt | – |
 | 18 | Backup: Nutzen, Effizienz-Dividende, Erfindungen | – |
+| 19 | Ehrliche Antwort: Wie retten wir Österreich wirklich? | – |
+| 20 | Die Welt rettet man anders: Lernkurven, Kapital, Leapfrogging | – |
 
 ## Roter Faden
 
@@ -44,7 +46,7 @@ oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 4. **Raumwärme ist primitiv** – 4,9 % Exergie bei 35 °C.
 5. **Das Auto ist der größte Block** – 93 TWh, 19 Mrd. € externe Kosten.
 6. **DR ist kein Winterersatz** – Peak-Shaving, 0,15 TWh.
-7. **Geld ist Umschichtung** – 144 Mrd. € gegen 317 Mrd. € Importe.
+7. **Geld ist Umschichtung** – 146 Mrd. € gegen 317 Mrd. € Importe.
 
 ## Wenn nur 3 Minuten
 

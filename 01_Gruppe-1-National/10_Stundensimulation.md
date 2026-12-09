@@ -168,7 +168,7 @@ kein saisonaler Speicher – sie sind ein Puffer.
 | H₂-Reserve | 1–2 TWh | **3 TWh** (Stress: 5–8 TWh) |
 | Winterlücke | 23 TWh | 23 TWh **Energie**, aber **20,6 GW Residuallast** |
 | Lastabwurf | nicht quantifiziert | 3,4 TWh bei 9 GW; 0,2 TWh bei 15 GW |
-| Kosten | 144 Mrd. € | +2–4 Mrd. € Grenzkuppel/Netz, +1–2 Mrd. € H₂-Speicher |
+| Kosten | 146 Mrd. € | +2–4 Mrd. € Grenzkuppel/Netz, +1–2 Mrd. € H₂-Speicher |
 
 **Die politische Konsequenz:** „9 GW Import“ war eine Annahme, kein Beweis.
 Die Stundensimulation zeigt, dass sie zu knapp ist. Wer 9 GW baut, plant

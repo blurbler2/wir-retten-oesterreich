@@ -151,7 +151,7 @@
 
 **Auf der Folie:** `kosten.png`.
 
-> **144 Mrd. € Investition. 13,8 Mrd. €/a. 317 Mrd. € Importe beim Weiter-so.**
+> **146 Mrd. € Investition. 13,9 Mrd. €/a. 317 Mrd. € Importe beim Weiter-so.**
 
 **Sprechen:**
 
@@ -190,7 +190,7 @@
 > ist nur 22 %, und der ist zu 90 % erneuerbar. Das Problem sind Verkehr
 > (93 TWh, 84 Öl), Wärme (50 TWh Gas) und Industrie (79 TWh). Unser Plan:
 > 135 TWh Endenergie, 121 TWh heimischer Strom, 11 TWh H₂, 23 TWh
-> Winterimport. 87 % selbstversorgt, 13,8 Mrd. €/a, 144 Mrd. € Investition –
+> Winterimport. 87 % selbstversorgt, 13,9 Mrd. €/a, 146 Mrd. € Investition –
 > gegen 317 Mrd. € Importe beim Weiter-so. Der größte Hebel ist das Auto:
 > 5,29 Mio. Pkw, 12 Mrd. € externe Kosten, Klimarat empfiehlt 90/50/30 und
 > Verbrenner-Ende 2027. Drei Entscheidungen: Netze, Wärmepumpe, Verkehr.
@@ -217,7 +217,7 @@
 
 - Ausdruck `monatsbilanz.png` (Folie 3) – das Bild trägt die halbe Präsentation.
 - Ausdruck `endenergie.png` (Folie 2).
-- Ein Blatt mit den drei Kernzahlen: **23 TWh · 87 % · 13,8 Mrd. €**.
+- Ein Blatt mit den drei Kernzahlen: **23 TWh · 87 % · 13,9 Mrd. €**.
 - Kein Laptop-Glücksspiel: PDF-Backup, HDMI-Adapter, Clicker.
 
 ---
