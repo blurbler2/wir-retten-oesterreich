@@ -99,6 +99,8 @@ einen Punktwert.
 
 Genau eine Spur wählen:
 
+- [~] **4A/4B vorbereitet**: Entscheidungs-Gate, Mail-Templates und
+      Datencheckliste in `docs/andocken.md`; Termin offen (extern).
 - [ ] **4A Abschlussarbeit**: 30-Jahre-Adäquanz, COP(T) oder V2G;
       Betreuer:in + Praxispartner (Netzbetreiber, AIT, Energieversorger).
 - [ ] **4B KEM-Region**: eine Gemeinde/Region runterskalieren
