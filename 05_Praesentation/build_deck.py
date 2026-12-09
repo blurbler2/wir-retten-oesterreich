@@ -198,6 +198,19 @@ def notes(slide, text):
     slide.notes_slide.notes_text_frame.text = text
 
 
+def card(slide, left, top, width, height, head, body, color=TEAL):
+    bg = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top),
+                               Inches(width), Inches(height))
+    bg.fill.solid()
+    bg.fill.fore_color.rgb = LIGHT
+    bg.line.color.rgb = PALE
+    bg.line.width = Pt(1)
+    textbox(slide, left + 0.18, top + 0.14, width - 0.36, 0.3, head, size=12.5,
+            bold=True, color=color)
+    textbox(slide, left + 0.18, top + 0.48, width - 0.36, height - 0.55, body,
+            size=9.5, color=INK, spacing=1.1)
+
+
 # ---------------------------------------------------------------------------
 # Slides
 # ---------------------------------------------------------------------------
@@ -577,6 +590,125 @@ def slide_sources(prs, n):
              "die wichtigste Grenze ist das eine Wetterjahr und die fehlende Netzsimulation.")
 
 
+def slide_law(prs, n):
+    s = blank(prs, WHITE)
+    kicker(s, "Backup · Recht")
+    title(s, "Die Technik ist gelöst. Der Engpass ist das Recht.")
+    rule(s)
+    textbox(s, 0.7, 1.95, 5.5, 0.35, "EU", size=15, bold=True, color=TEAL)
+    bullets(s, 0.7, 2.4, 5.5, 3.0, [
+        "RED III: 42,5 % Erneuerbare, Beschleunigungsgebiete",
+        "ETS2 ab 2027: CO2-Preis auf Wärme und Verkehr",
+        "NC RfG / DCC / SOGL: Anschluss, Systembetrieb",
+        "NIS2: Cybersecurity für kritische Infrastruktur",
+        "TEN-E: Strom-, H2- und CO2-Korridore",
+    ], size=11.5, space_after=5)
+    divider = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.55), Inches(1.95),
+                                Inches(0.02), Inches(3.4))
+    divider.fill.solid(); divider.fill.fore_color.rgb = PALE; divider.line.fill.background()
+    textbox(s, 6.85, 1.95, 5.7, 0.35, "Österreich", size=15, bold=True, color=TEAL)
+    bullets(s, 6.85, 2.4, 5.7, 3.0, [
+        "EAG: +27 TWh erneuerbarer Strom bis 2030",
+        "ElWOG / ElWG: Markt, Netze, Digitalisierung",
+        "TAEV / TOR: Tarife, technische Regeln",
+        "UVP-G / WRG: Verfahren, Wasserrecht",
+        "9 Länder, 120 Netzbetreiber, Atomverbot",
+    ], size=11.5, space_after=5)
+    levers = [
+        ("Beschleunigen", "RED III, UVP-G, One-Stop-Shop"),
+        ("Bepreisen", "ETS2 2027, CO2-Preis, TAEV"),
+        ("Absichern", "NIS2, TOR, Sektor-CERT"),
+    ]
+    for i, (head, body) in enumerate(levers):
+        card(s, 0.7 + i * 4.05, 3.55, 3.75, 1.35, head, body, color=ORANGE)
+
+    box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(5.55),
+                            Inches(11.9), Inches(1.05))
+    box.fill.solid(); box.fill.fore_color.rgb = RGBColor(0xFB, 0xEE, 0xE8)
+    box.line.color.rgb = ORANGE; box.line.width = Pt(1)
+    textbox(s, 0.9, 5.68, 11.5, 0.35,
+            "Was fehlt: verbindliche Sektorziele, Bestandskessel-Aus, Bodenschutz, One-Stop-Shop.",
+            size=12, bold=True, color=NAVY)
+    textbox(s, 0.9, 6.08, 11.5, 0.3,
+            "Politische Vorhaben vor der Präsentation verifizieren; Details in 00_Grundlagen/04_Recht.md.",
+            size=9, color=GRAY)
+    footer(s, n, "Rechtslage 2026; konkrete Novellen vor Präsentation prüfen.")
+    notes(s, "Recht ist der Engpass: Die Technik ist da, aber Verfahren, Kompetenzen "
+             "und Netzzugang bremsen. EU: RED III, ETS2 2027, Netzwerkkodizes, NIS2. "
+             "National: EAG, ElWOG/ElWG, TAEV/TOR, UVP/WRG, neun Länder, 120 "
+             "Netzbetreiber. Offen: Sektorziele, Bestandskessel, Bodenschutz, "
+             "One-Stop-Shop. Vor der Präsentation die konkreten Novellen prüfen.")
+
+
+def slide_business(prs, n):
+    s = blank(prs, WHITE)
+    kicker(s, "Backup · Geschäftsmodelle")
+    title(s, "Das ist ein Markt, kein Verzicht.")
+    rule(s)
+    cards = [
+        ("Aggregator / VPP", "3 GW Demand Response + 10 GW Batterien; Regelenergie, Peak-Shaving, Importrampen."),
+        ("Steuerbox + Cyber", "2–3 Mrd. €; Millionen Geräte; Exportprodukt – heute ist das Regal leer."),
+        ("Contracting", "55 Mrd. € Sanierung + 14 Mrd. € Wärmepumpen; löst den Split-Incentive."),
+        ("Energiegemeinschaften", "EAG-Rahmen; lokale Wertschöpfung, Bürgerbeteiligung, Akzeptanz."),
+        ("Abwärme-Contracting", "Rechenzentren, Kläranlagen, Industrie → Fernwärme 35–50 °C."),
+        ("Mobility-as-a-Service", "2,3 Mio. Pkw weniger = 12–18 Mrd. €/a Ausgabenverschiebung."),
+    ]
+    for i, (head, body) in enumerate(cards):
+        col = i % 3
+        row = i // 3
+        card(s, 0.7 + col * 4.05, 1.95 + row * 1.85, 3.75, 1.6, head, body)
+    textbox(s, 0.7, 5.85, 11.9, 0.4,
+            "Dazu: Repowering, Agri-PV, Parkplatz-PV, Batterie-Recycling, H2-Elektrolyse.",
+            size=12, bold=True, color=TEAL)
+    footer(s, n, "Marktgrößen aus dem Modell; keine Unternehmens-Businesspläne.")
+    notes(s, "Geschäftsmodelle: Aggregatoren für 3 GW DR und 10 GW Batterien; "
+             "Steuerbox/Cyber als Exportprodukt; Contracting für Sanierung und "
+             "Wärmepumpen; Energiegemeinschaften; Abwärme; Mobility-as-a-Service. "
+             "Die Transformation ist ein Markt, kein Verzicht.")
+
+
+def slide_value(prs, n):
+    s = blank(prs, WHITE)
+    kicker(s, "Backup · Nutzen")
+    title(s, "Niemand will kWh.")
+    rule(s)
+    textbox(s, 0.7, 1.95, 5.3, 0.35, "Der Nutzen", size=15, bold=True, color=TEAL)
+    bullets(s, 0.7, 2.45, 5.3, 2.8, [
+        "warme Räume und Warmwasser",
+        "Mobilität und Zugang",
+        "Prozesswärme und Dampf",
+        "Licht, IKT, Kühlung",
+        "Energie ist Mittel, nicht Zweck",
+    ], size=13, space_after=7)
+    textbox(s, 6.4, 1.95, 6.1, 0.35, "Die Effizienz-Dividende", size=15, bold=True, color=TEAL)
+    rows = [
+        ["Umwandlung", "vorher", "nachher"],
+        ["Verbrenner → E-Pkw", "0,50–0,70", "0,15–0,20 kWh/pkm"],
+        ["Gaskessel → WP", "0,9", "COP 3,5"],
+        ["Endenergie", "292,8 TWh", "135,5 TWh"],
+    ]
+    table(s, rows, 6.4, 2.45, 6.1, 1.9, [2.5, 1.6, 2.0], font_size=10.5)
+    textbox(s, 6.4, 4.55, 6.1, 0.5, "−70 % pro Umwandlung, −52 % gesamt.",
+            size=12, bold=True, color=ORANGE)
+    box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(5.55),
+                            Inches(11.9), Inches(1.05))
+    box.fill.solid(); box.fill.fore_color.rgb = RGBColor(0xE8, 0xF1, 0xEC)
+    box.line.color.rgb = GREEN; box.line.width = Pt(1)
+    textbox(s, 0.9, 5.68, 11.5, 0.35,
+            "Keine Grundlagenerfindung fehlt. Es fehlt Systemtechnik: Steuerbox, Aggregator-Protokoll, H2-Saisonspeicher, Zement-CO2.",
+            size=11, bold=True, color=NAVY)
+    textbox(s, 0.9, 6.08, 11.5, 0.3,
+            "Alles andere ist Skalierung: PV, Wind, Wärmepumpen, Elektrolyse, Batterien, Netze.",
+            size=9, color=GRAY)
+    footer(s, n, "Quellen: BMWET 2026; Modell 2050; Exergie in 09_Raumwaerme-und-Kuehlung.md.")
+    notes(s, "Niemand will kWh, alle wollen Nutzen: warme Räume, Mobilität, "
+             "Prozesswärme, Licht. Die Effizienz-Dividende ist der Grund, warum "
+             "die Endenergie halbiert wird: Verbrenner zu E-Auto minus 70 Prozent, "
+             "Gaskessel zu Wärmepumpe minus 70 Prozent. Keine Grundlagenerfindung "
+             "fehlt; es fehlt Systemtechnik und Skalierung.")
+
+
+
 def main():
     prs = new_deck()
     slide_title(prs)
@@ -594,6 +726,9 @@ def main():
     slide_conditions(prs, 13)
     slide_decision(prs, 14)
     slide_sources(prs, 15)
+    slide_law(prs, 16)
+    slide_business(prs, 17)
+    slide_value(prs, 18)
     prs.save(OUT)
     print("Geschrieben:", OUT)
 

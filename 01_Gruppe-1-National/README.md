@@ -70,7 +70,7 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 
 1. **Leistung:** 24 GW Spitzenlast 2050 (heute ~12 GW). Das Netz muss verdoppelt
    werden, nicht nur verstärkt.
-2. **Winter:** 23 TWh Lücke im Jänner–März, 9 GW Importleistung. Die
+2. **Winter:** 23 TWh Lücke im Winter (November–März), 12–15 GW Importleistung. Die
    Jahresbilanz ist kein Beweis für Versorgungssicherheit.
 3. **Fläche:** 36 GW PV (ca. 60 % Dach, 40 % Freifläche) und 12 GW Wind
    (ca. 1.200–1.700 Anlagen). Ohne Akzeptanz keine Fläche.
@@ -88,11 +88,12 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 | `03_Massnahmen.md` | 16 Maßnahmen mit Akteur, Kosten, Rechtsgrundlage, KPI |
 | `04_Finanzierung.md` | 144 Mrd. €, wer zahlt, was zurückkommt |
 | `05_Risiken.md` | Risikomatrix, Sensitivitäten, Gegenmaßnahmen |
-| `06_Verteidigung.md` | 25 Angriffe und Antworten |
+| `06_Verteidigung.md` | 26 Angriffe und Antworten |
 | `07_Autokritik.md` | Fuck Cars mit Zahlen, Klimarat, Mythen |
 | `08_Blindspots.md` | Steuerbarkeit, Speed, graue Energie, Biogas, Speicher, Anpassung |
 | `09_Raumwaerme-und-Kuehlung.md` | Exergie, Sanierung, Wärmepumpe, Kühlung |
 | `10_Stundensimulation.md` | ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf |
+| `11_Aufgabenstellung-Check.md` | Mapping aller Aspekte, Recht, Geschäftsmodelle, Nutzen |
 
 ---
 

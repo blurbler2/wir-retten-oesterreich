@@ -65,7 +65,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 1. **Energie ist keine Erzeugung, sondern Umwandlung.** „Verbrauch“ ist eine Fiktion; wir verschieben Exergie in Anergie. Deshalb ist die erste Frage nicht „Wie erzeugen wir mehr?“, sondern „Wofür brauchen wir Nutzenergie – und geht das effizienter?“ (Negawatt).
 2. **Strom ist nicht das ganze System.** Strom ist 22 % der Endenergie, aber 90 % davon erneuerbar. Die Wärme (50 TWh Gas, 25 TWh Biomasse in Haushalten) und der Verkehr (84 TWh Öl) sind die harten Brocken.
-3. **Der Winter entscheidet, nicht das Jahr.** Die Jahresbilanz 2050 ist fast ausgeglichen; die Monatsbilanz hat eine Lücke von 23 TWh im Jänner–März und einen Überschuss von 13 TWh im Sommer. Wer nur Jahresbilanzen liest, plant ein anderes System als der Winter braucht.
+3. **Der Winter entscheidet, nicht das Jahr.** Die Jahresbilanz 2050 ist fast ausgeglichen; die Monatsbilanz hat eine Lücke von 23 TWh im Winter (November–März) und einen Überschuss von 13 TWh im Sommer. Wer nur Jahresbilanzen liest, plant ein anderes System als der Winter braucht.
 4. **Das Auto ist der größte einzelne Hebel – und der blinde Fleck.** 93 TWh Endenergie, 84 TWh Öl, 32 % der Endenergie, ~30 % der THG-Emissionen. Ein E-Auto senkt den Auspuff, aber nicht den Flächenverbrauch, den Stau, den Reifenabrieb oder die Abhängigkeit. Die Klimarat-Empfehlungen (90/50/30, Parkraum, Pendlerpauschale, keine neuen Verbrenner ab 2027) sind der demokratisch legitimierte Referenzrahmen.
 5. **Klimaneutralität heißt netto null, nicht null.** Auch 2050 bleiben ~9,6 Mt Restemissionen (Prozesse, Landwirtschaft, Abfall). Es braucht Senken: Wald, Moore, BECCS/DACCS – und eine ehrliche Debatte darüber, wer sie finanziert.
 6. **Das Regal ist leer.** 36 GW PV, 10 GW Batterien und 1,3 Mio. Wärmepumpen brauchen eine Steuer-, Mess- und Cybersecurity-Schicht, die es heute nicht massentauglich gibt. Wer nur Module zählt, übersieht die Hälfte des Systems.
@@ -96,6 +96,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   08_Blindspots.md              Steuerbarkeit, Speed, graue Energie, Biogas, Speicher, Anpassung
   09_Raumwaerme-und-Kuehlung.md Exergie, Sanierung, Wärmepumpe, Kühlung
   10_Stundensimulation.md       ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf
+  11_Aufgabenstellung-Check.md  Mapping aller Aspekte, Recht, Geschäftsmodelle, Nutzen
 
 02_Gruppe-2-Europa-Welt/
   README.md                     Europäische Gegenprobe auf einer Seite
@@ -119,8 +120,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 05_Praesentation/
   pitch-gruppe-1.md             10-Minuten-Pitch mit Folienplan
-  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 15-Folien-Präsentation
-  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF
+  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 18-Folien-Präsentation (15 + 3 Backup)
+  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF (18 Seiten)
   build_deck.py                 erzeugt die PPTX reproduzierbar
   README.md                     Präsentieren, Export, Timing
   pruefungsfragen.md            30 Fragen mit Kurzantworten
@@ -131,7 +132,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 ## Wie man das benutzt
 
 **Für die Präsentation:** `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pptx`
-öffnen — 15 Folien, Sprechernotizen in der Presenter View. Fertig zum Zeigen
+öffnen — 18 Folien (15 Haupt + 3 Backup), Sprechernotizen in der Presenter View. Fertig zum Zeigen
 auch als `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pdf`. Das Skript steht
 in `05_Praesentation/pitch-gruppe-1.md`.
 Jeder Pitch hat 8 Folien, eine Kernaussage pro Folie, eine Zahl pro Folie und einen

@@ -1,14 +1,15 @@
 # Präsentation
 
-**Öffnen:** `Wir-retten-Oesterreich_Gruppe1.pptx` (15 Folien, 16:9).
-**PDF:** `Wir-retten-Oesterreich_Gruppe1.pdf` (15 Seiten, 16:9) — zum Zeigen
+**Öffnen:** `Wir-retten-Oesterreich_Gruppe1.pptx` (18 Folien: 15 Haupt + 3 Backup, 16:9).
+**PDF:** `Wir-retten-Oesterreich_Gruppe1.pdf` (18 Seiten, 16:9) — zum Zeigen
 oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 
 - **Presenter View** zeigt die Sprechernotizen; jede Folie hat 2–4 Sätze.
 - **Dauer:** 10–12 Minuten. Bei 10 Minuten Folien 3, 5, 7, 9, 10, 12, 14
-  priorisieren; Folie 15 ist Backup.
-- **Export:** In PowerPoint/Keynote als PDF speichern (Datei → Exportieren).
-  In dieser Umgebung ist kein LibreOffice installiert; die PPTX ist die Quelle.
+  priorisieren; Folien 15–18 sind Backup.
+- **PDF:** bereits erzeugt (`Wir-retten-Oesterreich_Gruppe1.pdf`, 18 Seiten).
+  Neu exportieren: in PowerPoint/Keynote „Exportieren → PDF“; die PPTX bleibt
+  die editierbare Quelle.
 - **Reproduzieren:** `python3 build_deck.py` (benötigt `python-pptx`, `Pillow`).
   Die Bilder kommen aus `../03_Modell/abbildungen/`.
 
@@ -31,8 +32,11 @@ oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 | 13 | Sechs Bedingungen | 0:50 |
 | 14 | Drei Entscheidungen | 0:45 |
 | 15 | Backup: Zahlen, Quellen, Grenzen | – |
+| 16 | Backup: Recht — der Engpass ist das Recht | – |
+| 17 | Backup: Geschäftsmodelle — das ist ein Markt | – |
+| 18 | Backup: Nutzen, Effizienz-Dividende, Erfindungen | – |
 
-## Rote Faden
+## Roter Faden
 
 1. **Strom ist nur 22 %** – die anderen 78 % sind das Problem.
 2. **Der Winter entscheidet** – 23 TWh Lücke, nicht Jahresbilanz.

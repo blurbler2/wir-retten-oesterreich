@@ -53,12 +53,20 @@ Das Modell (siehe `03_Modell/`) zeigt für 2050:
 
 | Monat | Nachfrage | Erzeugung + Speicher | Lücke |
 |---|---:|---:|---:|
-| Jänner | 14,2 TWh | 11,5 TWh | **2,7 TWh** |
+| Jänner | 14,2 TWh | 7,7 TWh | **6,5 TWh** |
 | Februar | 13,3 TWh | 8,3 TWh | **5,1 TWh** |
 | März | 12,0 TWh | 9,7 TWh | **2,3 TWh** |
-| Juli | 8,7 TWh | 13,0 TWh | −4,3 TWh |
-| Dezember | 14,0 TWh | 12,5 TWh | **1,5 TWh** |
+| Juli | 8,7 TWh | 12,6 TWh | −3,9 TWh |
+| November | 12,0 TWh | 9,5 TWh | **2,5 TWh** |
+| Dezember | 14,0 TWh | 7,5 TWh | **6,5 TWh** |
 | **Jahr** | **131 TWh** | **121 TWh** | **10 TWh netto** |
+
+*Hinweis: Diese Werte gelten für den konservativen Modellfall mit **3 TWh
+nutzbarem Speicherhydro**. Mit 14,4 TWh Speicher (frühere Modellversion)
+sinkt die Winterlücke auf ~11,6 TWh – dann verschiebt der Speicher aber
+14 TWh und die Kosten steigen. Die Summe der aktuellen Monatswerte ergibt
+23,0 TWh; die frühere Tabelle (2,7 + 5,1 + 2,3 + 1,5 = 11,6) war der
+14,4-TWh-Fall.*
 
 Die **Jahresbilanz** ist mit 10 TWh Import fast ausgeglichen. Die
 **Winterlücke** beträgt 23 TWh, der **Sommerüberschuss** 13 TWh. Wer nur die

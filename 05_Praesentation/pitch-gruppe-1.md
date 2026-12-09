@@ -61,7 +61,7 @@
 > „Jetzt der Punkt, an dem die meisten Pläne scheitern: die Jahresbilanz.
 > 2050 haben wir 131 TWh Nachfrage und 121 TWh heimische Erzeugung. Klingt
 > nach 10 TWh Import, klingt machbar. Aber das ist die Jahreszahl. Im Jänner
-> haben wir 2,7 TWh Lücke, im Februar 5,1, im März 2,3, im Dezember 1,5.
+> haben wir im Jänner 6,5 TWh Lücke, im Februar 5,1, im März 2,3, im November 2,5, im Dezember 6,5.
 > Zusammen 23 TWh Winterlücke. Im Sommer haben wir 13 TWh Überschuss.
 > Das System ist nicht annual, es ist saisonal. Wer das ignoriert, baut
 > 10 GW zu wenig Importkapazität und 3 TWh zu wenig Speicher.“
