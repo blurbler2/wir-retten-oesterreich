@@ -29,7 +29,7 @@ Industrie oder 20 TWh mehr H₂-Speicher. Beides ist teurer und langsamer.
 nicht die gesamte Energierechnung. Die heutige Importrechnung beträgt
 12,7 Mrd. €/a – und danach ist nichts gebaut. Nach 2050 sinken die Kosten auf
 Betrieb und Ersatz. Über 25 Jahre: **146 Mrd. € Investition + 65 Mrd. €
-Importe = 209 Mrd. €** gegenüber **317 Mrd. €** Importen beim Weiter-so.
+Importe = 211 Mrd. €** gegenüber **317 Mrd. €** Importen beim Weiter-so.
 
 **Konzession:** Die Rechnung ist undiskontiert und ohne O&M. Bei 3 % Diskont
 und höheren Baukosten kann die Differenz kleiner werden – aber nicht negativ.
@@ -136,13 +136,14 @@ Dunkelflaute braucht es H₂ und Import. Deshalb die Reserve.
 
 ## 11. „Im Winter gibt es Dunkelflaute – dann steht alles.“
 
-**Antwort:** Deshalb planen wir **gesicherte Leistung**: 1 TWh Gas-CHP,
-3 TWh Speicherhydro, 12–15 GW Import, Lastmanagement, H₂. Eine Dunkelflaute ist
+**Antwort:** Deshalb planen wir **gesicherte Leistung**: 2 GW Gas-CHP (1 TWh),
+3 TWh Speicherhydro, 12–15 GW Kuppelkapazität plus 6 GW inländische Reserve,
+Lastmanagement, H₂. Eine Dunkelflaute ist
 kein Argument gegen Erneuerbare, sondern für **Reserve**. Jedes System hat
 Reserve – auch das heutige (Gaskraftwerke, Pumpspeicher, Import).
 
 **Zahl:** Die größte beobachtete Dunkelflaute in Europa dauerte ~2 Wochen.
-23 TWh Winterlücke sind ~9 GW über 4 Monate; eine 2-Wochen-Spitze ist
+23 TWh Winterlücke sind ~6,3 GW über 5 Monate (Nov–März); eine 2-Wochen-Spitze ist
 höher, aber mit Import + H₂ + Lastabwurf beherrschbar.
 
 ---
@@ -328,9 +329,10 @@ vergüten.
 ## 26. „Eure 9 GW Import reichen nicht.“
 
 **Antwort:** Richtig. Die Stundensimulation mit ERA5-Wetter 2024 zeigt:
-9 GW + 1,5 TWh H₂ → **3,4 TWh Lastabwurf** (1.007 h, Spitze 9,3 GW).
-Mit **15 GW** sind es **0,16 TWh**. Deshalb fordern wir **12–15 GW
-Grenzkuppel**, **3 TWh H₂** und **3 GW Demand Response**. DR allein hilft
+9 GW + 1,5 TWh H₂ → **3,4 TWh Lastabwurf** (1.023 h, Spitze 9,3 GW).
+Mit **15 GW** sind es **0,16 TWh**; mit **12 GW Kuppel + 6 GW inländischer
+Reserve** sind es **0,00 TWh** (Modell S). Deshalb fordern wir **12–15 GW
+Grenzkuppel plus 6 GW Reserve**, **3 TWh H₂** und **3 GW Demand Response**. DR allein hilft
 nicht: 3 GW/24 GWh verschieben nur 0,15 TWh, weil in der Dunkelflaute nichts
 zu verschieben ist. Die Jahresbilanz war richtig, die Leistungsbilanz war zu
 optimistisch.
@@ -342,7 +344,7 @@ möglich. Genau deshalb ist G1 keine Autarkie.
 
 ## Die fünf gefährlichsten Fragen
 
-1. **„Wie viel importiert ihr im Winter?“** → 23 TWh, 12–15 GW, 4 Monate.
+1. **„Wie viel importiert ihr im Winter?“** → 23 TWh, 12–15 GW Kuppel + 6 GW Reserve, 5 Monate.
    Sofort einräumen, dann erklären, warum das günstiger ist als 20 TWh
    Speicher.
 2. **„Was kostet es pro Haushalt?“** → 643 €/Person/a Investition, aber

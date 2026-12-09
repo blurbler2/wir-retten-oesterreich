@@ -15,8 +15,22 @@
 | Wasserkraft (+4,5 TWh) | 4,0 | 0,26 |
 | Biomasse | 0,2 | 0,02 |
 | **Investitionen** | **146,2** | **11,35** |
-| Importe (Betrieb) | – | **2,6** |
-| **Gesamt** | **146,2** | **13,9 Mrd. €/a** |
+| Importe (Betrieb) | – | **2,59** |
+| **Gesamt** | **146,2** | **13,94 ≈ 13,9 Mrd. €/a** |
+
+**Nutzungsdauern der Annuität (WACC 5 %):** Sanierung 25 a, PV 30 a,
+Netz 25 a, Wärmepumpen 25 a, Batterien 15 a, Wind 25 a, Sonstiges 25 a,
+Elektrolyse 20 a, Wasser 50 a, Biomasse 25 a. Die 11,35 Mrd. €/a sind die
+Summe der postenspezifischen Annuitäten – nicht 146,2 × 20-Jahres-Faktor
+(der wäre 11,7). Die Spaltensumme der gerundeten Zeilen ist 11,36; ungerundet
+11,35.
+
+**Strategische Reserve (separat, in „Sonstiges“ enthalten):** 6 GW
+H₂-ready Gasturbinen aus dem bestehenden thermischen Bestand (6,79 GW),
+Umrüstung ~0,5 Mrd. €, Brennstoff 3 TWh H₂/Biomethan. Sie schließt die
+Restlücke bei 12 GW Kuppelkapazität auf **0 TWh Lastabwurf** (Modell S).
+Damit bleibt der Kern bei 146,2 Mrd. €; die Versicherung ist keine neue
+Großtechnologie.
 
 **Nicht enthalten (aber nötig):**
 
@@ -32,8 +46,8 @@ kommt zusätzlich, ist aber billiger als die Schäden (2 → 10 Mrd. €/a).
 
 **Einordnung:**
 
-- 146 Mrd. € über 25 Jahre = **5,8 Mrd. €/a** undurchsichtig, **11,4 Mrd. €/a**
-  annualisiert (WACC 5 %).
+- 146,2 Mrd. € über 25 Jahre = **5,85 Mrd. €/a** undurchsichtig, **11,35 Mrd. €/a**
+  annualisiert (WACC 5 %, nutzungsdauergewichtete Annuität).
 - Das sind **643 €/Person/a** bzw. **~2.500 €/Haushalt/a** – aber nicht als
   Zusatzrechnung, sondern als **Ersatz** für heutige Importe, Heizkosten und
   Autokosten.
@@ -46,7 +60,7 @@ kommt zusätzlich, ist aber billiger als die Schäden (2 → 10 Mrd. €/a).
 
 ![Jahreskosten 2050](../03_Modell/abbildungen/kosten.png)
 
-**Statische Amortisation:** 146 Mrd. € / (12,7 − 2,6) Mrd. €/a ≈ **14 Jahre**.
+**Statische Amortisation:** 146,2 Mrd. € / (12,7 − 2,59) Mrd. €/a ≈ **14,5 Jahre**.
 Das ist eine grobe Kennzahl (ohne Diskontierung, ohne O&M, ohne Preisentwicklung),
 aber sie zeigt: Es ist keine „zusätzliche“ Belastung, sondern eine **Umschichtung
 von Betriebs- zu Kapitalkosten**.

@@ -13,10 +13,10 @@ wichtigsten drei Rechenfehler sind berechtigt und wurden korrigiert.
 | A1 Elektrolyse-Kapazität | **berechtigt** | korrigiert: 3,9 GW, +1,3 Mrd. € |
 | A2 Monatssumme Winterlücke | **berechtigt, aber schon gefixt** | 6,5+5,1+2,3+2,5+6,5 = 23,0 |
 | A3 Wasserkraft-Kapazität | **berechtigt** | korrigiert: 14,1 GW bei 3.400 VLS |
-| A4 Monats-/Stundenmodell | **nicht berechtigt** | Nettoimport stündlich 9,6 TWh, nicht 3,6 |
+| A4 Monats-/Stundenmodell | **teilweise berechtigt** | Rechnung 3,6 falsch; Doppelzählung Elektrolyse gefixt, netto 8,8 TWh |
 | A5 Fernwärme | **berechtigt als Widerspruch** | Text geschärft: 11,5 TWh, 100 % erneuerbar |
 | A6 Biomasse-Rückgang | **berechtigt als Erklärungslücke** | Begründung ergänzt |
-| B1 LOLE/strategische Reserve | **berechtigt** | 6 GW Reserve als Option aufgenommen |
+| B1 LOLE/strategische Reserve | **berechtigt** | 6 GW Reserve in Basis (bestehende Gasturbinen) |
 | B2 „gesicherte Importe“ | **berechtigt** | Sprachregelung korrigiert |
 | B3 ein Wetterjahr | **berechtigt** | als Grenze dokumentiert |
 | B4 WP-Kälte-COP | **berechtigt** | als nächster Modellschritt |
@@ -73,12 +73,17 @@ Konsistent: 48 TWh / 3.400 h = **14,1 GW** (Bestand + ~1,4 GW Zubau).
 
 ### A4 — Nettoimport ist nicht 3,6 TWh
 
-Stundensimulation A: Import **16,4 TWh**, Export **6,8 TWh**,
-Abregelung 1,0 TWh. Nettoimport = 16,4 − 6,8 = **9,6 TWh** — nahe am
-Monatsmodell (10,2 TWh). Die Differenz ist Speicherverlust/Abregelung.
-Das Review rechnet 16,4 + 3,4 − 12,8 = 7,0 bzw. 3,6 und ignoriert, dass
-der Sommerüberschuss nicht vollständig exportiert wird. **Kein Fehler im
-Modell**, aber die Tabellen sollten Brutto/Export/Netto explizit ausweisen.
+Stundensimulation A (nach Fix der Elektrolyse-Doppelzählung): Import
+**17,4 TWh**, Export **8,6 TWh**, Abregelung **1,9 TWh**. Nettoimport =
+17,4 − 8,6 = **8,8 TWh** — plausibel nahe am Monatsmodell (10,2 TWh).
+Die Differenz ist Speicherverlust/Abregelung.
+
+**Wichtiger Fix (B-Restfrage):** Die Elektrolyse ist als fixe Last in den
+131,2 TWh enthalten. Der H₂-Speicher wurde zusätzlich aus Überschuss geladen
+— das war eine Doppelzählung. Jetzt ist der H₂-Speicher eine strategische
+Reserve; Überschuss geht nur in Batterie/DR/Export/Abregelung. Die alten
+Werte 16,4/6,8/9,6 sind damit überholt. Das Review-Rechnung 3,6 bleibt
+falsch, weil sie den Sommerüberschuss vollständig exportiert annimmt.
 
 ### B9 — Batterie-Ersatz ist enthalten
 
@@ -177,6 +182,19 @@ identisch), plus H₂-Pilotierung. Konzession formulieren.
 - **B13:** Fachkräfte: +30.000–40.000 bis 2030 (WP, Sanierung, Netz, Elektro).
 - **B14:** Scorecard: Gewichte offenlegen; die Rangfolge ist eine politische
   Setzung, keine objektive Messung.
+
+---
+
+## 4b. Abnahme v2 — mechanische Fixes
+
+| Punkt | Fix |
+|---|---|
+| C1 CAPEX-Summe | Tabelle: Elektrolyse 3,6 + Wasser 4,0; Summe 146,2 (nicht 143,9) |
+| C2 Jahreskosten | 11,35 + 2,59 = **13,94 ≈ 13,9**; Nutzungsdauern je Posten dokumentiert |
+| C3 Sprachsweep | „gesicherte Importe“ → **Kuppelkapazität + 6 GW Reserve**; 4 → 5 Monate; 144+65 → 146+65 |
+| C4 Reserve | 6 GW bestehende Gasturbinen H₂-ready; 12 GW + 6 GW Reserve → **0 TWh** (Modell S); Gas-CHP 2 GW |
+| B-Rest | Elektrolyse-Doppelzählung entfernt; H₂-Speicher = Reserve, nicht Überschuss-Senke |
+| C5 | 20 Folien (15+5); 120 → 122 Mrd. €; Scorecard-Gewichte bleiben offen |
 
 ---
 

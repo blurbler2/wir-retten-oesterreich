@@ -428,7 +428,7 @@ Importrampen glätten. **Kein Ersatz für Import oder Saisonspeicher.**
 **KPI:** GW, GWh, Reaktionszeit, Peak-Reduktion, Importrampen.
 
 **Befund der Stundensimulation:** 3 GW / 24 GWh verschieben 0,15 TWh und
-senken den Lastabwurf kaum (3,39 → 3,38). In der Dunkelflaute gibt es keinen
+senken den Lastabwurf kaum (3,40 → 3,40). In der Dunkelflaute gibt es keinen
 Überschuss zum Verschieben. DR ist **Peak-Shaving**, kein Winterreserve-
 Ersatz. Trotzdem: 3 GW weniger Spitze sparen Netz- und Importkapazität.
 

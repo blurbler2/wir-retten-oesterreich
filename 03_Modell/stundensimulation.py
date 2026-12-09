@@ -23,7 +23,9 @@ Daten:
 Dispatch:
   Must-run (Wind, PV, Laufwasser, Biomasse, Abfall, Gas-CHP) → Speicherhydro
   → Batterien → H₂-Reserve → Importe → Lastabwurf. Überschuss → Batterie →
-  Elektrolyse → Export → Abregelung.
+  DR → Export → Abregelung. Die Elektrolyse ist als fixe Last in der
+  Stromnachfrage enthalten; der H₂-Speicher ist strategische Reserve und wird
+  nicht zusätzlich aus Überschuss geladen (keine Doppelzählung).
 
 Szenarien:
   A  Europa hilft: 9 GW Import, 1,5 TWh H₂-Reserve
@@ -31,6 +33,8 @@ Szenarien:
   C  Autarkie: 0 GW Import
   D  Kein H₂: 9 GW Import, 0 TWh H₂
   E  Weniger PV/Wind: 31/24 TWh, 9 GW Import
+  H  15 GW Import; J 15 GW + 3 TWh H₂
+  R  9 GW + 6 GW Reserve; S 12 GW + 6 GW Reserve (0 Lastabwurf)
 
 Aufruf: python3 stundensimulation.py
 Erzeugt: data/stunden_2024.csv (Cache), stunden_ergebnisse.csv/.md,
@@ -195,13 +199,14 @@ class Params:
     h2_twh: float = 1.5
     h2_ccgt_gw: float = 2.0
     h2_eff: float = 0.55
-    electrolyzer_gw: float = 2.6
+    electrolyzer_gw: float = 3.9
     electrolyzer_eff: float = 0.65
     pv_twh: float = 38.0
     wind_twh: float = 28.0
     dr_gw: float = 0.0
     dr_gwh: float = 0.0
     dr_eff: float = 0.90
+    reserve_gw: float = 0.0
 
 
 def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
@@ -232,6 +237,7 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
     dis_h2 = np.zeros(n)
     dis_dr = np.zeros(n)
     chg_dr = np.zeros(n)
+    reserve = np.zeros(n)
     soc_h_arr = np.zeros(n)
     soc_b_arr = np.zeros(n)
     soc_h2_arr = np.zeros(n)
@@ -278,14 +284,14 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
             soc_h2 -= d / prm.h2_eff
             dis_h2[i] = d
             r -= d
-        elif r < 0 and prm.h2_twh > 0:
-            c = min(-r, prm.electrolyzer_gw, (cap_h2 - soc_h2) / prm.electrolyzer_eff)
-            soc_h2 += c * prm.electrolyzer_eff
-            r += c
+        # Kein zusätzliches Laden des H2-Speichers aus Überschuss: die
+        # Elektrolyse ist bereits in der fixen Last (131,2 TWh) enthalten.
 
         if r > 0:
             imp[i] = min(r, prm.import_cap_gw)
             r -= imp[i]
+            reserve[i] = min(r, prm.reserve_gw)
+            r -= reserve[i]
             unmet[i] = max(0.0, r)
         else:
             exp[i] = min(-r, prm.export_cap_gw)
@@ -302,7 +308,8 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
         "must": must, "residual": residual,
         "hydro": dis_h, "battery": dis_b, "h2": dis_h2,
         "dr": dis_dr, "dr_charge": chg_dr,
-        "import": imp, "export": exp, "curtail": curt, "unmet": unmet,
+        "import": imp, "reserve": reserve, "export": exp, "curtail": curt,
+        "unmet": unmet,
         "soc_hydro": soc_h_arr, "soc_battery": soc_b_arr,
         "soc_h2": soc_h2_arr, "soc_dr": soc_dr_arr,
     })
@@ -356,6 +363,7 @@ def metrics(d: pd.DataFrame) -> dict[str, float]:
         "Last (TWh)": d["demand"].sum() / 1000,
         "Erzeugung must-run (TWh)": d["must"].sum() / 1000,
         "Importe (TWh)": d["import"].sum() / 1000,
+        "Reserve (TWh)": d["reserve"].sum() / 1000,
         "Exporte (TWh)": d["export"].sum() / 1000,
         "Abregelung (TWh)": d["curtail"].sum() / 1000,
         "Lastabwurf (TWh)": d["unmet"].sum() / 1000,
@@ -402,6 +410,10 @@ def main() -> None:
                                           dr_gw=3.0, dr_gwh=24.0),
         "N 9 GW + DR 100 GWh": Params(import_cap_gw=9.0, dr_gw=3.0, dr_gwh=100.0),
         "B2 2 GW + DR": Params(import_cap_gw=2.0, dr_gw=3.0, dr_gwh=24.0),
+        "R 9 GW + 6 GW Reserve": Params(import_cap_gw=9.0, reserve_gw=6.0,
+                                         h2_twh=3.0),
+        "S 12 GW + 6 GW Reserve": Params(import_cap_gw=12.0, reserve_gw=6.0,
+                                          h2_twh=3.0),
     }
     # Stress: 14 Tage Dunkelflaute (Wind/PV 10 %), Kälte +15 %, Import 2 GW
     stress = p.copy()

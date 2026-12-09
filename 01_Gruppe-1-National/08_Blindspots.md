@@ -366,7 +366,7 @@ Die stündliche Simulation mit ERA5-Wetter 2024 (Kapitel
 
 | Fall | Lastabwurf | Stunden | Spitze |
 |---|---:|---:|---:|
-| 9 GW Import + 1,5 TWh H₂ | **3,4 TWh** | 1.007 | 9,3 GW |
+| 9 GW Import + 1,5 TWh H₂ | **3,4 TWh** | 1.023 | 9,3 GW |
 | 15 GW Import | **0,16 TWh** | 144 | 3,3 GW |
 | 3 TWh H₂, 9 GW | 3,07 TWh | 918 | 9,3 GW |
 | 15 GW + 3 TWh H₂ | 0,15 TWh | 128 | 3,3 GW |

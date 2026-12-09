@@ -67,7 +67,7 @@ weicht der Modell-Stromverbrauch (63,6 TWh) leicht von der amtlichen Zahl
 
 | Technologie | G1 | G2 | Volllaststunden | Begründung |
 |---|---:|---:|---:|---|
-| Wasserkraft | 48,0 | 48,0 | 4.500 | +4,5 TWh gegenüber 2024; Ausbau begrenzt |
+| Wasserkraft | 48,0 | 48,0 | 3.400 | Bestand 12,73 GW / 43,5 TWh = 3.417 h; +4,5 TWh |
 | Wind | 28,0 | 24,0 | 2.300 | G1 maximal, G2 weniger Fläche |
 | PV | 38,0 | 32,0 | 1.050 | G1 60 % Dach, 40 % Freifläche |
 | Biomasse | 5,0 | 5,0 | 5.000 | Kaskade, Reststoffe |

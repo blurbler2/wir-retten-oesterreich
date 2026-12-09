@@ -71,7 +71,7 @@
 **Konzession (wichtig):**
 
 > „Deshalb behaupten wir nicht Autarkie. Wir behaupten 87 %
-> Selbstversorgung – und eine gesicherte Winterreserve.“
+> Selbstversorgung – und eine inländische Reserve, die den Winter abdeckt.“
 
 ---
 
@@ -92,8 +92,8 @@
 > „Unser Zielbild: 135 TWh bezahlte Endenergie statt 283. Nicht weil wir
 > frieren, sondern weil Wärmepumpe und E-Auto die Umwandlung verbessern.
 > 121 TWh heimischer Strom: 48 Wasser, 28 Wind, 38 PV, 5 Biomasse.
-> Dazu 11 TWh Wasserstoff, davon 9 im Inland. Und 10 TWh Stromimport als
-> Winterreserve. Das ist die Menge. Jetzt die Leistung.“
+> Dazu 11 TWh Wasserstoff, davon 9 im Inland. Und 10 TWh Stromimportsaldo.
+> Die Versicherung ist die inländische Reserve, nicht der Import. Das ist die Menge. Jetzt die Leistung.“
 
 ---
 

@@ -1,13 +1,13 @@
 # Präsentation
 
-**Öffnen:** `Wir-retten-Oesterreich_Gruppe1.pptx` (20 Folien: 15 Haupt + 5 Backup, 16:9).
-**PDF:** `Wir-retten-Oesterreich_Gruppe1.pdf` (20 Seiten, 16:9) — zum Zeigen
+**Öffnen:** `Wir-retten-Oesterreich_Gruppe1.pptx` (21 Folien: 15 Haupt + 6 Backup, 16:9).
+**PDF:** `Wir-retten-Oesterreich_Gruppe1.pdf` (21 Seiten, 16:9) — zum Zeigen
 oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 
 - **Presenter View** zeigt die Sprechernotizen; jede Folie hat 2–4 Sätze.
 - **Dauer:** 10–12 Minuten. Bei 10 Minuten Folien 3, 5, 7, 9, 10, 12, 14
   priorisieren; Folien 15–18 sind Backup.
-- **PDF:** bereits erzeugt (`Wir-retten-Oesterreich_Gruppe1.pdf`, 20 Seiten).
+- **PDF:** bereits erzeugt (`Wir-retten-Oesterreich_Gruppe1.pdf`, 21 Seiten).
   Neu exportieren: in PowerPoint/Keynote „Exportieren → PDF“; die PPTX bleibt
   die editierbare Quelle.
 - **Reproduzieren:** `python3 build_deck.py` (benötigt `python-pptx`, `Pillow`).
@@ -37,6 +37,7 @@ oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 | 18 | Backup: Nutzen, Effizienz-Dividende, Erfindungen | – |
 | 19 | Ehrliche Antwort: Wie retten wir Österreich wirklich? | – |
 | 20 | Die Welt rettet man anders: Lernkurven, Kapital, Leapfrogging | – |
+| 21 | Backup: Stundenbilanz Import/Export/Abregelung | – |
 
 ## Roter Faden
 

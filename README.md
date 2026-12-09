@@ -19,7 +19,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 | | **G1 — National** | **G2 — Europa/Welt** |
 |---|---|---|
-| Leitidee | maximale heimische Aufbringung, Importe nur als Winterreserve | Österreich als Teil eines europäischen Strom-, H₂- und CO₂-Systems |
+| Leitidee | maximale heimische Aufbringung, Importe über Kuppelkapazität; Reserve inländisch | Österreich als Teil eines europäischen Strom-, H₂- und CO₂-Systems |
 | Endenergie 2050 (bezahlt) | 135,5 TWh (−52 %) | 147,5 TWh (−48 %) |
 | Stromnachfrage 2050 | 131 TWh | 126 TWh |
 | heimische Erzeugung | 121 TWh | 113 TWh |
@@ -123,8 +123,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 
 05_Praesentation/
   pitch-gruppe-1.md             10-Minuten-Pitch mit Folienplan
-  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 20-Folien-Präsentation (15 + 5 Backup)
-  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF (20 Seiten)
+  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 21-Folien-Präsentation (15 + 6 Backup)
+  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF (21 Seiten)
   build_deck.py                 erzeugt die PPTX reproduzierbar
   README.md                     Präsentieren, Export, Timing
   pruefungsfragen.md            30 Fragen mit Kurzantworten
@@ -135,7 +135,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 ## Wie man das benutzt
 
 **Für die Präsentation:** `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pptx`
-öffnen — 20 Folien (15 Haupt + 5 Backup), Sprechernotizen in der Presenter View. Fertig zum Zeigen
+öffnen — 21 Folien (15 Haupt + 6 Backup), Sprechernotizen in der Presenter View. Fertig zum Zeigen
 auch als `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pdf`. Das Skript steht
 in `05_Praesentation/pitch-gruppe-1.md`.
 Jeder Pitch hat 8 Folien, eine Kernaussage pro Folie, eine Zahl pro Folie und einen

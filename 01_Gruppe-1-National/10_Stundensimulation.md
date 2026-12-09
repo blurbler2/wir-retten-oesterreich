@@ -3,7 +3,7 @@
 **Warum dieses Kapitel?** Das Monatsmodell sagt: 23 TWh Winterlücke, 10 TWh
 Nettoimport, 9 GW Importkapazität. Die Stundensimulation sagt: **Die Energie
 stimmt, die Leistung nicht.** Mit 9 GW Import und 1,5 TWh H₂-Reserve bleiben
-**3,4 TWh Last ungedeckt** – 1.007 Stunden im Jahr, Spitze 9,3 GW.
+**3,4 TWh Last ungedeckt** – 1.023 Stunden im Jahr, Spitze 9,3 GW.
 
 Das ist der wichtigste Blindspot des ganzen Plans: **Der Winter ist kein
 Mengenproblem, sondern ein Leistungs- und Speicherproblem.**
@@ -54,10 +54,10 @@ die **Physik der Bilanz**, nicht die Netzsicherheit im Detail.
 
 | Kennzahl | A 9 GW | B 2 GW | C 0 GW | D kein H₂ | E PV 31/Wind 24 |
 |---|---:|---:|---:|---:|---:|
-| Importe (TWh) | 16,4 | 5,0 | 0,0 | 17,9 | 20,0 |
-| Exporte (TWh) | 6,8 | 6,8 | 6,8 | 8,6 | 2,6 |
-| **Lastabwurf (TWh)** | **3,4** | **14,8** | **19,8** | **3,7** | **4,3** |
-| Stunden mit Lastabwurf | 1.007 | 2.294 | 2.665 | 1.091 | 1.279 |
+| Importe (TWh) | 17,4 | 5,3 | 0,0 | 17,9 | 20,7 |
+| Exporte (TWh) | 8,6 | 8,6 | 8,6 | 8,6 | 4,3 |
+| **Lastabwurf (TWh)** | **3,40** | **15,5** | **20,8** | **3,7** | **4,3** |
+| Stunden mit Lastabwurf | 1.023 | 2.448 | 2.801 | 1.091 | 1.279 |
 | Max. Lastabwurf (GW) | 9,3 | 16,3 | 18,3 | 9,9 | 9,9 |
 | Max. Residuallast (GW) | 20,6 | 20,6 | 20,6 | 20,6 | 20,6 |
 | Schlimmste 14 Tage (TWh) | 4,3 | 4,3 | 4,3 | 4,3 | 4,5 |
@@ -67,10 +67,15 @@ die **Physik der Bilanz**, nicht die Netzsicherheit im Detail.
 
 | Kennzahl | A 9 GW | H 15 GW | I 3 TWh H₂ | J 15 GW + 3 TWh H₂ |
 |---|---:|---:|---:|---:|
-| Lastabwurf (TWh) | 3,39 | **0,16** | 3,07 | **0,15** |
-| Stunden mit Lastabwurf | 1.007 | 144 | 918 | 128 |
+| Lastabwurf (TWh) | 3,40 | **0,16** | 3,11 | **0,15** |
+| Stunden mit Lastabwurf | 1.023 | 144 | 958 | 128 |
 | Max. Lastabwurf (GW) | 9,33 | 3,33 | 9,33 | 3,33 |
-| Importe (TWh) | 16,4 | 19,6 | 15,7 | 18,6 |
+| Importe (TWh) | 17,4 | 20,6 | 16,8 | 19,8 |
+
+**Reserve:** Mit **12 GW Kuppel + 6 GW inländischer Reserve** (Modell S)
+sinkt der Lastabwurf auf **0,00 TWh** (7 h mit minimalem Restdefizit,
+Importe 19,0 TWh, Reserve 1,0 TWh). Die Reserve ist die Versicherung, nicht
+der Import.
 
 ### Demand Response: 3 GW, 24 GWh
 
@@ -79,14 +84,14 @@ abgeschaltet. 3 GW, 24 GWh Tagespuffer, 90 % Effizienz.
 
 | Kennzahl | A 9 GW | A2 + DR | N + DR 100 GWh | L + 3 TWh H₂ + DR |
 |---|---:|---:|---:|---:|
-| Lastabwurf (TWh) | 3,39 | 3,38 | 3,37 | 3,06 |
+| Lastabwurf (TWh) | 3,40 | 3,40 | 3,40 | 3,11 |
 | Max. Lastabwurf (GW) | 9,33 | 9,33 | 9,33 | 9,33 |
 | DR-Entlastung (TWh) | 0,00 | 0,15 | 0,34 | 0,15 |
 
 ![Demand-Response-Vergleich](../03_Modell/abbildungen/dr_vergleich.png)
 
 **Befund:** DR verschiebt **0,15–0,34 TWh**, senkt den Lastabwurf aber kaum
-(3,39 → 3,37). Der Grund ist physikalisch: In einer Dunkelflaute gibt es
+(3,40 → 3,40). Der Grund ist physikalisch: In einer Dunkelflaute gibt es
 keinen Überschuss, den man verschieben könnte. DR ist ein
 **Leistungs-/Peak-Werkzeug**, kein Energie- oder Saisonspeicher.
 
@@ -104,7 +109,7 @@ begrenzt.
 | Lastabwurf (TWh) | **17,0** | **4,8** | **4,5** |
 | Max. Lastabwurf (GW) | 20,6 | 13,6 | 12,1 |
 | Längste Serie >15 GW (h) | 212 | 212 | 212 |
-| Importe (TWh) | 5,0 | 17,1 | 16,4 |
+| Importe (TWh) | 5,3 | 18,1 | 17,7 |
 
 ![Stündliche Bilanz, schlimmste 14 Tage](../03_Modell/abbildungen/stunden_winter.png)
 
@@ -119,13 +124,13 @@ begrenzt.
 ### 1. Die Jahresenergie stimmt – die Leistung nicht
 
 Das Monatsmodell sagt 23 TWh Winterlücke; die Stundensimulation deckt
-**19,8 TWh** davon (16,4 TWh Import + 3,4 TWh Lastabwurf). Die Größenordnung
+**20,8 TWh** davon (17,4 TWh Import + 3,4 TWh Lastabwurf). Die Größenordnung
 ist konsistent. Aber die **Verteilung** ist anders: 9 GW Import reichen nicht,
 um die Lücke in der Spitze zu schließen.
 
 ### 2. 9 GW Import sind zu wenig
 
-Mit 9 GW bleiben **3,4 TWh** ungedeckt, in 1.007 Stunden, Spitze 9,3 GW.
+Mit 9 GW bleiben **3,4 TWh** ungedeckt, in 1.023 Stunden, Spitze 9,3 GW.
 Mit **15 GW** sinkt der Lastabwurf auf **0,16 TWh**. Die Importkapazität ist
 die kritische Größe – nicht die Jahresmenge.
 
