@@ -48,6 +48,11 @@
         font-size:14px;border-radius:8px}
   .verdict.ok{border-color:var(--ok);background:#f1f8f3}
   .verdict.bad{border-color:var(--bad);background:#fbf1f1}
+  .glossary{padding:18px}
+  .glossary dl{display:grid;grid-template-columns:118px 1fr;gap:9px 16px;margin:0}
+  .glossary dt{font-weight:800;color:var(--navy)}
+  .glossary dd{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+  abbr{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}
   footer{max-width:1180px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:13px}
   footer a{color:var(--teal)}
   @media(max-width:900px){
@@ -64,7 +69,7 @@
      inländische Reserve und H₂-Speicher — und sieh, ob der 3-h-Standard hält.</p>
   <div class="badges">
     <span class="badge">1995–2024</span><span class="badge">8.760/8.784 h je Jahr</span>
-    <span class="badge">LOLE ≤ 3 h/a</span><span class="badge">exakte Grid-Punkte</span>
+    <span class="badge"><abbr title="Loss of Load Expectation">LOLE</abbr> ≤ 3 h/a</span><span class="badge">exakte Grid-Punkte</span>
   </div>
 </div></header>
 
@@ -83,9 +88,9 @@
 
   <section class="right">
     <section class="card metrics">
-      <div class="metric" id="m-lole"><div class="v">–</div><div class="k">LOLE max</div></div>
+      <div class="metric" id="m-lole"><div class="v">–</div><div class="k"><abbr title="Loss of Load Expectation">LOLE</abbr> max</div></div>
       <div class="metric" id="m-years"><div class="v">–</div><div class="k">Jahre ≤ 3 h</div></div>
-      <div class="metric" id="m-eens"><div class="v">–</div><div class="k">EENS max</div></div>
+      <div class="metric" id="m-eens"><div class="v">–</div><div class="k"><abbr title="Expected Energy Not Served">EENS</abbr> max</div></div>
       <div class="metric" id="m-net"><div class="v">–</div><div class="k">Nettoimport ⌀</div></div>
     </section>
     <section class="card chart">
@@ -93,6 +98,27 @@
       <svg id="chart" viewBox="0 0 800 270" role="img" aria-label="LOLE je Jahr"></svg>
     </section>
     <div class="verdict" id="verdict">Lade Daten …</div>
+    <section class="card glossary" aria-labelledby="gloss">
+      <h2 id="gloss">Abkürzungen, kurz erklärt</h2>
+      <dl>
+        <dt><abbr title="Loss of Load Expectation">LOLE</abbr></dt>
+        <dd>Loss of Load Expectation: Stunden pro Jahr, in denen die Last nicht vollständig gedeckt ist. Standard hier: <b>≤ 3 h/a</b>.</dd>
+        <dt><abbr title="Expected Energy Not Served">EENS</abbr></dt>
+        <dd>Expected Energy Not Served: nicht gedeckte Energiemenge pro Jahr, in TWh. Ergänzt LOLE um die Menge.</dd>
+        <dt>Lastabwurf</dt>
+        <dd>Kontrollierte Abschaltung von Verbrauchern, wenn Erzeugung, Speicher und Importe nicht reichen. Kein Blackout des ganzen Netzes.</dd>
+        <dt>Kuppelkapazität</dt>
+        <dd>Grenzüberschreitende Stromleitungsleistung (Import/Export), in GW. Sie ist Markt, keine garantierte Reserve.</dd>
+        <dt>Reserve</dt>
+        <dd>Inländische, H₂-ready Gasturbinen, die nur bei Knappheit starten. Die Versicherung — nicht der Alltagsmarkt.</dd>
+        <dt><abbr title="Photovoltaik">PV</abbr></dt>
+        <dd>Photovoltaik: Strom aus Solarzellen, in TWh Jahreserzeugung.</dd>
+        <dt>H₂</dt>
+        <dd>Wasserstoff. Hier: Speichermenge in TWh, nicht der gesamte Jahresbedarf.</dd>
+        <dt>GW / TWh</dt>
+        <dd>GW = Leistung (wie schnell); TWh = Energie (wie viel über ein Jahr). 1 GW ein Jahr lang ≈ 8,76 TWh.</dd>
+      </dl>
+    </section>
   </section>
 </main>
 
