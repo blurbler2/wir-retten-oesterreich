@@ -87,7 +87,7 @@ einen Punktwert.
 - [x] **3.1 Dashboard (GitHub Pages)**: Slider für PV, Wind, Kuppel, Reserve,
       H₂-Speicher, Wetterjahr; Live-Metriken Lastabwurf, LOLE, Nettoimport.
       Deploy auf Streamlit Community Cloud, Link ins README.
-- [ ] **3.2 Erklärtext** (max. 1.500 Wörter): „Warum Österreichs
+- [x] **3.2 Erklärtext** (max. 1.500 Wörter): „Warum Österreichs
       Energieproblem im Jänner liegt, nicht im Jahresmittel.“ Mit drei
       Grafiken und Dashboard-Link; Pitch an Standard/Klimadashboard.
 
