@@ -185,6 +185,7 @@ uv sync
 uv run python 03_Modell/modell.py
 uv run python 03_Modell/stundensimulation.py
 uv run pytest
+make sim-voll        # 30 ERA5-Jahre, offline aus data/wetter_*.parquet
 ```
 
 Oder `make all` (nutzt ebenfalls `uv`). `annahmen.yaml` ist die einzige Quelle

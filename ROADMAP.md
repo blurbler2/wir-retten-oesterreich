@@ -65,7 +65,7 @@ Ziel: Zahlenfehler strukturell unmöglich machen; jede Annahme hat eine Quelle.
 
 ## Phase 2 — Methodik (W3–W6, ~32 h)
 
-- [ ] **2.1 Mehrjahres-ERA5 (1995–2024)**: Cache als Parquet, Jahre als
+- [x] **2.1 Mehrjahres-ERA5 (1995–2024)**: Cache als Parquet, Jahre als
       Parameter; Schaltjahre über `len(idx)`, nie 8.760 hartcodieren.
 - [ ] **2.2 COP(T) endogen**: Luft-WP, Carnot × 0,45, Heizstab < −18 °C;
       Auswertung `wp_spitze.csv` + Grafik „WP-Last vs. Temperatur“.

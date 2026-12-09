@@ -187,10 +187,32 @@ Worten.
 
 ---
 
-## 5. Was die Simulation nicht kann
+## 5. Mehrjahres-ERA5: 1995–2024
 
-- **Ein Wetterjahr.** 2024 war nicht der kälteste Winter; ein 2017-ähnlicher
-  Kälteeinbruch wäre härter. Die Stressvariante ist eine Untergrenze.
+Ein Wetterjahr ist keine Adäquanzanalyse. Mit 30 ERA5-Jahren (9 Standorte,
+stündlich; Cache in `03_Modell/data/wetter_*.parquet`) ergibt sich eine
+Verteilung statt einer Punktzahl. Aufruf: `make sim-voll`.
+
+| Szenario | EENS Mittel | EENS max | LOLE Mittel | LOLE max | schlechtestes Jahr |
+|---|---:|---:|---:|---:|---:|
+| A 9 GW | 1,13 TWh | 1,72 TWh | 464 h | 662 h | 2006 |
+| H 15 GW | 0,01 | 0,04 | 14 h | 55 h | 1996 |
+| J 15 GW + 3 TWh H₂ | 0,01 | 0,04 | 9 h | 55 h | 1996 |
+| R 9 GW + 6 GW Reserve | 0,01 | 0,04 | 9 h | 55 h | 1996 |
+| **S 12 GW + 6 GW Reserve** | **0,00** | **0,00** | **0,1 h** | **2 h** | **2001** |
+
+**Befund:** Das Basisszenario **12 GW Kuppel + 6 GW inländische Reserve**
+bleibt in allen 30 Jahren unter **2 h** Lastabwurf — der 3-h-Standard ist
+erfüllt. 9 GW bleiben dagegen in jedem Jahr deutlich darüber. Die
+Jahresenergie allein hätte das nicht gezeigt.
+
+---
+
+## 6. Was die Simulation nicht kann
+
+- **30 Wetterjahre, aber ein Datensatz.** ERA5 1995–2024 ist eine
+  historische Verteilung, keine Klimaprojektion. Ein 2017-ähnlicher
+  Kälteeinbruch bleibt eine Stressvariante.
 - **Keine Nachfrageflexibilität.** 2–3 GW Lastmanagement würden den
   Lastabwurf deutlich senken; das Modell nutzt sie nicht.
 - **Keine Netzengpässe.** 15 GW Import nützen nichts, wenn die Leitung nicht
@@ -205,18 +227,20 @@ die Größenordnung und die richtige Stellschraube: **Leistung, nicht Jahresmeng
 
 ---
 
-## 6. Reproduzieren
+## 7. Reproduzieren
 
 ```bash
-cd 03_Modell
-python3 stundensimulation.py
+uv run python 03_Modell/wetter_cache.py --jahre 1995-2023
+uv run python 03_Modell/stundensimulation.py
+uv run python 03_Modell/stundensimulation.py --jahre 1995-2024
 ```
 
 Erzeugt:
-- `data/stunden_2024.csv` (Wetter-Cache)
-- `stunden_ergebnisse.csv/.md`
-- `stunden_detail_A.csv`
+- `data/stunden_2024.csv` + `data/wetter_1995..2023.parquet` (Cache)
+- `stunden_ergebnisse.csv/.md`, `stunden_detail_A.csv`
+- `adaequanz_30a.csv`, `adaequanz_summary.csv` (Mehrjahreslauf)
 - `abbildungen/stunden_winter.png`, `stunden_speicher.png`,
   `stunden_dauerlinie.png`
 
-Wetter: Open-Meteo Archive API (ERA5), 9 Standorte, 2024.
+Wetter: Open-Meteo Archive API (ERA5), 9 Standorte, 1995–2024.
+Der Cache ist committed; `make sim-voll` läuft offline.

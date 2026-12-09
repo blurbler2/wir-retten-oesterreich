@@ -14,6 +14,9 @@ sim:
 	$(UV) run python 03_Modell/modell.py
 	$(UV) run python 03_Modell/stundensimulation.py
 
+sim-voll:
+	$(UV) run python 03_Modell/stundensimulation.py --jahre 1995-2024
+
 test:
 	$(UV) run pytest
 

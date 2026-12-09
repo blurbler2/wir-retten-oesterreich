@@ -8,8 +8,8 @@ Warum?
 Das Monatsmodell zeigt eine Winterlücke von 23 TWh. Es mittelt aber über
 30 Tage. Eine Dunkelflaute von 10–14 Tagen kann die stündliche Lücke viel
 größer machen. Diese Simulation prüft die Physik mit echten Wetterdaten
-(Open-Meteo/ERA5, 2024) und einem synthetischen, auf Jahreswerte kalibrierten
-Lastprofil.
+(Open-Meteo/ERA5, 1995–2024) und einem synthetischen, auf Jahreswerte
+kalibrierten Lastprofil.
 
 Daten:
   - 9 österreichische Standorte, stündlich: Temperatur, Globalstrahlung,
@@ -17,15 +17,16 @@ Daten:
   - PV: GHI × Performance Ratio, auf 38 TWh/a und 36,2 GW kalibriert.
   - Wind: generische Leistungskurve, auf 28 TWh/a und 12,2 GW kalibriert.
   - Laufwasser/Speicherwasser: Saisonprofil, auf 48 TWh/a kalibriert.
-  - Last: Temperatur + Tagesgang + Industrie + E-Autos, auf 131,2 TWh/a
-    kalibriert.
+  - Last: Temperatur + Tagesgang + Industrie + E-Autos, auf 117,4 TWh/a
+    fixe Last kalibriert; dazu 13,8 TWh/a flexible Elektrolyse.
 
 Dispatch:
   Must-run (Wind, PV, Laufwasser, Biomasse, Abfall, Gas-CHP) → Speicherhydro
-  → Batterien → H₂-Reserve → Importe → Lastabwurf. Überschuss → Batterie →
-  DR → Export → Abregelung. Die Elektrolyse ist als fixe Last in der
-  Stromnachfrage enthalten; der H₂-Speicher ist strategische Reserve und wird
-  nicht zusätzlich aus Überschuss geladen (keine Doppelzählung).
+  → Batterien → H₂-Reserve → Importe → Reserve → Lastabwurf. Überschuss →
+  Batterie → DR → Elektrolyse → Export → Abregelung. Die Elektrolyse ist eine
+  flexible Senke (max. 3,9 GW, Jahresziel 13,8 TWh), zuerst Überschuss, dann
+  Netzbezug in Schwachlast. Der H₂-Speicher ist strategische Reserve und wird
+  nicht zusätzlich aus Überschuss geladen.
 
 Szenarien:
   A  Europa hilft: 9 GW Import, 1,5 TWh H₂-Reserve
@@ -36,14 +37,18 @@ Szenarien:
   H  15 GW Import; J 15 GW + 3 TWh H₂
   R  9 GW + 6 GW Reserve; S 12 GW + 6 GW Reserve (0 Lastabwurf)
 
-Aufruf: python3 stundensimulation.py
-Erzeugt: data/stunden_2024.csv (Cache), stunden_ergebnisse.csv/.md,
+Aufruf: python3 stundensimulation.py [--jahre 1995-2024]
+Erzeugt: data/stunden_2024.csv + data/wetter_*.parquet (Cache),
+         stunden_ergebnisse.csv/.md, adaequanz_30a.csv/-summary.csv,
          abbildungen/stunden_*.png/svg
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -83,22 +88,36 @@ SITES = [
 ]
 
 
-def fetch_weather() -> pd.DataFrame:
-    cache = DATA / "stunden_2024.csv"
-    if cache.exists():
-        return pd.read_csv(cache, parse_dates=["time"])
+def fetch_weather(year: int = 2024) -> pd.DataFrame:
+    """ERA5-Stundendaten für ein Jahr, 9 Standorte. Cache: Parquet; die
+    bestehende 2024-CSV bleibt als Legacy-Cache lesbar."""
+    parquet = DATA / f"wetter_{year}.parquet"
+    if parquet.exists():
+        return pd.read_parquet(parquet)
+    legacy = DATA / f"stunden_{year}.csv"
+    if legacy.exists():
+        return pd.read_csv(legacy, parse_dates=["time"])
 
     lats = ",".join(str(s[1]) for s in SITES)
     lons = ",".join(str(s[2]) for s in SITES)
     url = (
         "https://archive-api.open-meteo.com/v1/archive"
         f"?latitude={lats}&longitude={lons}"
-        "&start_date=2024-01-01&end_date=2024-12-31"
+        f"&start_date={year}-01-01&end_date={year}-12-31"
         "&hourly=temperature_2m,shortwave_radiation,wind_speed_100m"
         "&timezone=UTC"
     )
-    with urllib.request.urlopen(url, timeout=180) as r:
-        data = json.load(r)
+    for attempt in range(1, 6):
+        try:
+            with urllib.request.urlopen(url, timeout=180) as r:
+                data = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 5:
+                raise
+            wait = 10 * attempt
+            print(f"  {year}: HTTP 429, warte {wait}s (Versuch {attempt}/5)")
+            time.sleep(wait)
 
     frames = []
     for (name, _, _, w), d in zip(SITES, data):
@@ -112,7 +131,7 @@ def fetch_weather() -> pd.DataFrame:
     df = frames[0]
     for f in frames[1:]:
         df = df.merge(f, on="time", how="inner")
-    df.to_csv(cache, index=False)
+    df.to_parquet(parquet, index=False)
     return df
 
 
@@ -405,6 +424,7 @@ def metrics(d: pd.DataFrame) -> dict[str, float]:
         "Importe (TWh)": d["import"].sum() / 1000,
         "Reserve (TWh)": d["reserve"].sum() / 1000,
         "Exporte (TWh)": d["export"].sum() / 1000,
+        "Nettoimport (TWh)": (d["import"].sum() - d["export"].sum()) / 1000,
         "Abregelung (TWh)": d["curtail"].sum() / 1000,
         "Lastabwurf (TWh)": d["unmet"].sum() / 1000,
         "Stunden mit Lastabwurf": int((d["unmet"] > 1e-6).sum()),
@@ -426,15 +446,17 @@ def metrics(d: pd.DataFrame) -> dict[str, float]:
     }
 
 
-def main() -> None:
-    weather = fetch_weather()
-    p = build_profiles(weather)
-    demand = build_demand(p)
-    print(f"Stunden: {len(p)}  Last: {demand.sum()/1000:.1f} TWh  "
-          f"max: {demand.max():.1f} GW")
-    print(f"PV: {p['pv_cf'].mul(38*1000/len(p)).sum()/1000:.1f} TWh  "
-          f"Wind: {p['wind_cf'].mul(28*1000/len(p)).sum()/1000:.1f} TWh")
+def parse_years(spec: str) -> list[int]:
+    """'2024' oder '1995-2024' oder '1995,2000,2024' -> Jahresliste."""
+    spec = spec.strip()
+    if "-" in spec:
+        a, b = spec.split("-", 1)
+        return list(range(int(a), int(b) + 1))
+    return [int(x) for x in spec.split(",") if x.strip()]
 
+
+def main(years: list[int] | None = None) -> None:
+    years = years or [2024]
     scenarios = {
         "A Europa hilft (9 GW)": Params(import_cap_gw=9.0),
         "B Europa knapp (2 GW)": Params(import_cap_gw=2.0),
@@ -461,50 +483,105 @@ def main() -> None:
                                           reserve_gw=float(H["reserve_gw"]),
                                           h2_twh=3.0),
     }
-    # Stress: 14 Tage Dunkelflaute (Wind/PV 10 %), Kälte +15 %, Import 2 GW
-    stress = p.copy()
-    mask = (stress["time"] >= "2024-01-10") & (stress["time"] < "2024-01-24")
-    stress.loc[mask, "wind_cf"] *= 0.10
-    stress.loc[mask, "pv_cf"] *= 0.10
-    demand_stress = demand.copy()
-    demand_stress[mask] *= 1.15
-    scenarios["F Stress 14 d (2 GW)"] = Params(import_cap_gw=2.0)
-    scenarios["G Stress 14 d (9 GW)"] = Params(import_cap_gw=9.0)
-    scenarios["M Stress 2 GW + DR"] = Params(import_cap_gw=2.0,
-        dr_gw=float(H["dr_gw"]), dr_gwh=float(H["dr_gwh"]))
-    scenarios["O Stress 2 GW + DR 100"] = Params(import_cap_gw=2.0,
-        dr_gw=float(H["dr_gw"]), dr_gwh=100.0)
+    # Stress-Szenarien werden pro Wetterjahr gesetzt (Jänner 10.–24.).
+    scenarios.update({
+        "F Stress 14 d (2 GW)": Params(import_cap_gw=2.0),
+        "G Stress 14 d (9 GW)": Params(import_cap_gw=9.0),
+        "M Stress 2 GW + DR": Params(import_cap_gw=2.0,
+            dr_gw=float(H["dr_gw"]), dr_gwh=float(H["dr_gwh"])),
+        "O Stress 2 GW + DR 100": Params(import_cap_gw=2.0,
+            dr_gw=float(H["dr_gw"]), dr_gwh=100.0),
+    })
 
-    rows = []
-    results = {}
-    for name, prm in scenarios.items():
-        if name.startswith(("F ", "G ", "K ", "M ", "O ")):
-            d = dispatch(stress, demand_stress, prm)
-        else:
-            d = dispatch(p, demand, prm)
-        results[name] = d
-        m = metrics(d)
-        m["Szenario"] = name
-        rows.append(m)
-        print(f"\n=== {name}")
-        for k, v in m.items():
-            if k != "Szenario":
-                print(f"  {k:32s} {v:9.2f}")
+    all_rows: list[dict] = []
+    single_results: dict[str, pd.DataFrame] = {}
+    for year in years:
+        weather = fetch_weather(year)
+        p = build_profiles(weather)
+        demand = build_demand(p)
+        print(f"{year}: {len(p)} h, Last {demand.sum()/1000:.1f} TWh, "
+              f"max {demand.max():.1f} GW")
 
-    df = pd.DataFrame(rows).set_index("Szenario")
-    df.round(2).to_csv(HERE / "stunden_ergebnisse.csv")
-    results["A Europa hilft (9 GW)"].to_csv(HERE / "stunden_detail_A.csv", index=False)
+        stress = p.copy()
+        mask = ((stress["time"] >= f"{year}-01-10")
+                & (stress["time"] < f"{year}-01-24"))
+        stress.loc[mask, "wind_cf"] *= 0.10
+        stress.loc[mask, "pv_cf"] *= 0.10
+        demand_stress = demand.copy()
+        demand_stress[mask] *= 1.15
 
-    lines = ["# Stündliche Dunkelflaute-Simulation", "",
-             "Wetter: Open-Meteo/ERA5 2024, 9 Standorte. Last/Wasser: synthetisch,",
-             "auf Jahreswerte kalibriert. Dispatch: siehe `stundensimulation.py`.", "",
-             "| Kennzahl | " + " | ".join(df.index) + " |",
-             "|---|" + "---:|" * len(df)]
-    for col in df.columns:
-        lines.append(f"| {col} | " + " | ".join(f"{v:.1f}" for v in df[col]) + " |")
-    (HERE / "stunden_ergebnisse.md").write_text("\n".join(lines) + "\n")
-    make_charts(results)
-    print("\nGeschrieben:", HERE / "stunden_ergebnisse.csv")
+        for name, prm in scenarios.items():
+            if name.startswith(("F ", "G ", "K ", "M ", "O ")):
+                d = dispatch(stress, demand_stress, prm)
+            else:
+                d = dispatch(p, demand, prm)
+            m = metrics(d)
+            m["Jahr"] = year
+            m["Szenario"] = name
+            all_rows.append(m)
+            if len(years) == 1:
+                single_results[name] = d
+                print(f"  {name:26s} Lastabwurf {m['Lastabwurf (TWh)']:5.2f} TWh | "
+                      f"LOLE {m['Stunden mit Lastabwurf']:4d} h")
+
+    df_all = pd.DataFrame(all_rows)
+    if len(years) == 1:
+        df = df_all.drop(columns=["Jahr"]).set_index("Szenario")
+        df.round(2).to_csv(HERE / "stunden_ergebnisse.csv")
+        single_results["A Europa hilft (9 GW)"].to_csv(
+            HERE / "stunden_detail_A.csv", index=False)
+        lines = ["# Stündliche Dunkelflaute-Simulation", "",
+                 "Wetter: Open-Meteo/ERA5 2024, 9 Standorte. Last/Wasser: synthetisch,",
+                 "auf Jahreswerte kalibriert. Dispatch: siehe `stundensimulation.py`.", "",
+                 "| Kennzahl | " + " | ".join(df.index) + " |",
+                 "|---|" + "---:|" * len(df)]
+        for col in df.columns:
+            lines.append(f"| {col} | " + " | ".join(f"{v:.1f}" for v in df[col]) + " |")
+        (HERE / "stunden_ergebnisse.md").write_text("\n".join(lines) + "\n")
+        make_charts(single_results)
+        print("\nGeschrieben:", HERE / "stunden_ergebnisse.csv")
+        return
+
+    df_all.round(2).to_csv(HERE / "adaequanz_30a.csv", index=False)
+    g = df_all.groupby("Szenario", sort=False)
+    summary = pd.DataFrame({
+        "EENS_mittel_TWh": g["Lastabwurf (TWh)"].mean(),
+        "EENS_median_TWh": g["Lastabwurf (TWh)"].median(),
+        "EENS_p95_TWh": g["Lastabwurf (TWh)"].quantile(0.95),
+        "EENS_max_TWh": g["Lastabwurf (TWh)"].max(),
+        "LOLE_mittel_h": g["Stunden mit Lastabwurf"].mean(),
+        "LOLE_p95_h": g["Stunden mit Lastabwurf"].quantile(0.95),
+        "LOLE_max_h": g["Stunden mit Lastabwurf"].max(),
+        "Import_mittel_TWh": g["Importe (TWh)"].mean(),
+        "Netto_mittel_TWh": g["Nettoimport (TWh)"].mean(),
+        "Reserve_mittel_TWh": g["Reserve (TWh)"].mean(),
+    })
+    worst = df_all.loc[df_all.groupby("Szenario")["Lastabwurf (TWh)"].idxmax(),
+                       ["Szenario", "Jahr"]].set_index("Szenario")["Jahr"]
+    summary["Worst_Year"] = worst
+    summary = summary.reindex(list(scenarios))
+    summary.round(2).to_csv(HERE / "adaequanz_summary.csv")
+    lines = ["# Mehrjahres-Adäquanz (ERA5)", "",
+             f"Jahre: {years[0]}–{years[-1]} ({len(years)} Jahre). "
+             "Wetter: Open-Meteo/ERA5, 9 Standorte, stündlich.", "",
+             "| Szenario | EENS mean | EENS p95 | EENS max | LOLE mean | LOLE max | Worst Year |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    for name, r in summary.iterrows():
+        lines.append(f"| {name} | {r.EENS_mittel_TWh:.2f} | {r.EENS_p95_TWh:.2f} | "
+                     f"{r.EENS_max_TWh:.2f} | {r.LOLE_mittel_h:.0f} | "
+                     f"{r.LOLE_max_h:.0f} | {int(r.Worst_Year)} |")
+    (HERE / "adaequanz_30a.md").write_text("\n".join(lines) + "\n")
+    print("\nGeschrieben:", HERE / "adaequanz_30a.csv",
+          HERE / "adaequanz_summary.csv")
+    print(summary.round(1).to_string())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--jahre", default="2024",
+                        help="2024, 1995-2024 oder 1995,2000,2024")
+    args = parser.parse_args()
+    main(parse_years(args.jahre))
 
 
 def make_charts(results: dict[str, pd.DataFrame]) -> None:
@@ -576,7 +653,3 @@ def make_charts(results: dict[str, pd.DataFrame]) -> None:
     fig.savefig(FIG / "stunden_dauerlinie.png", dpi=170)
     fig.savefig(FIG / "stunden_dauerlinie.svg")
     plt.close(fig)
-
-
-if __name__ == "__main__":
-    main()

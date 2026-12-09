@@ -19,6 +19,18 @@ def _run(import_gw: float, reserve_gw: float, h2_twh: float):
     return sim.dispatch(profiles, demand, params)
 
 
+def test_wetter_cache() -> None:
+    assert len(sim.fetch_weather(2024)) == 8784
+    assert len(sim.fetch_weather(1995)) == 8760
+
+
+def test_jahresliste() -> None:
+    years = sim.parse_years("1995-2024")
+    assert len(years) == 30
+    assert years[0] == 1995 and years[-1] == 2024
+    assert sim.parse_years("2024") == [2024]
+
+
 def test_energieerhaltung() -> None:
     """Erzeugung + Import + Lastabwurf ≈ Last + Export + Abregelung + Laden."""
     d = _run(9.0, 0.0, 1.5)
