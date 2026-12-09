@@ -1,6 +1,8 @@
 # Präsentation
 
 **Öffnen:** `Wir-retten-Oesterreich_Gruppe1.pptx` (15 Folien, 16:9).
+**PDF:** `Wir-retten-Oesterreich_Gruppe1.pdf` (15 Seiten, 16:9) — zum Zeigen
+oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 
 - **Presenter View** zeigt die Sprechernotizen; jede Folie hat 2–4 Sätze.
 - **Dauer:** 10–12 Minuten. Bei 10 Minuten Folien 3, 5, 7, 9, 10, 12, 14

@@ -120,6 +120,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 05_Praesentation/
   pitch-gruppe-1.md             10-Minuten-Pitch mit Folienplan
   Wir-retten-Oesterreich_Gruppe1.pptx  fertige 15-Folien-Präsentation
+  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF
   build_deck.py                 erzeugt die PPTX reproduzierbar
   README.md                     Präsentieren, Export, Timing
   pruefungsfragen.md            30 Fragen mit Kurzantworten
@@ -130,8 +131,9 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 ## Wie man das benutzt
 
 **Für die Präsentation:** `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pptx`
-öffnen — 15 Folien, Sprechernotizen in der Presenter View. Das Skript steht in
-`05_Praesentation/pitch-gruppe-1.md`.
+öffnen — 15 Folien, Sprechernotizen in der Presenter View. Fertig zum Zeigen
+auch als `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pdf`. Das Skript steht
+in `05_Praesentation/pitch-gruppe-1.md`.
 Jeder Pitch hat 8 Folien, eine Kernaussage pro Folie, eine Zahl pro Folie und einen
 Schlusssatz, der die Verteidigung eröffnet.
 
