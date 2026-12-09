@@ -115,6 +115,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   stundensimulation.py          Stundenmodell (ERA5 1995–2024), Dispatch, Stress
   wp_spitze.py                  COP(T)-Kältespitzen-Analyse + Grafik
   adaequanz_analyse.py          30-Jahre-LOLE/EENS-Verteilung + Reserve-Sweep
+  hydro_sensitivitaet.py        Hydro −10 %/Dürre über 30 Jahre
   zusatzgrafiken.py             Exergie- und DR-Grafik
   stunden_ergebnisse.csv/.md    Lastabwurf, Importe, Dunkelflauten
   data/stunden_2024.csv         Wetter-Cache (9 Standorte)

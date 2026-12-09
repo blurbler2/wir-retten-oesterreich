@@ -72,7 +72,7 @@ Ziel: Zahlenfehler strukturell unmöglich machen; jede Annahme hat eine Quelle.
 - [x] **2.3 30-Jahre-Adäquanz**: LOLE/EENS als Verteilung (Mittel, Median,
       p95, Worst Year); Boxplot mit 3-h-Linie; benötigte Reserve in
       GW-Schritten bis Standard in **allen** Jahren erfüllt.
-- [ ] **2.4 Hydro-Klimasensitivität**: −10 % (−4,8 TWh) als eigene Zeile;
+- [x] **2.4 Hydro-Klimasensitivität**: −10 % (−4,8 TWh) als eigene Zeile;
       Dürrejahr-Szenario.
 - [ ] **2.5 Dokumentation** `docs/modell_v3.md`; `git tag v3.0-adaequanz`.
 

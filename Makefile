@@ -23,6 +23,9 @@ wp:
 adaequanz:
 	$(UV) run python 03_Modell/adaequanz_analyse.py --jahre 1995-2024
 
+hydro:
+	$(UV) run python 03_Modell/hydro_sensitivitaet.py --jahre 1995-2024
+
 test:
 	$(UV) run pytest
 

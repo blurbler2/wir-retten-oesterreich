@@ -27,6 +27,19 @@ def test_cop_temperatur() -> None:
     assert float(np.asarray(sim.wp_cop(10.0))) <= float(sim.H["cop_max"])
 
 
+def test_hydro_factor() -> None:
+    w = sim.fetch_weather(2024)
+    p = sim.build_profiles(w)
+    d = sim.build_demand(p)
+    base = sim.dispatch(p, d, sim.Params(import_cap_gw=12.0, reserve_gw=6.0,
+                                         h2_twh=3.0))
+    dry = sim.dispatch(p, d, sim.Params(import_cap_gw=12.0, reserve_gw=6.0,
+                                        h2_twh=3.0, hydro_factor=0.9))
+    # Weniger Zufluss muss die must-run-Erzeugung um ~4,8 TWh senken.
+    assert (base["must"].sum() - dry["must"].sum()) / 1000 > 3.0
+    assert dry["unmet"].sum() >= base["unmet"].sum()
+
+
 def test_wetter_cache() -> None:
     assert len(sim.fetch_weather(2024)) == 8784
     assert len(sim.fetch_weather(1995)) == 8760

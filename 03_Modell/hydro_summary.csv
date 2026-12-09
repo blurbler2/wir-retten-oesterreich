@@ -1,0 +1,7 @@
+Szenario,Hydro_Faktor,EENS_mittel_TWh,EENS_max_TWh,LOLE_mittel_h,LOLE_max_h,Jahre_unter_3h,Jahre
+A 9 GW,0.8,2.38,3.17,751.67,902,0,30
+A 9 GW,0.9,1.88,2.58,621.83,801,0,30
+A 9 GW,1.0,1.43,2.18,504.77,723,0,30
+S 12+6 GW,0.8,0.0,0.0,1.2,11,26,30
+S 12+6 GW,0.9,0.0,0.0,0.17,3,30,30
+S 12+6 GW,1.0,0.0,0.0,0.0,0,30,30

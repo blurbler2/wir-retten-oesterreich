@@ -255,6 +255,7 @@ class Params:
     export_cap_gw: float = float(H["export_cap_gw"])
     hydro_res_cap_twh: float = float(H["hydro_res_twh"])
     hydro_max_gw: float = float(H["hydro_max_gw"])
+    hydro_factor: float = 1.0
     battery_gwh: float = float(H["battery_gwh"])
     battery_gw: float = float(H["battery_gw"])
     battery_eff: float = float(H["battery_eff"])
@@ -279,12 +280,12 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
     n = len(p)
     wind = p["wind_cf"].to_numpy() / p["wind_cf"].mean() * (prm.wind_twh / 8.784)
     pv = p["pv_cf"].to_numpy() / p["pv_cf"].mean() * (prm.pv_twh / 8.784)
-    ror = p["hydro_ror_gw"].to_numpy()
+    ror = p["hydro_ror_gw"].to_numpy() * prm.hydro_factor
     bio = np.full(n, float(H["bio_twh"]) / 8.784)  # Biomasse+Abfall+Gas-CHP
     must = wind + pv + ror + bio
     residual = demand.to_numpy() - must
 
-    hydro_in = p["hydro_storage_gw"].to_numpy()
+    hydro_in = p["hydro_storage_gw"].to_numpy() * prm.hydro_factor
     soc_h = 0.5 * prm.hydro_res_cap_twh * 1000       # GWh
     cap_h = prm.hydro_res_cap_twh * 1000
     soc_b = 0.5 * prm.battery_gwh

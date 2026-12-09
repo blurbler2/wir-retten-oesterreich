@@ -220,6 +220,22 @@ allen 30 Jahren. Bei 5 GW bleiben 14 h im schlechtesten Jahr; bei 4 GW 68 h.
 Grafiken: `folie_lole_30a.png`, `folie_eens_30a.png`, `folie_reserve.png`;
 Daten: `reserve_summary.csv`, `reserve_sweep.csv`.
 
+### Hydro-Klimasensitivität
+
+48 TWh Wasserkraft × 0,9 = **−4,8 TWh**. Über 30 Jahre:
+
+| Szenario | Hydro 1,0 | Hydro 0,9 | Hydro 0,8 (Dürre) |
+|---|---:|---:|---:|
+| A 9 GW, LOLE max | 723 h | **801 h** | **902 h** |
+| S 12+6 GW, LOLE max | 0 h | **3 h** | **11 h** |
+| S 12+6 GW, Jahre ≤ 3 h | 30/30 | **30/30** | **26/30** |
+
+**Befund:** −10 % ist am Rand des Standards; S hält ihn noch (max 3 h).
+Das Dürre-Szenario −20 % verletzt ihn in 4 von 30 Jahren (max 11 h). Dafür
+braucht es zusätzliche Reserve/Importe oder eine gesicherte Hydro-Reserve.
+Daten: `hydro_summary.csv`, `hydro_sensitivitaet.csv`; Grafik:
+`folie_hydro_sensitivitaet.png`.
+
 **Befund:** Das Basisszenario **12 GW Kuppel + 6 GW inländische Reserve**
 bleibt in allen 30 Jahren bei **0 h** Lastabwurf — der 3-h-Standard ist
 erfüllt. 9 GW bleiben dagegen in jedem Jahr deutlich darüber. Die
