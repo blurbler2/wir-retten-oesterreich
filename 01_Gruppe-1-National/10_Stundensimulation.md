@@ -202,6 +202,24 @@ Verteilung statt einer Punktzahl. Aufruf: `make sim-voll`.
 | R 9 GW + 6 GW Reserve | 0,02 | 0,15 | 20 h | 128 h | 2007 |
 | **S 12 GW + 6 GW Reserve** | **0,00** | **0,00** | **0 h** | **0 h** | **1995** |
 
+### Reserve-Sweep: wie viel inländische Reserve?
+
+Bei **12 GW Kuppelkapazität** und 3 TWh H₂ wurde die Reserve in 1-GW-Schritten
+über 30 Jahre simuliert:
+
+| Reserve | LOLE Mittel | LOLE p95 | LOLE max | Jahre ≤ 3 h |
+|---:|---:|---:|---:|---:|
+| 0 GW | 162 h | 257 h | 292 h | 0/30 |
+| 2 GW | 49 h | 88 h | 214 h | 0/30 |
+| 4 GW | 7 h | 20 h | 68 h | 18/30 |
+| 5 GW | 1,8 h | 10,6 h | 14 h | 23/30 |
+| **6 GW** | **0 h** | **0 h** | **0 h** | **30/30** |
+
+**Antwort:** **6 GW inländische Reserve** sind das Minimum für LOLE ≤ 3 h in
+allen 30 Jahren. Bei 5 GW bleiben 14 h im schlechtesten Jahr; bei 4 GW 68 h.
+Grafiken: `folie_lole_30a.png`, `folie_eens_30a.png`, `folie_reserve.png`;
+Daten: `reserve_summary.csv`, `reserve_sweep.csv`.
+
 **Befund:** Das Basisszenario **12 GW Kuppel + 6 GW inländische Reserve**
 bleibt in allen 30 Jahren bei **0 h** Lastabwurf — der 3-h-Standard ist
 erfüllt. 9 GW bleiben dagegen in jedem Jahr deutlich darüber. Die

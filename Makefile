@@ -20,6 +20,9 @@ sim-voll:
 wp:
 	$(UV) run python 03_Modell/wp_spitze.py --jahre 1995-2024
 
+adaequanz:
+	$(UV) run python 03_Modell/adaequanz_analyse.py --jahre 1995-2024
+
 test:
 	$(UV) run pytest
 

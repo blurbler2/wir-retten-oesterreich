@@ -114,6 +114,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   varianten.csv/.md             Ergebnisse der Blindspot-Varianten
   stundensimulation.py          Stundenmodell (ERA5 1995–2024), Dispatch, Stress
   wp_spitze.py                  COP(T)-Kältespitzen-Analyse + Grafik
+  adaequanz_analyse.py          30-Jahre-LOLE/EENS-Verteilung + Reserve-Sweep
   zusatzgrafiken.py             Exergie- und DR-Grafik
   stunden_ergebnisse.csv/.md    Lastabwurf, Importe, Dunkelflauten
   data/stunden_2024.csv         Wetter-Cache (9 Standorte)
@@ -187,6 +188,7 @@ uv run python 03_Modell/modell.py
 uv run python 03_Modell/stundensimulation.py
 uv run pytest
 make sim-voll        # 30 ERA5-Jahre, offline aus data/wetter_*.parquet
+make adaequanz       # LOLE/EENS-Verteilung + Reserve-Sweep (6 GW)
 ```
 
 Oder `make all` (nutzt ebenfalls `uv`). `annahmen.yaml` ist die einzige Quelle

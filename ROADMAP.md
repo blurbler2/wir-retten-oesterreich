@@ -69,7 +69,7 @@ Ziel: Zahlenfehler strukturell unmöglich machen; jede Annahme hat eine Quelle.
       Parameter; Schaltjahre über `len(idx)`, nie 8.760 hartcodieren.
 - [x] **2.2 COP(T) endogen**: Luft-WP, Carnot × 0,45, Heizstab < −18 °C;
       Auswertung `wp_spitze.csv` + Grafik „WP-Last vs. Temperatur“.
-- [ ] **2.3 30-Jahre-Adäquanz**: LOLE/EENS als Verteilung (Mittel, Median,
+- [x] **2.3 30-Jahre-Adäquanz**: LOLE/EENS als Verteilung (Mittel, Median,
       p95, Worst Year); Boxplot mit 3-h-Linie; benötigte Reserve in
       GW-Schritten bis Standard in **allen** Jahren erfüllt.
 - [ ] **2.4 Hydro-Klimasensitivität**: −10 % (−4,8 TWh) als eigene Zeile;
