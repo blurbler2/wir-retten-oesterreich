@@ -17,8 +17,12 @@ Risikoscore = W × A. Alles über 12 ist planungsrelevant.
 | R8 | Soziale Schieflage (Energiearmut) | 4 | 4 | **16** | Haushaltsbudget, Förderquote |
 | R9 | Politischer Kurswechsel | 4 | 5 | **20** | Wahltermine, Budget |
 | R10 | Klimaschäden / Extremwetter | 3 | 5 | **15** | Schadenssummen |
-| R11 | Cyber/Blackout | 2 | 5 | **10** | Incident-Berichte |
+| R11 | Cyber/Blackout | 4 | 5 | **20** | Incident-Berichte, Audit-Findings |
 | R12 | Modellirrtum (Dunkelflaute) | 3 | 4 | **12** | stündliche Simulation |
+| R13 | Steuerbarkeit fehlt (kein Regalprodukt) | 4 | 5 | **20** | Telemetriequote, zertifizierte Geräte |
+| R14 | Fachkräftemangel | 4 | 4 | **16** | offene Stellen, Ausbildungszahlen |
+| R15 | Klimaanpassung unterfinanziert | 4 | 5 | **20** | Schadenssummen, Hitzetote |
+| R16 | Graue Energie nicht bilanziert | 3 | 3 | **9** | Materialfußabdruck, Lifecycle-CO₂ |
 
 ---
 
@@ -60,6 +64,16 @@ kann nicht von Nord nach Süd.
 
 ---
 
+### R14 — Fachkräfte und Lieferketten
+
+**Was passiert:** 60.000 Wärmepumpen/a, 2 GW PV/a, 0,7 GW Wind/a brauchen
+Elektriker, Planer, Monteure, Netztechniker. Gleichzeitig Lieferzeiten für
+Transformatoren, Kabel, Wärmepumpen.
+
+**Folge:** Ausbau stockt, Kosten steigen, Qualität sinkt.
+**Gegenmaßnahme:** Ausbildungsoffensive, Fachkräftezuwanderung, standardisierte
+Montage, Vorfertigung, europäische Fertigung, Lagerhaltung.
+
 ### R4 — Akzeptanzverlust
 
 **Was passiert:** Windparks und Trassen scheitern an Einsprüchen; die
@@ -77,6 +91,32 @@ Bevölkerung erlebt die Energiewende als „von oben“.
 
 ---
 
+## 2b. R13 — Steuerbarkeit: Das Regal ist leer
+
+**Was passiert:** 36 GW PV, 10 GW Batterien und 1,5 Mio. Wärmepumpen sind
+installiert, aber nicht ausreichend fernsteuerbar, beobachtbar oder
+cybersicher. Der Netzbetreiber sieht sie nicht, kann sie nicht abrufen, und
+ein zentraler Aggregator ist ein Angriffsziel.
+
+**Folge:** Kein flexibles System, keine Redispatch-Fähigkeit, keine
+Dunkelflaute-Reserve; im schlimmsten Fall ein cyber-physischer Ausfall.
+
+**Gegenmaßnahme:** Zertifizierte Steuerbox, offenes Protokoll, Telemetrie,
+NIS2/IEC 62443, lokale Fail-safe-Regelung, Sektor-CERT, jährliche Übungen.
+Kosten 2–3 Mrd. €. **Das ist kein IT-Detail, sondern die Voraussetzung für
+den ganzen Plan.**
+
+### R15 — Anpassung: Die Rechnung, die fehlt
+
+**Was passiert:** 2 Mrd. €/a Schäden heute wachsen ohne Anpassung auf bis zu
+10 Mrd. €/a. Hitze, Hochwasser, Waldbrand, Ernteausfälle treffen die
+Infrastruktur, die wir gerade aufbauen.
+
+**Gegenmaßnahme:** 2,3 Mrd. €/a für Begrünung, Entsiegelung, Wasser, Wald,
+Gesundheit; Anpassung als Pflichtteil jedes Infrastrukturprojekts.
+
+---
+
 ## 3. Sensitivitäten (Modell)
 
 | Szenario | Fall | Winterlücke | Stromimport | Jahreskosten |
@@ -89,12 +129,19 @@ Bevölkerung erlebt die Energiewende als „von oben“.
 | G2 | Nachfrage +10 % | 31,3 | 25,6 | 14,6 |
 | G2 | schwaches Wind-/PV-Jahr (−15 %) | 31,3 | 28,6 | 14,7 |
 | G2 | kein H₂-Import | 32,8 | 27,6 | 14,7 |
+| G1 | PV nur 31 TWh | 25,0 | 17,2 | 14,2 |
+| G1 | Wind nur 24 TWh | 25,5 | 14,2 | 14,1 |
+| G1 | PV 31 + Wind 24 | 27,8 | 21,2 | 14,5 |
+| G1 | +4 TWh Biogas-CHP | 21,0 | 6,2 | 13,9 |
 
 **Lesart:** Ein schwaches Jahr erhöht die Winterlücke um **8 TWh** und die
 Kosten um **1,2 Mrd. €/a**. Das ist verkraftbar – aber nur, wenn die
 Importkapazität und die Verträge da sind. Ein Nachfragewachstum von 10 %
 (Rechenzentren, Industrie) ist teurer als ein schwaches Jahr, weil es
-dauerhaft ist.
+dauerhaft ist. **PV ist sommerlastig:** 7 TWh weniger PV erhöhen die
+Winterlücke nur um 2 TWh, aber den Nettoimport um 7 TWh. **Wind ist
+winterkritisch:** 4 TWh weniger Wind erhöhen die Winterlücke um 2,5 TWh.
+**Biogas ist winterdämpfend:** +4 TWh CHP senken den Nettoimport um 4 TWh.
 
 ---
 

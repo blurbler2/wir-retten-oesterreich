@@ -1,4 +1,4 @@
-# 03 Maßnahmen — 12 Hebel, ein Plan
+# 03 Maßnahmen — 15 Hebel, ein Plan
 
 Jede Maßnahme hat: **Ziel, Menge, Kosten, Akteur, Rechtsgrundlage, KPI**.
 Die Kosten sind Größenordnungen aus dem Modell (CAPEX bis 2050, annualisiert
@@ -23,6 +23,9 @@ schuld ist.
 | 10 | H₂ nur wo nötig | 11 TWh H₂ | 4 Mrd. € | −4 Mt |
 | 11 | Biomasse-Kaskade + Landwirtschaft | 15 TWh Biomasse | 2 Mrd. € | −3 Mt |
 | 12 | Governance + Digitalisierung | −2 Jahre Verfahren | 1 Mrd. € | Enabler |
+| 13 | Steuerbarkeit + Cybersecurity | Millionen Geräte ansteuerbar | 2–3 Mrd. € | Enabler |
+| 14 | Suffizienz + graue Energie | −14 Mt CO₂e einmalig | 2 Mrd. € | −14 Mt (grau) |
+| 15 | Klimaanpassung | Schäden 2 → <5 Mrd. €/a | 2,3 Mrd. €/a | Resilienz |
 
 Die Summen überlappen sich (eine Wärmepumpe ist Effizienz **und**
 Elektrifizierung). Die Tabelle ist eine Kommunikationshilfe, keine
@@ -54,14 +57,18 @@ Negawatt ist die billigste Erzeugung.
 
 ## 2. Sanierung + Wärmepumpen
 
-**Ziel:** 1,3 Mio. fossile Heizungen ersetzen; 2 %/a Tiefensanierung.
+**Ziel:** 1,5 Mio. fossile Heizungen ersetzen; 2,5 %/a Tiefensanierung;
+Raumwärme ist 29 % der Endenergie und die primitivste Nutzung (Exergie:
+4,9 % bei 35 °C vs. 86,5 % bei 1.900 °C Gasflamme).
 
 | Was | Menge | Kosten |
 |---|---:|---:|
-| Wärmepumpen | 1,3 Mio. | 14 Mrd. € Mehrkosten vs. Kessel |
-| Sanierung | 2 %/a, −30 % Heizlast | 55 Mrd. € |
-| Fernwärme | +5 TWh | im Netzausbau enthalten |
-| Heizkesseltausch | 1,3 Mio. | in WP-Kosten |
+| Wärmepumpen | 1,5 Mio. | 14 Mrd. € Mehrkosten vs. Kessel |
+| Sanierung | 2,5 %/a, −40 % Heizlast | 55 Mrd. € |
+| Fernwärme | +5 TWh, 35–50 °C | im Netzausbau enthalten |
+| Heizkesseltausch | 1,5 Mio. | in WP-Kosten |
+| Kühlung | passiv + Fernkälte | 1 Mrd. € |
+| Direktheizung | Verbot ab 2027 | – |
 
 **Akteur:** Länder (Bauordnung), Gemeinden, Wohnbaugesellschaften, Installateure.
 **Rechtsgrundlage:** EPBD, Bauordnungen, Mietrecht, EAG/EGG.
@@ -70,7 +77,12 @@ Negawatt ist die billigste Erzeugung.
 **Der Trick:** Nicht „Sanierung oder Wärmepumpe“, sondern **Hülle zuerst, dann
 Technik**. Eine Wärmepumpe in einer unsanierten Wohnung braucht 55 °C
 Vorlauf und hat COP 2,2; nach Sanierung 35 °C und COP 3,8. Die Reihenfolge
-entscheidet über die Stromrechnung.
+entscheidet über die Stromrechnung. Eine direkte Elektroheizung (1 kWh → 1 kWh)
+ist die schlechteste Variante und wird ab 2027 nicht mehr eingebaut.
+
+**Kühlung:** Nicht wegdefinieren. Passiv zuerst (Verschattung, Nachtlüftung,
+Speichermasse, Begrünung), dann Fernkälte/reversible Wärmepumpe. Details:
+`09_Raumwaerme-und-Kuehlung.md`.
 
 ---
 
@@ -135,6 +147,12 @@ Batterien, 1–2 TWh H₂-Speicher.
 **Der blinde Fleck:** Netze werden 40 Jahre geplant, aber 10 Jahre gebaut.
 Wer 2050 24 GW Peak will, muss 2030 mit dem Bau beginnen. Das ist die
 langsamste Maßnahme – und deshalb die erste.
+
+**Speicher-Bilanz:** Pumpspeicher haben 75–80 % Round-Trip. 1 TWh hinein sind
+0,75–0,8 TWh heraus; bei 400 g CO₂/kWh Pumpstrom hat der Speicherstrom
+500–533 g/kWh. Speicher ist kein CO₂-Filter. Deshalb: stundenweise
+CO₂-Bilanzierung, keine Förderung ohne Kohlenstoffkriterium, Speicher für
+Regelenergie/Trägheit/Spannung vergüten – nicht für „Energievermehrung“.
 
 ---
 
@@ -276,7 +294,7 @@ Wärme.**
 |---|---:|---|
 | Wärme (Haushalte, Industrie) | 9 TWh | höchste Exergie |
 | KWK/Strom | 5 TWh | nur als Koppelprodukt |
-| Biogas/Biomethan | 1 TWh | Reststoffe, Gülle |
+| Biogas/Biomethan | 1 TWh (Basis) + 4 TWh Option | Reststoffe, Gülle; UBA: 10 TWh Biomethan 2040 |
 | Landwirtschaft | 4,5 Mt CO₂e | Fütterung, Gülle, Agri-PV |
 
 **Kosten:** 2 Mrd. €. **Akteur:** Landwirtschaft, Länder, Gemeinden.
@@ -286,6 +304,12 @@ Wärme.**
 **Der Fehler:** Biomasse als „CO₂-neutral“ zu feiern und sie dann in
 Kraftwerken zu verbrennen, während Wärme und Material fehlen. Die Kaskade
 lautet: **Material → Wärme → Strom → Asche**. Nicht umgekehrt.
+
+**Biogas-Potenzial:** 20 TWh sind als **Primärenergie** plausibel, nicht als
+Strom. UBA 2023: 14,4 TWh Biomethan theoretisch, 10,7 realisierbar, 10 TWh
+2040. Als Strom sind ~4 TWh realistisch. 4 TWh dispatchbares CHP senken die
+Winterlücke von 23 auf 21 TWh und den Nettoimport von 10,2 auf 6,2 TWh
+(`03_Modell/varianten.md`).
 
 ---
 
@@ -309,6 +333,78 @@ Daten verfügbar machen.
 **Warum das zählt:** Ein Windrad, das 5 Jahre statt 2 Jahre braucht, kostet
 nicht mehr Stahl – es kostet **3 Jahre Klima**. Verfahren sind eine
 Emissionsquelle.
+
+---
+
+## 13. Steuerbarkeit und Cybersecurity
+
+**Ziel:** Millionen Geräte fernsteuerbar, beobachtbar, netzdienlich, sicher und
+interoperabel machen – ohne zentralen Single Point of Failure.
+
+| Element | Menge/Ziel | Kosten |
+|---|---|---:|
+| Zertifizierte Steuerbox | 1 Mio. Geräte bis 2030 | 1,0 Mrd. € |
+| Telemetrie PV > 10 kW | Sichtbarkeit, Prognose | 0,5 Mrd. € |
+| Offenes Aggregator-Protokoll | Wettbewerb, keine Lock-ins | 0,2 Mrd. € |
+| Security-Baseline (NIS2/IEC 62443) | Audit, Pen-Tests, Übungen | 0,5 Mrd. € |
+| Grid-forming-Pflicht | Stabilität | in TOR |
+| Sektor-CERT | Reaktion, Austausch | 0,3 Mrd. € |
+
+**Akteur:** BMWET, E-Control, APG, Netzbetreiber, Industrie.
+**Rechtsgrundlage:** NC RfG, TOR, NIS2, ElWOG/ElWG.
+**KPI:** ansteuerbare Geräte, Telemetriequote, Incident-Zeit, Audit-Findings.
+
+**Das Regal ist leer:** Es gibt heute keine massentaugliche, zertifizierte,
+offene Steuerbox für Dach-PV, Batterien und Wärmepumpen. Das ist ein
+**Industrie- und Forschungsbedarf**, kein Einkaufsproblem. Zentral koordinieren,
+lokal regeln, fail-safe defaulten.
+
+---
+
+## 14. Suffizienz und graue Energie
+
+**Ziel:** −20 % Materialfußabdruck bis 2040; graue Emissionen bilanzieren.
+
+| Maßnahme | Wirkung |
+|---|---|
+| Weniger Pkw | 2,3 Mio. weniger × 5–10 t = **~14 Mt CO₂e** einmalig |
+| Kleinere Batterien | 60 → 40 kWh spart 3–4 t CO₂e/Auto |
+| Umbau statt Neubau | 50–70 % graue Energie gespart |
+| Reparierbarkeit/Recycling | länger nutzen, weniger neu |
+| Carsharing | 1 Auto ersetzt 5–10 |
+| Materialpässe | Recyclingfähigkeit |
+
+**Kosten:** 2 Mrd. € (Forschung, Recycling, Reparaturbonus).
+**Akteur:** BMWET, Länder, Industrie, Gemeinden.
+**Rechtsgrundlage:** Kreislaufwirtschaftsrecht, EU-Ökodesign, Bauordnungen.
+**KPI:** Materialfußabdruck, Reparaturquote, Recyclingquote, Pkw-Bestand.
+
+**Wichtig:** Die 9,6 Mt im Modell sind **Betrieb + Prozesse**, nicht Lifecycle.
+Ein ehrlicher Plan bilanziert auch die graue Energie – sonst verschieben wir
+Emissionen in die Produktion und nennen es Klimaschutz.
+
+---
+
+## 15. Klimaanpassung
+
+**Ziel:** Schäden von ~2 Mrd. €/a heute auf <5 Mrd. €/a begrenzen, statt auf
+10 Mrd. €/a wachsen zu lassen.
+
+| Bereich | Maßnahme | Kosten |
+|---|---|---:|
+| Städte | Begrünung, Entsiegelung, Schatten, Trinkbrunnen | 1,0 Mrd. €/a |
+| Wasser | Rückhaltebecken, Renaturierung, Schwammstadt | 0,5 Mrd. €/a |
+| Wald | Mischwald, Schutzwald, Brandmanagement | 0,3 Mrd. €/a |
+| Gesundheit | Hitzeschutzpläne, kühle Räume, Frühwarnung | 0,2 Mrd. €/a |
+| Landwirtschaft | Sorten, Bewässerung, Bodenschutz | 0,3 Mrd. €/a |
+| **Summe** | | **2,3 Mrd. €/a** |
+
+**Akteur:** Länder, Gemeinden, BMLUK, Gesundheitswesen.
+**Rechtsgrundlage:** Raumordnung, Wasserrecht, Katastrophenschutz.
+**KPI:** Hitzetote, versiegelte Fläche, Schadenssummen, Waldzustand.
+
+**Das ist zusätzlich zum 144-Mrd.-€-Mitigationsbudget.** Es ist die
+Versicherung der Energiewende – und billiger als die Schäden.
 
 ---
 
@@ -346,6 +442,9 @@ Wer 4 auslässt, elektrifiziert den Stau.
 | Lkw-Maut, Schiene | 8 | übernommen |
 | Sanierung, Wärmepumpen | 2 | übernommen (Klimarat: Wohnen) |
 | Keine fossilen Heizungen | 2 | übernommen |
+| Bodenschutz/Flächenwidmung | 12, 14 | übernommen |
+| Grundrecht auf Klimaschutz | 15, Governance | offen (Verfassung) |
+| Mobilitätsgarantie/autofreier Tag | 6, 7 | teilweise |
 
 Der Plan ist damit **klimarat-kompatibel**. Das ist ein starkes
 Verteidigungsargument: Es ist nicht die Idee einer Gruppe Studierender,

@@ -178,6 +178,28 @@ Systemprodukt.**
 
 ---
 
+## 5b. Steuerbarkeit, Observability und Cyber
+
+Ein Netz mit Millionen dezentraler Geräte braucht mehr als Kupfer:
+
+- **Observability:** Der Netzbetreiber muss wissen, was einspeist und
+  verbraucht. Kleine PV < 1 MW war beim Iberien-Blackout **unsichtbar** – die
+  Kommission musste Hersteller befragen.
+- **Controllability:** Curtailment, Blindleistung, Rampen, Zustand, Firmware.
+  Ohne zertifizierte Steuerbox und offenes Protokoll bleibt jedes Gerät eine
+  Insellösung.
+- **Cybersecurity:** Ein zentraler Aggregator, der GW steuert, ist ein
+  hochwertiges Ziel. NIS2, Sektor-CERT, IEC 62443, signierte Firmware,
+  Zero-Trust-Segmentierung, Penetrationstests.
+- **Architektur:** zentral koordinieren, lokal regeln, fail-safe defaulten.
+  Bei Kommunikationsverlust muss jedes Gerät in einen sicheren lokalen Modus
+  fallen.
+
+**Merksatz:** Die Energiewende ist zu 50 % ein Software- und Sicherheitsprojekt.
+Wer nur Module und Kabel zählt, hat die Hälfte nicht gebaut.
+
+---
+
 ## 6. Versorgungssicherheit – die vier Dimensionen
 
 1. **Kapazität:** Gibt es genug gesicherte Leistung in der Dunkelflaute?

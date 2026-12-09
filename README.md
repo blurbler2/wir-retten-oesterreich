@@ -40,6 +40,9 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 3. **Der Winter entscheidet, nicht das Jahr.** Die Jahresbilanz 2050 ist fast ausgeglichen; die Monatsbilanz hat eine Lücke von 23 TWh im Jänner–März und einen Überschuss von 13 TWh im Sommer. Wer nur Jahresbilanzen liest, plant ein anderes System als der Winter braucht.
 4. **Das Auto ist der größte einzelne Hebel – und der blinde Fleck.** 93 TWh Endenergie, 84 TWh Öl, 32 % der Endenergie, ~30 % der THG-Emissionen. Ein E-Auto senkt den Auspuff, aber nicht den Flächenverbrauch, den Stau, den Reifenabrieb oder die Abhängigkeit. Die Klimarat-Empfehlungen (90/50/30, Parkraum, Pendlerpauschale, keine neuen Verbrenner ab 2027) sind der demokratisch legitimierte Referenzrahmen.
 5. **Klimaneutralität heißt netto null, nicht null.** Auch 2050 bleiben ~9,6 Mt Restemissionen (Prozesse, Landwirtschaft, Abfall). Es braucht Senken: Wald, Moore, BECCS/DACCS – und eine ehrliche Debatte darüber, wer sie finanziert.
+6. **Das Regal ist leer.** 36 GW PV, 10 GW Batterien und 1,3 Mio. Wärmepumpen brauchen eine Steuer-, Mess- und Cybersecurity-Schicht, die es heute nicht massentauglich gibt. Wer nur Module zählt, übersieht die Hälfte des Systems.
+7. **2030 ist die Deadline, nicht 2050.** PV muss 2 GW/a, Wind 0,7 GW/a, Wärmepumpen 60.000/a zubauen – doppelt bis dreimal so schnell wie historisch. Der Engpass ist die Genehmigung, nicht die Technologie.
+8. **Anpassung ist die Versicherung.** Österreich ist bereits ~3,1 °C über vorindustriell; Schäden ~2 Mrd. €/a, Tendenz 10 Mrd. €/a. Ohne Anpassung ist die Energiewende nicht finanzierbar.
 
 ---
 
@@ -61,6 +64,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   05_Risiken.md                 Risikomatrix und Gegenmaßnahmen
   06_Verteidigung.md            20 Angriffe und belastbare Antworten
   07_Autokritik.md              Fuck Cars mit Zahlen, Klimarat, Mythen
+  08_Blindspots.md              Steuerbarkeit, Speed, graue Energie, Biogas, Speicher, Anpassung
+  09_Raumwaerme-und-Kuehlung.md Exergie, Sanierung, Wärmepumpe, Kühlung
 
 02_Gruppe-2-Europa-Welt/
   README.md                     Europäische Gegenprobe auf einer Seite
@@ -70,6 +75,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   annahmen.md                   jede Annahme mit Begründung
   ergebnisse.md                 alle Kennzahlen, Sensitivitäten
   ergebnisse.csv                Maschinenlesbar
+  varianten.py                  Biogas-, PV-, Wind- und Nachfragevarianten
+  varianten.csv/.md             Ergebnisse der Blindspot-Varianten
   abbildungen/                  drei Abbildungen (SVG/PNG)
 
 04_Vergleich/

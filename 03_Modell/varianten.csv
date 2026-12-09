@@ -1,0 +1,8 @@
+Variante,Winterlücke (TWh),Sommerüberschuss (TWh),Stromimport netto (TWh),Jahreskosten (Mrd. EUR/a),CO2 Energie (Mt)
+G1 Basis,23.02,12.83,10.19,13.75,1.39
+PV nur 31 TWh (UBA 2040),25.02,7.84,17.19,14.2,1.39
+Wind nur 24 TWh,25.47,11.29,14.19,14.06,1.39
++4 TWh Biogas-CHP,21.02,14.83,6.19,13.86,1.39
+PV 31 + Wind 24,27.81,6.62,21.19,14.52,1.39
+Nachfrage +10 %,31.01,7.71,23.3,14.75,1.53
+Schwaches Jahr (-15 %),31.38,4.09,27.29,14.98,1.39

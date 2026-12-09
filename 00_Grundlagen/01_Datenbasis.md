@@ -134,6 +134,28 @@ Selbstversorgungsbeweis.
 
 ---
 
+## 4b. Potenziale und Klimafolgen
+
+| Größe | Wert | Quelle |
+|---|---:|---|
+| Erwärmung Österreich vs. vorindustriell | **~3,1 °C** | AAR2, 2025 |
+| Klimaschäden heute | **~2 Mrd. €/a** | AAR2/Wiener Stadtwerke |
+| Klimaschäden Mitte Jahrhundert (ohne Anpassung) | **~10 Mrd. €/a** | ebd. |
+| PV, theoretisches Potenzial | 82 TWh | UBA dp185, 2023 |
+| PV, realisierbar 2040 (Dach + Freifläche) | **~31 TWh** | UBA dp185 |
+| Wind, realisierbar 2030 | 17,8–23,7 TWh | UBA dp185 |
+| Biomethan, theoretisch | 14,4 TWh | UBA dp185 |
+| Biomethan, realisierbar | 10,7 TWh | UBA dp185 |
+| Biomethan 2030 / 2040 | 6,8 / 10,0 TWh | UBA dp185 |
+| Biogas heute | 270 Anlagen, 83 MW, 0,52 TWh Strom | Biomasseverband 2025 |
+
+**Einordnung:** Das eigene Szenario (38 TWh PV, 28 TWh Wind) liegt am **oberen
+Rand** der UBA-Potenziale – machbar, aber nur mit beschleunigtem Ausbau und
+Akzeptanz. Die 20-TWh-Biogas-Zahl ist als **Primärenergie** plausibel, als
+Strom nicht.
+
+---
+
 ## 5. Preise und Kosten (2025, Größenordnung)
 
 | Größe | Wert | Quelle/Hinweis |

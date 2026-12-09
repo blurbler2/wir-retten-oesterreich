@@ -46,6 +46,28 @@ Vorlauftemperatur.
 
 ---
 
+### Exergie in der Raumwärme: die primitive Nutzung
+
+Der Exergieanteil von Wärme bei Temperatur $T$ gegenüber Umgebung $T_0$ ist
+$Ex = Q(1 - T_0/T)$. Bei 20 °C Umgebung:
+
+| Wärme bei | Exergieanteil |
+|---:|---:|
+| 21 °C (Raum) | **0,3 %** |
+| 35 °C (Fußbodenheizung) | **4,9 %** |
+| 55 °C (Heizkörper) | **10,7 %** |
+| 90 °C (Fernwärme) | **19,3 %** |
+| 1.900 °C (Gasflamme) | **86,5 %** |
+
+Eine Gasheizung vernichtet damit **>90 % der Exergie**: Sie nutzt 86,5 %
+hochwertige chemische Energie, um 4,9 % Niedertemperaturwärme zu liefern.
+Eine Wärmepumpe mit COP 3,5 liefert dieselbe Wärme mit ~17 %
+Exergieeffizienz, eine direkte Elektroheizung mit ~5 %. Deshalb ist
+„Raumwärme“ die **primitivste** Energienutzung – und der größte Hebel.
+Details: `../01_Gruppe-1-National/09_Raumwaerme-und-Kuehlung.md`.
+
+---
+
 ## 2. Einheiten – die häufigsten Fehler
 
 | Größe | Einheit | Bedeutung | Beispiel |
@@ -197,6 +219,25 @@ die Differenz in Netzen, Speichern und Importen.
 8. Gasheizung 90 %, 20.000 kWh Wärme = **22.222 kWh Gas**.
 9. 1 m³ Wasser, 100 m = **0,27 kWh** ideal.
 10. 1 kg H₂ = **33,3 kWh**; Elektrolyse mit 65 % = **51 kWh Strom/kg**.
+
+---
+
+## 7b. Graue Energie
+
+**Graue Energie** ist die Energie, die in Herstellung, Transport, Montage und
+Entsorgung eines Gutes steckt – also Emissionen, die nicht am Schornstein
+entstehen. Größenordnungen:
+
+| Gut | Graue Emissionen |
+|---|---:|
+| Pkw (Verbrenner) | 5–7 t CO₂e |
+| Pkw (Elektro, 60 kWh) | 8–12 t CO₂e |
+| Gebäude-Neubau | 300–500 kg CO₂e/m² |
+| Sanierung | 50–150 kg CO₂e/m² |
+
+**Merksatz:** Das Auto, das ich nicht baue, kann nicht emittieren. Das
+Gebäude, das ich nicht baue, braucht keinen Beton. Suffizienz ist die
+billigste Dekarbonisierung – aber sie taucht in keiner Betriebsbilanz auf.
 
 ---
 

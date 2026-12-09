@@ -34,6 +34,25 @@ der Übung.
 
 ---
 
+## Nachtrag: Die Blindspots verschieben die Scorecard
+
+Die ursprüngliche Bewertung kannte **Steuerbarkeit, Anpassung und graue
+Energie** nicht. Mit ihnen:
+
+| Kriterium | Gewicht | G1 | G2 | Kommentar |
+|---|---:|---:|---:|---|
+| Steuerbarkeit/Cyber | 10 % | 3 | 3 | beide gleich schlecht; G1 muss liefern |
+| Klimaanpassung | 10 % | 3 | 3 | beide mitigation-only |
+| Graue Energie | 5 % | 4 | 3 | G1 weniger Autos, mehr Umbau |
+| **Neue gewichtete Summe** | | **3,65** | **3,20** | beide schlechter, G1 bleibt vorn |
+
+**Lesart:** Die Blindspots treffen beide, aber G2 stärker, weil Importe und
+EU-Koordination zusätzliche Steuerungs- und Anpassungsrisiken mitbringen.
+G1 bleibt die robustere Wahl – aber nur, wenn sie die Steuerungsschicht
+tatsächlich baut.
+
+---
+
 ## Sensitivität der Scorecard
 
 | Annahme | G1 | G2 | Sieger |

@@ -26,6 +26,10 @@ europäisch denkt.
 | 13 | **Digitalisierung/Genehmigung** | beschleunigt alles | – | 1 Mrd. € |
 | 14 | **Sozialer Ausgleich** | Akzeptanz, Gerechtigkeit | – | 5 Mrd. € |
 | 15 | **Senken** (Wald, Moore, BECCS) | Restemissionen | 9,6 Mt | offen |
+| 16 | **Steuerbarkeit/Cyber** | ohne sie kein flexibles System | 1 Mio. Geräte | 2–3 Mrd. € |
+| 17 | **Suffizienz/graue Energie** | billigste Dekarbonisierung | −14 Mt einmalig | 2 Mrd. € |
+| 18 | **Klimaanpassung** | Schäden 2 → 10 Mrd. €/a | 2,3 Mrd. €/a | 2,3 Mrd. €/a |
+| 19 | **Biogas-Winterreserve** | dispatchbar, heimisch | +4 TWh | 0,4 Mrd. €/a |
 
 ---
 

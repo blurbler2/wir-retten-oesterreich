@@ -257,6 +257,74 @@ autarke Variante, die nicht entweder Industrie oder Wohlstand kostet.
 
 ---
 
+## 21. „Euer Plan hängt an einer Steuerung, die es nicht gibt.“
+
+**Antwort:** Richtig – heute. Es gibt keine massentaugliche, zertifizierte,
+offene Steuerbox für Dach-PV, Batterien und Wärmepumpen. Deshalb ist
+**Maßnahme 13** (2–3 Mrd. €) kein IT-Detail, sondern die Voraussetzung:
+Standard, Zertifizierung, Telemetrie, NIS2, lokale Fail-safe-Regelung.
+Zentral koordinieren, lokal regeln, ausfallsicher defaulten.
+
+**Konzession:** Ohne diese Schicht bleibt der Ausbau ein Blindflug – und ein
+zentraler Aggregator wäre ein Angriffsziel. Genau deshalb dezentral und
+security-by-design.
+
+---
+
+## 22. „Was ist mit grauer Energie?“
+
+**Antwort:** Die 9,6 Mt im Modell sind **Betrieb + Prozesse**, nicht Lifecycle.
+Ein nicht gebautes Auto spart 5–10 t CO₂e, ein nicht gebautes Gebäude
+300–500 kg/m². 2,3 Mio. weniger Pkw sparen **~14 Mt einmalig**. Das ist die
+billigste Dekarbonisierung – und sie fehlt in fast jedem Plan. Wir bilanzieren
+sie ab jetzt separat.
+
+**Konzession:** Graue Energie ist schwer zu messen und zu regulieren; ohne
+Materialpässe und Recycling bleibt sie eine Schätzung.
+
+---
+
+## 23. „Warum keine Klimaanpassung?“
+
+**Antwort:** Weil sie im ursprünglichen Plan fehlte – jetzt ist sie drin:
+**2,3 Mrd. €/a** für Begrünung, Entsiegelung, Wasser, Wald, Gesundheit.
+Österreich ist **~3,1 °C** über vorindustriell; Schäden **~2 Mrd. €/a**, Tendenz
+**10 Mrd. €/a**. Anpassung ist billiger als die Schäden und die Versicherung
+der Energiewende.
+
+**Konzession:** Anpassung ist schwer zu quantifizieren; die 2,3 Mrd. €/a sind
+eine Untergrenze.
+
+---
+
+## 24. „Biogas: 20 TWh Potenzial – warum nutzt ihr das nicht?“
+
+**Antwort:** 20 TWh sind als **Primärenergie** plausibel, nicht als Strom.
+UBA 2023: 14,4 TWh Biomethan theoretisch, 10,7 realisierbar, 10 TWh 2040;
+aktuell 0,52 TWh Strom aus Biogas. Als Strom sind **~4 TWh** realistisch.
++4 TWh dispatchbares CHP senken die Winterlücke von 23 auf 21 TWh und den
+Nettoimport von 10,2 auf 6,2 TWh. Ein Baustein, kein Silberbullet.
+
+**Konzession:** Reststoffe zuerst, keine Energiepflanzen, Methanleckagen
+vermeiden; Biogas ist knapp.
+
+---
+
+## 25. „Pumpspeicher ist doch ein ökologisches Massaker.“
+
+**Antwort:** Pumpspeicher ist ein **Netto-Verbraucher**: 75–80 % Round-Trip,
+1 TWh hinein = 0,75–0,8 TWh heraus. Wenn der Pumpstrom 400 g CO₂/kWh hat, hat
+der Speicherstrom 500–533 g/kWh. Das ist kein CO₂-Filter. Die APG-Anzeige
+zeigt oft verschiedene Anlagen, Fahrpläne und Grenzflüsse gleichzeitig – nicht
+einen physikalischen Widerspruch.
+
+**Konzession:** Wer Speicher als „grün“ deklariert, ohne den Ladestrom zu
+bilanzieren, betreibt Greenwashing. Deshalb: stundenweise CO₂-Bilanzierung,
+keine Förderung ohne Kohlenstoffkriterium, Speicher für Systemdienstleistungen
+vergüten.
+
+---
+
 ## Die fünf gefährlichsten Fragen
 
 1. **„Wie viel importiert ihr im Winter?“** → 23 TWh, 9 GW, 4 Monate.

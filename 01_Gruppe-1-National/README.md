@@ -78,7 +78,10 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 | `03_Massnahmen.md` | 12 Maßnahmen mit Akteur, Kosten, Rechtsgrundlage, KPI |
 | `04_Finanzierung.md` | 144 Mrd. €, wer zahlt, was zurückkommt |
 | `05_Risiken.md` | Risikomatrix, Sensitivitäten, Gegenmaßnahmen |
-| `06_Verteidigung.md` | 20 Angriffe und Antworten |
+| `06_Verteidigung.md` | 25 Angriffe und Antworten |
+| `07_Autokritik.md` | Fuck Cars mit Zahlen, Klimarat, Mythen |
+| `08_Blindspots.md` | Steuerbarkeit, Speed, graue Energie, Biogas, Speicher, Anpassung |
+| `09_Raumwaerme-und-Kuehlung.md` | Exergie, Sanierung, Wärmepumpe, Kühlung |
 
 ---
 

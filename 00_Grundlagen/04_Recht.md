@@ -136,6 +136,13 @@ abtut, muss erklären, warum 84 zufällig Ausgewählte weniger legitim sein soll
 als eine Lobby. Die Pläne in diesem Ordner übernehmen die Empfehlungen dort,
 wo sie No-regret sind – und markieren die Stellen, wo sie darüber hinausgehen.
 
+**Umsetzungsbilanz (Klimadashboard, 2026):** Zentrale Empfehlungen sind
+**nicht** umgesetzt – Grundrecht auf Klimaschutz (an der
+Zweidrittelmehrheit gescheitert), Bodenschutz und regionale Flächenwidmung,
+Mobilitätsgarantie, autofreier Tag, Verbrenner-Ende 2027, 90/50/30,
+Diesel-/Pendlerprivileg, Kerosinsteuer. Das ist der eigentliche politische
+Blindspot: Die Machbarkeit ist nicht das Problem, die **Umsetzung** ist es.
+
 ---
 
 ## 6. Was die Pläne rechtlich brauchen
@@ -151,6 +158,10 @@ wo sie No-regret sind – und markieren die Stellen, wo sie darüber hinausgehen
 | H₂-Elektrolyse | EGG, EAG, EU-Beihilfe | Förderregime |
 | Auto-Reformen | Bundesgesetze (Pendlerpauschale, Dienstwagen, NOVA) | Budget, Länder |
 | Tempolimit | Straßenverkehrsordnung | Bundeskompetenz, politischer Widerstand |
+| Steuerbarkeit/Cyber | NIS2, NC RfG, TOR, ElWG | Zuständigkeit, Standards |
+| Bodenschutz/Flächenwidmung | Raumordnungsgesetze der Länder | Länderkompetenz |
+| Klimaschutzgesetz/Grundrecht | Verfassung, Klimaschutzgesetz | Zweidrittelmehrheit |
+| Anpassung | Raumordnung, Wasserrecht, Katastrophenschutz | Länder, Budget |
 
 ### Gruppe 2 (Europa/Welt)
 

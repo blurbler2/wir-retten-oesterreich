@@ -18,6 +18,18 @@
 | Importe (Betrieb) | – | **2,6** |
 | **Gesamt** | **144,0** | **13,8 Mrd. €/a** |
 
+**Nicht enthalten (aber nötig):**
+
+| Posten | Größe | Warum |
+|---|---:|---|
+| Steuerbarkeit/Cybersecurity | 2–3 Mrd. € einmalig | ohne sie kein flexibles System |
+| Suffizienz/graue Energie | ~2 Mrd. € | Reparatur, Recycling, Materialpässe |
+| **Klimaanpassung** | **2,3 Mrd. €/a** | Hitze, Wasser, Wald, Gesundheit |
+| Klimaschäden (Status quo) | **2 → 10 Mrd. €/a** | steigen ohne Anpassung |
+
+Die 144 Mrd. € sind **Mitigation**. Anpassung ist die Versicherung – sie
+kommt zusätzlich, ist aber billiger als die Schäden (2 → 10 Mrd. €/a).
+
 **Einordnung:**
 
 - 144 Mrd. € über 25 Jahre = **5,8 Mrd. €/a** undurchsichtig, **11,2 Mrd. €/a**
@@ -28,6 +40,9 @@
 - Die heutige Energieimportrechnung beträgt **12,7 Mrd. €/a**. Die
   Jahreskosten 2050 liegen bei **13,8 Mrd. €/a** – also in derselben
   Größenordnung, aber mit heimischer Wertschöpfung statt Importabhängigkeit.
+- Dazu kommen **2,3 Mrd. €/a Anpassung** und **2–3 Mrd. € Steuerbarkeit**.
+  Selbst mit diesen Posten bleibt die Summe unter den **~24 Mrd. €/a**, die
+  Importe + Klimaschäden + externe Verkehrskosten heute verursachen.
 
 **Statische Amortisation:** 144 Mrd. € / (12,7 − 2,6) Mrd. €/a ≈ **14 Jahre**.
 Das ist eine grobe Kennzahl (ohne Diskontierung, ohne O&M, ohne Preisentwicklung),
@@ -139,6 +154,8 @@ können.
   steigenden Ausgaben in den 2030ern und sinkenden nach 2040.
 - **Kein Nullsummenspiel.** Die Alternative (weiter importieren) kostet
   ebenfalls, nur ohne heimische Wertschöpfung und mit Preisrisiko.
+- **Keine Anpassung.** Die 144 Mrd. € sind Mitigation; Hitze, Hochwasser,
+  Waldbrand und Gesundheit kosten zusätzlich – und wachsen ohne Anpassung.
 
 ---
 
@@ -146,9 +163,9 @@ können.
 
 | Szenario | Kosten 2025–2050 | Risiko |
 |---|---:|---|
-| **Weiter wie heute** | 25 × 12,7 = **317 Mrd. €** Importe | Ölpreis, Gaspreis, Geopolitik, CO₂-Preis |
-| **G1** | **144 Mrd. €** Investition + 25 × 2,6 = 65 Mrd. € Importe = **209 Mrd. €** | Baukosten, Genehmigungen, Akzeptanz |
-| **Differenz** | **~108 Mrd. €** weniger | – |
+| **Weiter wie heute** | 25 × 12,7 = **317 Mrd. €** Importe + **50–250 Mrd. €** Klimaschäden | Ölpreis, Gaspreis, Geopolitik, CO₂-Preis, Extremwetter |
+| **G1** | **144 Mrd. €** Investition + 25 × 2,6 = 65 Mrd. € Importe + **58 Mrd. €** Anpassung = **267 Mrd. €** | Baukosten, Genehmigungen, Akzeptanz |
+| **Differenz** | **~50–300 Mrd. €** weniger (je nach Klimaschaden) | – |
 
 Diese Rechnung ist bewusst einfach: Sie lässt Diskontierung, Inflation,
 Preisänderungen und O&M weg. Aber die Größenordnung ist eindeutig: **Das

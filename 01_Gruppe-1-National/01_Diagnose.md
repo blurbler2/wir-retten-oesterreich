@@ -10,6 +10,12 @@ Endenergie** ist. Die anderen 78 % sind Öl, Gas, Kohle und Abfall – und die
 kommen zu **64 % aus Importen**. 2025 zahlte Österreich **12,7 Mrd. €** für
 Energieimporte, der Außenhandelssaldo war **−7,8 Mrd. €** (1,5 % des BIP).
 
+Dazu kommt die Klimakrise: Österreich ist laut AAR2 bereits **~3,1 °C über
+vorindustriell** – mehr als doppelt so stark wie der globale Durchschnitt.
+Klimaschäden kosten heute **~2 Mrd. €/a**; ohne Gegenmaßnahmen drohen bis
+Mitte des Jahrhunderts **~10 Mrd. €/a**. Das ist die zweite Rechnung, die
+niemand in der Energiepolitik führt.
+
 **Die drei Sätze der Diagnose:**
 
 1. Österreich hat kein Strommengenproblem, sondern ein **fossiles
@@ -152,6 +158,12 @@ ist der demokratisch legitimierte Referenzrahmen. Seine Mobilitätsempfehlungen:
 **Das ist der Punkt, an dem der nationale Plan mehr ist als eine
 Energierechnung:** Er ist ein Gesellschaftsvertrag über Raum, Zeit und Geld.
 
+**Die Umsetzung ist der Skandal:** Laut Klimadashboard sind zentrale
+Empfehlungen **nicht** umgesetzt – Grundrecht auf Klimaschutz (gescheitert),
+Bodenschutz/Flächenwidmung regional, Mobilitätsgarantie, autofreier Tag,
+Verbrenner-Ende 2027, 90/50/30, Diesel-/Pendlerprivileg, Kerosinsteuer. Der
+Klimarat ist damit nicht nur Referenz, sondern **Anklage**.
+
 ---
 
 ## 5. Diagnose D — Wärme: 50 TWh Gas, 25 TWh Biomasse
@@ -164,10 +176,23 @@ Energierechnung:** Er ist ein Gesellschaftsvertrag über Raum, Zeit und Geld.
 - **9,4 TWh Fernwärme** in Haushalten: 56,9 % erneuerbar, der Rest Gas und
   Abfall.
 
-**Der Hebel ist nicht „mehr Gas“, sondern weniger Wärmebedarf und bessere
-Umwandlung:** Sanierung (−30 % Heizlast), Wärmepumpe (COP 3–4 statt 0,9),
-Fernwärme dort, wo sie dicht ist, Biomasse nur in der Kaskade (Wärme zuerst,
-Strom nur als Koppelprodukt).
+**Raumwärme ist die primitivste Energienutzung, die wir haben.** Wir verbrennen
+Gas bei ~1.900 °C, um einen Raum auf 21 °C zu halten. Der Exergieanteil von
+Wärme bei 35 °C ist **4,9 %**, bei 1.900 °C sind es **86,5 %** – der Kessel
+vernichtet über 90 % der Exergie. Eine Wärmepumpe mit COP 3,5 ist deshalb
+nicht „effizienter“, sondern **thermodynamisch die einzig sinnvolle Nutzung**
+von Strom für Niedertemperaturwärme.
+
+Raumwärme + Warmwasser + Kühlung sind **~85 TWh** oder **29 % der Endenergie** –
+mehr als der Verkehr. Der Hebel ist nicht „mehr Gas“, sondern:
+
+1. **Hülle:** Sanierung −40 % Heizlast,
+2. **Niedertemperatur:** Vorlauf ≤ 45 °C, COP 3,5–4,0,
+3. **Wärmepumpe:** 1,5 Mio. Anlagen, keine Direktheizung,
+4. **Abwärme/Fernwärme:** 35–50 °C, Großwärmepumpen, Geothermie,
+5. **Kühlung:** passiv zuerst, dann Fernkälte/reversible Wärmepumpe.
+
+Details: `09_Raumwaerme-und-Kuehlung.md`.
 
 ---
 
@@ -204,7 +229,47 @@ H₂-Heizung ist eine teure Heizung.
 
 ---
 
-## 8. Fünf Irrtümer, die wir ausschließen
+## 8. Diagnose G — Steuerbarkeit: Das Regal ist leer
+
+Der Plan hat 36 GW PV, 10 GW Batterien, 1,3 Mio. Wärmepumpen, 3 Mio. E-Autos.
+Das sind **Millionen Geräte**, die fernsteuerbar, beobachtbar, netzdienlich,
+sicher und interoperabel sein müssen. Heute ist das nicht der Fall:
+
+- Dach-PV < 1 MW ist für den Netzbetreiber oft **unsichtbar** (Iberien-Bericht:
+  die Kommission musste Hersteller befragen).
+- Batterien und Wärmepumpen sind **proprietär**, nicht aggregierbar.
+- Es gibt **keine zertifizierte Massen-Steuerbox**, kein offenes Protokoll,
+  keine Cybersecurity-Baseline.
+- Zentrale Aggregatoren sind **hochwertige Angriffsziele**: Ein kompromittiertes
+  Steuersystem kann GW gleichzeitig abschalten.
+
+**Das ist kein Argument gegen den Ausbau, sondern für eine
+Steuerungsoffensive:** Standard, Zertifizierung, Telemetrie, NIS2,
+Security-by-design, lokale Fail-safe-Regelung. Kosten: 2–3 Mrd. € – eine
+Rundungsdifferenz im 144-Mrd.-Rahmen, aber ohne sie funktioniert der Rest nicht.
+
+---
+
+## 9. Diagnose H — Zeit: 2030 ist die Deadline
+
+| Technologie | 2026–2030 nötig | historisch | Faktor |
+|---|---:|---:|---:|
+| PV | +2,0 GW/a | ~1,5–2 GW/a | 1,0–1,3 |
+| Wind | +0,7 GW/a | ~0,2–0,3 GW/a | **2–3×** |
+| Wärmepumpen | +60.000/a | ~30.000/a | **2×** |
+| Elektrolyse | +0,14 GW/a | – | neu |
+| Netz | +1,6 Mrd. €/a | – | **10–15 J. Vorlauf** |
+
+**Der Engpass ist nicht das Modul, sondern die Genehmigung, die Fachkraft,
+der Netzanschluss und die Akzeptanz.** Ein Windrad, das 5 statt 2 Jahre
+braucht, kostet nicht mehr Stahl – es kostet 3 Jahre Klima. Ein Jahr
+Verzögerung bei ~40 Mt Restemissionen kostet **~40 Mt CO₂**; fünf Jahre
+**~200 Mt**. Österreichs 1,5-°C-Budget (0,12 % von 300–500 Gt) ist bei
+~68 Mt/a in **6–9 Jahren** aufgebraucht.
+
+---
+
+## 10. Fünf Irrtümer, die wir ausschließen
 
 | Irrtum | Warum falsch |
 |---|---|
@@ -216,14 +281,15 @@ H₂-Heizung ist eine teure Heizung.
 
 ---
 
-## 9. Die Rechnung, die niemand macht
+## 11. Die Rechnung, die niemand macht
 
 | Posten | Mrd. €/a |
 |---|---:|
 | Energieimporte 2025 | 12,7 |
 | externe Kosten Verkehr | 19,0 |
 | klimaschädliche Subventionen Verkehr | ~1,0 |
-| **Summe der externalisierten/post-externen Posten** | **~32,7** |
+| Klimaschäden (AAR2, heute) | ~2,0 |
+| **Summe der externalisierten/post-externen Posten** | **~34,7** |
 
 Das ist keine saubere volkswirtschaftliche Rechnung (Doppelzählungen möglich),
 aber die Größenordnung ist klar: **Österreich gibt mehr für die Folgen des
@@ -233,7 +299,7 @@ weniger als die externen Kosten des Verkehrs allein.
 
 ---
 
-## 10. Fazit
+## 12. Fazit
 
 Die Diagnose ist nicht „zu wenig Wind“. Sie ist:
 
