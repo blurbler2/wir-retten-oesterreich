@@ -169,6 +169,13 @@ zehn Mythen, Klimarat-Mapping, Zahlen für die Verteidigung.
 
 ---
 
+## KI-Hinweis
+
+Für dieses Projekt wurden KI-Werkzeuge für Recherche, Code, Text und Grafiken
+verwendet. Die Inhalte wurden redaktionell geprüft; alle Modellzahlen sind über
+das offene Repo und `annahmen.yaml` reproduzierbar. Fehler bitte als
+[GitHub-Issue](https://github.com/blurbler2/wir-retten-oesterreich/issues) melden.
+
 ## Daten und Methode
 
 - **Basisjahr 2025**, soweit verfügbar: BMWET, *Energie in Österreich 2026 – Zahlen,
