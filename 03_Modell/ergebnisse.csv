@@ -1,0 +1,45 @@
+Szenario,Kennzahl,Wert
+G1,Endenergie inkl. Umgebungswärme (TWh),157.5
+G1,Endenergie bezahlt (TWh),135.5
+G1,Reduktion vs. 2025 (%),52.15
+G1,Direktstrom (TWh),110.5
+G1,Stromnachfrage brutto (TWh),131.19
+G1,Heimische Erzeugung (TWh),121.0
+G1,Nettoimport Strom (TWh),10.19
+G1,Importquote Strom (%),7.76
+G1,H2-Bedarf (TWh),11.0
+G1,H2-Import (TWh),2.0
+G1,Winterlücke (TWh),23.02
+G1,Sommerüberschuss (TWh),12.83
+G1,Max. Monatsdefizit (TWh),6.54
+G1,Max. Defizitleistung (GW),8.96
+G1,Investitionen (Mrd. EUR),143.97
+G1,Jahreskosten (Mrd. EUR/a),13.75
+G1,Importquote Endenergie (%),13.13
+G1,"Spitzenlast (GW, Schätzung)",23.96
+G1,Investition je Kopf (EUR/a),632.81
+G1,CO2 Verbrennung (Mt),1.39
+G1,Restemissionen (Mt),8.2
+G1,CO2 brutto (Mt),9.59
+G2,Endenergie inkl. Umgebungswärme (TWh),167.5
+G2,Endenergie bezahlt (TWh),147.5
+G2,Reduktion vs. 2025 (%),47.91
+G2,Direktstrom (TWh),102.5
+G2,Stromnachfrage brutto (TWh),125.99
+G2,Heimische Erzeugung (TWh),113.0
+G2,Nettoimport Strom (TWh),12.99
+G2,Importquote Strom (%),10.31
+G2,H2-Bedarf (TWh),20.0
+G2,H2-Import (TWh),9.0
+G2,Winterlücke (TWh),23.09
+G2,Sommerüberschuss (TWh),10.1
+G2,Max. Monatsdefizit (TWh),6.42
+G2,Max. Defizitleistung (GW),8.79
+G2,Investitionen (Mrd. EUR),119.67
+G2,Jahreskosten (Mrd. EUR/a),13.59
+G2,Importquote Endenergie (%),23.28
+G2,"Spitzenlast (GW, Schätzung)",23.01
+G2,Investition je Kopf (EUR/a),526.02
+G2,CO2 Verbrennung (Mt),2.92
+G2,Restemissionen (Mt),6.7
+G2,CO2 brutto (Mt),9.62

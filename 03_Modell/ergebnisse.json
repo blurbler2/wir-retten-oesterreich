@@ -1,0 +1,456 @@
+{
+  "kennzahlen": {
+    "G1": {
+      "Endenergie inkl. Umgebungswärme (TWh)": 157.5,
+      "Endenergie bezahlt (TWh)": 135.5,
+      "Reduktion vs. 2025 (%)": 52.14550591559244,
+      "Direktstrom (TWh)": 110.5,
+      "Stromnachfrage brutto (TWh)": 131.1851923076923,
+      "Heimische Erzeugung (TWh)": 121.0,
+      "Nettoimport Strom (TWh)": 10.18519230769229,
+      "Importquote Strom (%)": 7.763980163098837,
+      "H2-Bedarf (TWh)": 11.0,
+      "H2-Import (TWh)": 2.0,
+      "Winterlücke (TWh)": 23.018593256208614,
+      "Sommerüberschuss (TWh)": 12.833400948516294,
+      "Max. Monatsdefizit (TWh)": 6.539374892712064,
+      "Max. Defizitleistung (GW)": 8.958047798235704,
+      "Investitionen (Mrd. EUR)": 143.96501035196687,
+      "Jahreskosten (Mrd. EUR/a)": 13.752310166314224,
+      "Importquote Endenergie (%)": 13.133455433455422,
+      "Spitzenlast (GW, Schätzung)": 23.960765718299964,
+      "Investition je Kopf (EUR/a)": 632.8132323163378,
+      "CO2 Verbrennung (Mt)": 1.3900000000000001,
+      "Restemissionen (Mt)": 8.2,
+      "CO2 brutto (Mt)": 9.59
+    },
+    "G2": {
+      "Endenergie inkl. Umgebungswärme (TWh)": 167.5,
+      "Endenergie bezahlt (TWh)": 147.5,
+      "Reduktion vs. 2025 (%)": 47.90746953911354,
+      "Direktstrom (TWh)": 102.5,
+      "Stromnachfrage brutto (TWh)": 125.99134615384614,
+      "Heimische Erzeugung (TWh)": 113.0,
+      "Nettoimport Strom (TWh)": 12.991346153846138,
+      "Importquote Strom (%)": 10.311300379299544,
+      "H2-Bedarf (TWh)": 20.0,
+      "H2-Import (TWh)": 9.0,
+      "Winterlücke (TWh)": 23.09257243153293,
+      "Sommerüberschuss (TWh)": 10.101226277686767,
+      "Max. Monatsdefizit (TWh)": 6.417533339423669,
+      "Max. Defizitleistung (GW)": 8.79114156085434,
+      "Investitionen (Mrd. EUR)": 119.67060041407868,
+      "Jahreskosten (Mrd. EUR/a)": 13.591003854803251,
+      "Importquote Endenergie (%)": 23.2784156142365,
+      "Spitzenlast (GW, Schätzung)": 23.012118018967332,
+      "Investition je Kopf (EUR/a)": 526.0246172047414,
+      "CO2 Verbrennung (Mt)": 2.92,
+      "Restemissionen (Mt)": 6.699999999999999,
+      "CO2 brutto (Mt)": 9.62
+    }
+  },
+  "monatsbilanz": {
+    "G1": [
+      {
+        "Monat": "J",
+        "Nachfrage": 14.23,
+        "Dargebot": 7.69,
+        "Residuallast": 6.54,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 6.54,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "F",
+        "Nachfrage": 13.34,
+        "Dargebot": 8.26,
+        "Residuallast": 5.08,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 5.08,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "M",
+        "Nachfrage": 12.01,
+        "Dargebot": 9.67,
+        "Residuallast": 2.33,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 2.33,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "A",
+        "Nachfrage": 10.45,
+        "Dargebot": 11.1,
+        "Residuallast": -0.65,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "M",
+        "Nachfrage": 9.34,
+        "Dargebot": 12.45,
+        "Residuallast": -3.11,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 0.77
+      },
+      {
+        "Monat": "J",
+        "Nachfrage": 8.67,
+        "Dargebot": 12.89,
+        "Residuallast": -4.22,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 4.22
+      },
+      {
+        "Monat": "J",
+        "Nachfrage": 8.67,
+        "Dargebot": 12.56,
+        "Residuallast": -3.89,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 3.89
+      },
+      {
+        "Monat": "A",
+        "Nachfrage": 8.67,
+        "Dargebot": 11.62,
+        "Residuallast": -2.94,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 2.94
+      },
+      {
+        "Monat": "S",
+        "Nachfrage": 9.34,
+        "Dargebot": 10.35,
+        "Residuallast": -1.01,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 1.01
+      },
+      {
+        "Monat": "O",
+        "Nachfrage": 10.45,
+        "Dargebot": 9.05,
+        "Residuallast": 1.4,
+        "Speicherhydro": 1.4,
+        "Restdefizit": 0.0,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "N",
+        "Nachfrage": 12.01,
+        "Dargebot": 7.86,
+        "Residuallast": 4.15,
+        "Speicherhydro": 1.6,
+        "Restdefizit": 2.54,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "D",
+        "Nachfrage": 14.01,
+        "Dargebot": 7.49,
+        "Residuallast": 6.52,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 6.52,
+        "Überschuss": 0.0
+      }
+    ],
+    "G2": [
+      {
+        "Monat": "J",
+        "Nachfrage": 13.67,
+        "Dargebot": 7.25,
+        "Residuallast": 6.42,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 6.42,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "F",
+        "Nachfrage": 12.81,
+        "Dargebot": 7.72,
+        "Residuallast": 5.09,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 5.09,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "M",
+        "Nachfrage": 11.53,
+        "Dargebot": 8.98,
+        "Residuallast": 2.55,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 2.55,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "A",
+        "Nachfrage": 10.04,
+        "Dargebot": 10.29,
+        "Residuallast": -0.26,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "M",
+        "Nachfrage": 8.97,
+        "Dargebot": 11.55,
+        "Residuallast": -2.58,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "J",
+        "Nachfrage": 8.33,
+        "Dargebot": 12.01,
+        "Residuallast": -3.68,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 3.52
+      },
+      {
+        "Monat": "J",
+        "Nachfrage": 8.33,
+        "Dargebot": 11.71,
+        "Residuallast": -3.39,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 3.39
+      },
+      {
+        "Monat": "A",
+        "Nachfrage": 8.33,
+        "Dargebot": 10.83,
+        "Residuallast": -2.5,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 2.5
+      },
+      {
+        "Monat": "S",
+        "Nachfrage": 8.97,
+        "Dargebot": 9.66,
+        "Residuallast": -0.69,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 0.0,
+        "Überschuss": 0.69
+      },
+      {
+        "Monat": "O",
+        "Nachfrage": 10.04,
+        "Dargebot": 8.49,
+        "Residuallast": 1.55,
+        "Speicherhydro": 1.55,
+        "Restdefizit": 0.0,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "N",
+        "Nachfrage": 11.53,
+        "Dargebot": 7.42,
+        "Residuallast": 4.11,
+        "Speicherhydro": 1.45,
+        "Restdefizit": 2.66,
+        "Überschuss": 0.0
+      },
+      {
+        "Monat": "D",
+        "Nachfrage": 13.45,
+        "Dargebot": 7.08,
+        "Residuallast": 6.38,
+        "Speicherhydro": 0.0,
+        "Restdefizit": 6.38,
+        "Überschuss": 0.0
+      }
+    ]
+  },
+  "kosten": {
+    "G1": [
+      {
+        "Posten": "Wasserkraft (Zubau 4.5 TWh)",
+        "Investition Mrd. EUR": 3.0,
+        "Jahreskosten Mrd. EUR/a": 0.194
+      },
+      {
+        "Posten": "Wind (Zubau 19.5 TWh)",
+        "Investition Mrd. EUR": 12.717,
+        "Jahreskosten Mrd. EUR/a": 1.157
+      },
+      {
+        "Posten": "PV (Zubau 29.9 TWh)",
+        "Investition Mrd. EUR": 19.933,
+        "Jahreskosten Mrd. EUR/a": 1.596
+      },
+      {
+        "Posten": "Biomasse (Zubau 0.4 TWh)",
+        "Investition Mrd. EUR": 0.2,
+        "Jahreskosten Mrd. EUR/a": 0.02
+      },
+      {
+        "Posten": "Batterien (40 GWh)",
+        "Investition Mrd. EUR": 12.8,
+        "Jahreskosten Mrd. EUR/a": 1.361
+      },
+      {
+        "Posten": "Elektrolyse (9 TWh H2)",
+        "Investition Mrd. EUR": 2.314,
+        "Jahreskosten Mrd. EUR/a": 0.232
+      },
+      {
+        "Posten": "Netzausbau",
+        "Investition Mrd. EUR": 16.0,
+        "Jahreskosten Mrd. EUR/a": 1.135
+      },
+      {
+        "Posten": "Gebäudesanierung",
+        "Investition Mrd. EUR": 55.0,
+        "Jahreskosten Mrd. EUR/a": 3.902
+      },
+      {
+        "Posten": "Wärmepumpen (Mehrkosten)",
+        "Investition Mrd. EUR": 14.0,
+        "Jahreskosten Mrd. EUR/a": 0.993
+      },
+      {
+        "Posten": "Sonstiges (Speicher, H2, Digitalisierung)",
+        "Investition Mrd. EUR": 8.0,
+        "Jahreskosten Mrd. EUR/a": 0.568
+      },
+      {
+        "Posten": "Importe (Betrieb)",
+        "Investition Mrd. EUR": 0.0,
+        "Jahreskosten Mrd. EUR/a": 2.594
+      }
+    ],
+    "G2": [
+      {
+        "Posten": "Wasserkraft (Zubau 4.5 TWh)",
+        "Investition Mrd. EUR": 3.0,
+        "Jahreskosten Mrd. EUR/a": 0.194
+      },
+      {
+        "Posten": "Wind (Zubau 15.5 TWh)",
+        "Investition Mrd. EUR": 10.109,
+        "Jahreskosten Mrd. EUR/a": 0.919
+      },
+      {
+        "Posten": "PV (Zubau 23.9 TWh)",
+        "Investition Mrd. EUR": 15.933,
+        "Jahreskosten Mrd. EUR/a": 1.275
+      },
+      {
+        "Posten": "Biomasse (Zubau 0.4 TWh)",
+        "Investition Mrd. EUR": 0.2,
+        "Jahreskosten Mrd. EUR/a": 0.02
+      },
+      {
+        "Posten": "Batterien (30 GWh)",
+        "Investition Mrd. EUR": 9.6,
+        "Jahreskosten Mrd. EUR/a": 1.021
+      },
+      {
+        "Posten": "Elektrolyse (11 TWh H2)",
+        "Investition Mrd. EUR": 2.829,
+        "Jahreskosten Mrd. EUR/a": 0.284
+      },
+      {
+        "Posten": "Netzausbau",
+        "Investition Mrd. EUR": 12.0,
+        "Jahreskosten Mrd. EUR/a": 0.851
+      },
+      {
+        "Posten": "Gebäudesanierung",
+        "Investition Mrd. EUR": 45.0,
+        "Jahreskosten Mrd. EUR/a": 3.193
+      },
+      {
+        "Posten": "Wärmepumpen (Mehrkosten)",
+        "Investition Mrd. EUR": 12.0,
+        "Jahreskosten Mrd. EUR/a": 0.851
+      },
+      {
+        "Posten": "Sonstiges (Speicher, H2, Digitalisierung)",
+        "Investition Mrd. EUR": 9.0,
+        "Jahreskosten Mrd. EUR/a": 0.639
+      },
+      {
+        "Posten": "Importe (Betrieb)",
+        "Investition Mrd. EUR": 0.0,
+        "Jahreskosten Mrd. EUR/a": 4.343
+      }
+    ]
+  },
+  "sensitivitaet": [
+    {
+      "Szenario": "G1",
+      "Fall": "Basis",
+      "Winterlücke (TWh)": 23.02,
+      "Stromimport (TWh)": 10.19,
+      "Jahreskosten (Mrd. EUR/a)": 13.75,
+      "H2-Import (TWh)": 2.0
+    },
+    {
+      "Szenario": "G1",
+      "Fall": "Nachfrage +10 %",
+      "Winterlücke (TWh)": 31.01,
+      "Stromimport (TWh)": 23.3,
+      "Jahreskosten (Mrd. EUR/a)": 14.75,
+      "H2-Import (TWh)": 2.2
+    },
+    {
+      "Szenario": "G1",
+      "Fall": "Schwaches Wind-/PV-Jahr (-15 %)",
+      "Winterlücke (TWh)": 31.38,
+      "Stromimport (TWh)": 27.29,
+      "Jahreskosten (Mrd. EUR/a)": 14.98,
+      "H2-Import (TWh)": 2.0
+    },
+    {
+      "Szenario": "G1",
+      "Fall": "Kein H2-Import",
+      "Winterlücke (TWh)": 24.9,
+      "Stromimport (TWh)": 13.43,
+      "Jahreskosten (Mrd. EUR/a)": 14.0,
+      "H2-Import (TWh)": 0.0
+    },
+    {
+      "Szenario": "G2",
+      "Fall": "Basis",
+      "Winterlücke (TWh)": 23.09,
+      "Stromimport (TWh)": 12.99,
+      "Jahreskosten (Mrd. EUR/a)": 13.59,
+      "H2-Import (TWh)": 9.0
+    },
+    {
+      "Szenario": "G2",
+      "Fall": "Nachfrage +10 %",
+      "Winterlücke (TWh)": 31.35,
+      "Stromimport (TWh)": 25.59,
+      "Jahreskosten (Mrd. EUR/a)": 14.57,
+      "H2-Import (TWh)": 9.9
+    },
+    {
+      "Szenario": "G2",
+      "Fall": "Schwaches Wind-/PV-Jahr (-15 %)",
+      "Winterlücke (TWh)": 31.28,
+      "Stromimport (TWh)": 28.59,
+      "Jahreskosten (Mrd. EUR/a)": 14.73,
+      "H2-Import (TWh)": 9.0
+    },
+    {
+      "Szenario": "G2",
+      "Fall": "Kein H2-Import",
+      "Winterlücke (TWh)": 32.81,
+      "Stromimport (TWh)": 27.6,
+      "Jahreskosten (Mrd. EUR/a)": 14.73,
+      "H2-Import (TWh)": 0.0
+    }
+  ]
+}
