@@ -43,7 +43,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 6. **Das Regal ist leer.** 36 GW PV, 10 GW Batterien und 1,3 Mio. Wärmepumpen brauchen eine Steuer-, Mess- und Cybersecurity-Schicht, die es heute nicht massentauglich gibt. Wer nur Module zählt, übersieht die Hälfte des Systems.
 7. **2030 ist die Deadline, nicht 2050.** PV muss 2 GW/a, Wind 0,7 GW/a, Wärmepumpen 60.000/a zubauen – doppelt bis dreimal so schnell wie historisch. Der Engpass ist die Genehmigung, nicht die Technologie.
 8. **Anpassung ist die Versicherung.** Österreich ist bereits ~3,1 °C über vorindustriell; Schäden ~2 Mrd. €/a, Tendenz 10 Mrd. €/a. Ohne Anpassung ist die Energiewende nicht finanzierbar.
-9. **Die Jahresbilanz lügt über die Leistung.** Die Stundensimulation zeigt: 9 GW Import decken die Energie, aber nicht die Spitze. 3,4 TWh Lastabwurf; 15 GW oder 3 TWh H₂ + Demand Response sind nötig.
+9. **Die Jahresbilanz lügt über die Leistung.** Die Stundensimulation zeigt: 9 GW Import decken die Energie, aber nicht die Spitze. 3,4 TWh Lastabwurf; 12–15 GW plus 3 TWh H₂ und 3 GW Demand Response sind nötig. DR ist Peak-Shaving, kein Ersatz.
 
 ---
 
@@ -60,7 +60,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   README.md                     Kurzfassung des Plans
   01_Diagnose.md                Das Problem in Zahlen
   02_Plan-2040.md               Zielszenario, Mengen, Leistung, Speicher
-  03_Massnahmen.md              12 Maßnahmen mit Akteur, Kosten, Rechtsgrundlage
+  03_Massnahmen.md              16 Maßnahmen mit Akteur, Kosten, Rechtsgrundlage
   04_Finanzierung.md            Wer zahlt, was es kostet, was es einbringt
   05_Risiken.md                 Risikomatrix und Gegenmaßnahmen
   06_Verteidigung.md            20 Angriffe und belastbare Antworten

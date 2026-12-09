@@ -1,4 +1,4 @@
-# 03 Maßnahmen — 15 Hebel, ein Plan
+# 03 Maßnahmen — 16 Hebel, ein Plan
 
 Jede Maßnahme hat: **Ziel, Menge, Kosten, Akteur, Rechtsgrundlage, KPI**.
 Die Kosten sind Größenordnungen aus dem Modell (CAPEX bis 2050, annualisiert
@@ -26,6 +26,7 @@ schuld ist.
 | 13 | Steuerbarkeit + Cybersecurity | Millionen Geräte ansteuerbar | 2–3 Mrd. € | Enabler |
 | 14 | Suffizienz + graue Energie | −14 Mt CO₂e einmalig | 2 Mrd. € | −14 Mt (grau) |
 | 15 | Klimaanpassung | Schäden 2 → <5 Mrd. €/a | 2,3 Mrd. €/a | Resilienz |
+| 16 | Demand Response | 3 GW Peak-Shaving | 1–2 Mrd. € | Enabler |
 
 Die Summen überlappen sich (eine Wärmepumpe ist Effizienz **und**
 Elektrifizierung). Die Tabelle ist eine Kommunikationshilfe, keine
@@ -406,6 +407,30 @@ Emissionen in die Produktion und nennen es Klimaschutz.
 
 **Das ist zusätzlich zum 144-Mrd.-€-Mitigationsbudget.** Es ist die
 Versicherung der Energiewende – und billiger als die Schäden.
+
+---
+
+## 16. Demand Response
+
+**Ziel:** 3 GW flexible Last, 24 GWh Tagespuffer; Peak-Shaving, PV-Integration,
+Importrampen glätten. **Kein Ersatz für Import oder Saisonspeicher.**
+
+| Quelle | Potenzial | Reaktionszeit |
+|---|---:|---|
+| Industrie (Aluminium, Papier, Zement, Kälte) | 1,0–1,5 GW | Minuten–Stunden |
+| Wärmepumpen + thermische Speicher | 0,8–1,0 GW | Minuten |
+| E-Autos (smart charging) | 1,0–1,5 GW | Minuten |
+| Gewerbe/Kühlung | 0,5 GW | Minuten |
+
+**Kosten:** 1–2 Mrd. € (Steuerung, Smart Meter, Anreize, Aggregation).
+**Akteur:** Netzbetreiber, Aggregatoren, Industrie, Haushalte.
+**Rechtsgrundlage:** ElWOG/ElWG, TAEV, NC DCC, §14a-ähnliche Regelung.
+**KPI:** GW, GWh, Reaktionszeit, Peak-Reduktion, Importrampen.
+
+**Befund der Stundensimulation:** 3 GW / 24 GWh verschieben 0,15 TWh und
+senken den Lastabwurf kaum (3,39 → 3,38). In der Dunkelflaute gibt es keinen
+Überschuss zum Verschieben. DR ist **Peak-Shaving**, kein Winterreserve-
+Ersatz. Trotzdem: 3 GW weniger Spitze sparen Netz- und Importkapazität.
 
 ---
 

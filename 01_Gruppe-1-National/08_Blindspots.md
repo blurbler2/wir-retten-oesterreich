@@ -372,10 +372,14 @@ Die stündliche Simulation mit ERA5-Wetter 2024 (Kapitel
 | 15 GW + 3 TWh H₂ | 0,15 TWh | 128 | 3,3 GW |
 | 14-Tage-Stress, 9 GW | **4,8 TWh** | 1.169 | 13,6 GW |
 | 14-Tage-Stress, 2 GW | **17,0 TWh** | 2.337 | 20,6 GW |
+| 3 GW DR, 24 GWh | 3,38 TWh | 1.003 | 9,3 GW |
+| 3 GW DR, 100 GWh | 3,37 TWh | 1.003 | 9,3 GW |
 
-**Die Korrektur:** 9 GW Import sind zu wenig. Der Plan braucht **12–15 GW**
-oder **3 TWh H₂ + 2–3 GW Demand Response**. Eine europaweite 14-Tage-
-Dunkelflaute ist der echte Stress – dann helfen Importe nicht.
+**Die Korrektur:** 9 GW Import sind zu wenig. Der Plan braucht **12–15 GW**,
+**3 TWh H₂** und **3 GW Demand Response**. DR ist **Peak-Shaving**, kein
+Ersatz: 3 GW/24 GWh verschieben nur 0,15 TWh, weil in der Dunkelflaute kein
+Überschuss zum Verschieben da ist. Eine europaweite 14-Tage-Dunkelflaute ist
+der echte Stress – dann helfen Importe nicht.
 
 ---
 

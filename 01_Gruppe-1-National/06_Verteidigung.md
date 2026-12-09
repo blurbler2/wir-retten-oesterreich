@@ -330,8 +330,10 @@ vergüten.
 **Antwort:** Richtig. Die Stundensimulation mit ERA5-Wetter 2024 zeigt:
 9 GW + 1,5 TWh H₂ → **3,4 TWh Lastabwurf** (1.007 h, Spitze 9,3 GW).
 Mit **15 GW** sind es **0,16 TWh**. Deshalb fordern wir **12–15 GW
-Grenzkuppel** oder **3 TWh H₂ + 2–3 GW Demand Response**. Die Jahresbilanz
-war richtig, die Leistungsbilanz war zu optimistisch.
+Grenzkuppel**, **3 TWh H₂** und **3 GW Demand Response**. DR allein hilft
+nicht: 3 GW/24 GWh verschieben nur 0,15 TWh, weil in der Dunkelflaute nichts
+zu verschieben ist. Die Jahresbilanz war richtig, die Leistungsbilanz war zu
+optimistisch.
 
 **Konzession:** 15 GW sind nur mit europäischer Kooperation und Netzausbau
 möglich. Genau deshalb ist G1 keine Autarkie.

@@ -55,6 +55,26 @@ die **Physik der Bilanz**, nicht die Netzsicherheit im Detail.
 | Max. Lastabwurf (GW) | 9,33 | 3,33 | 9,33 | 3,33 |
 | Importe (TWh) | 16,4 | 19,6 | 15,7 | 18,6 |
 
+### Demand Response: 3 GW, 24 GWh
+
+DR wird als virtueller Speicher modelliert: Last wird verschoben, nicht
+abgeschaltet. 3 GW, 24 GWh Tagespuffer, 90 % Effizienz.
+
+| Kennzahl | A 9 GW | A2 + DR | N + DR 100 GWh | L + 3 TWh H₂ + DR |
+|---|---:|---:|---:|---:|
+| Lastabwurf (TWh) | 3,39 | 3,38 | 3,37 | 3,06 |
+| Max. Lastabwurf (GW) | 9,33 | 9,33 | 9,33 | 9,33 |
+| DR-Entlastung (TWh) | 0,00 | 0,15 | 0,34 | 0,15 |
+
+**Befund:** DR verschiebt **0,15–0,34 TWh**, senkt den Lastabwurf aber kaum
+(3,39 → 3,37). Der Grund ist physikalisch: In einer Dunkelflaute gibt es
+keinen Überschuss, den man verschieben könnte. DR ist ein
+**Leistungs-/Peak-Werkzeug**, kein Energie- oder Saisonspeicher.
+
+**Trotzdem sinnvoll:** 3 GW DR senken die Spitzenlast, helfen bei der
+PV-Mittagsspitze, reduzieren Importrampen und Kosten. Aber sie ersetzen
+**nicht** die 12–15 GW Importkapazität oder 3 TWh H₂.
+
 ### Stress: 14 Tage Dunkelflaute
 
 Annahme: 10.–24. Jänner, Wind/PV auf 10 % reduziert, Kälte +15 %, Import
@@ -73,7 +93,7 @@ begrenzt.
 
 ---
 
-## 3. Die fünf Erkenntnisse
+## 3. Die sechs Erkenntnisse
 
 ### 1. Die Jahresenergie stimmt – die Leistung nicht
 
@@ -100,10 +120,16 @@ Mit 9 GW Import bleiben in einem 14-Tage-Stress **4,8 TWh** ungedeckt; mit
 2 GW sind es **17 TWh**. Das ist kein Wetterjahr-Problem, sondern ein
 **europäisches Korrelationsproblem**: Wenn halb Europa gleichzeitig
 Dunkelflaute hat, helfen Importe nicht. Dagegen braucht es:
-**5–8 TWh H₂-Speicher**, Nachfrageflexibilität (2–3 GW) und eine
-**gesicherte Reserve** (Gasturbinen auf Biomethan/H₂).
+**5–8 TWh H₂-Speicher**, **15+ GW Import** und eine **gesicherte Reserve**
+(Gasturbinen auf Biomethan/H₂). DR hilft nur am Rand.
 
-### 5. Speicher sind saisonal, nicht nur täglich
+### 5. Demand Response ist Leistung, nicht Energie
+
+3 GW DR mit 24 GWh Puffer verschieben 0,15 TWh; selbst 100 GWh ändern den
+Lastabwurf nur um 0,02 TWh. In der Dunkelflaute gibt es nichts zu verschieben.
+DR ist **Peak-Shaving**, kein Winterreserve-Ersatz.
+
+### 6. Speicher sind saisonal, nicht nur täglich
 
 Die Speichergrafik zeigt: Hydro füllt sich im Frühjahr, ist im November leer;
 H₂ füllt sich im Sommer, ist im November leer. **Die Speicher sind im
@@ -116,7 +142,8 @@ kein saisonaler Speicher – sie sind ein Puffer.
 
 | Position | Bisher | Neu |
 |---|---|---|
-| Importkapazität | 9–10 GW | **12–15 GW** (oder 3 TWh H₂ + 2–3 GW Demand Response) |
+| Importkapazität | 9–10 GW | **12–15 GW** (DR ersetzt sie nicht) |
+| Demand Response | nicht modelliert | **3 GW / 24 GWh** für Peak-Shaving |
 | H₂-Reserve | 1–2 TWh | **3 TWh** (Stress: 5–8 TWh) |
 | Winterlücke | 23 TWh | 23 TWh **Energie**, aber **20,6 GW Residuallast** |
 | Lastabwurf | nicht quantifiziert | 3,4 TWh bei 9 GW; 0,2 TWh bei 15 GW |
@@ -126,6 +153,11 @@ kein saisonaler Speicher – sie sind ein Puffer.
 Die Stundensimulation zeigt, dass sie zu knapp ist. Wer 9 GW baut, plant
 **3,4 TWh Lastabwurf** ein – das ist kein Blackout, aber Abschaltung von
 Industrie, Wärmepumpen oder E-Autos. Das muss man ehrlich sagen.
+
+**DR ist kein Ersatz:** 3 GW Demand Response sind für den Peak sinnvoll,
+aber sie verschieben nur 0,15 TWh. Wer DR als Winterreserve verkauft,
+macht dieselbe Rechnung wie bei „Speicher löst den Winter“ – nur mit anderen
+Worten.
 
 ---
 

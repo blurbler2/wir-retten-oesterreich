@@ -199,6 +199,9 @@ class Params:
     electrolyzer_eff: float = 0.65
     pv_twh: float = 38.0
     wind_twh: float = 28.0
+    dr_gw: float = 0.0
+    dr_gwh: float = 0.0
+    dr_eff: float = 0.90
 
 
 def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
@@ -217,6 +220,8 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
     cap_b = prm.battery_gwh
     soc_h2 = prm.h2_twh * 1000                       # GWh
     cap_h2 = prm.h2_twh * 1000
+    soc_dr = 0.5 * prm.dr_gwh                        # GWh
+    cap_dr = prm.dr_gwh
 
     imp = np.zeros(n)
     exp = np.zeros(n)
@@ -225,9 +230,12 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
     dis_h = np.zeros(n)
     dis_b = np.zeros(n)
     dis_h2 = np.zeros(n)
+    dis_dr = np.zeros(n)
+    chg_dr = np.zeros(n)
     soc_h_arr = np.zeros(n)
     soc_b_arr = np.zeros(n)
     soc_h2_arr = np.zeros(n)
+    soc_dr_arr = np.zeros(n)
 
     for i in range(n):
         r = residual[i]
@@ -253,6 +261,18 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
             soc_b += c * prm.battery_eff
             r += c
 
+        # Demand Response: virtueller Speicher (Last verschieben, nicht abschalten)
+        if prm.dr_gw > 0 and r > 0:
+            d = min(r, soc_dr * prm.dr_eff, prm.dr_gw)
+            soc_dr -= d / prm.dr_eff
+            dis_dr[i] = d
+            r -= d
+        elif prm.dr_gw > 0 and r < 0:
+            c = min(-r, prm.dr_gw, (cap_dr - soc_dr) / prm.dr_eff)
+            soc_dr += c * prm.dr_eff
+            chg_dr[i] = c
+            r += c
+
         if r > 0 and prm.h2_twh > 0:
             d = min(r, soc_h2 * prm.h2_eff, prm.h2_ccgt_gw)
             soc_h2 -= d / prm.h2_eff
@@ -274,14 +294,17 @@ def dispatch(p: pd.DataFrame, demand: pd.Series, prm: Params = Params()):
         soc_h_arr[i] = soc_h
         soc_b_arr[i] = soc_b
         soc_h2_arr[i] = soc_h2
+        soc_dr_arr[i] = soc_dr
 
     return pd.DataFrame({
         "time": p["time"], "demand": demand.to_numpy(),
         "wind": wind, "pv": pv, "hydro_ror": ror, "bio": bio,
         "must": must, "residual": residual,
         "hydro": dis_h, "battery": dis_b, "h2": dis_h2,
+        "dr": dis_dr, "dr_charge": chg_dr,
         "import": imp, "export": exp, "curtail": curt, "unmet": unmet,
-        "soc_hydro": soc_h_arr, "soc_battery": soc_b_arr, "soc_h2": soc_h2_arr,
+        "soc_hydro": soc_h_arr, "soc_battery": soc_b_arr,
+        "soc_h2": soc_h2_arr, "soc_dr": soc_dr_arr,
     })
 
 
@@ -350,6 +373,8 @@ def metrics(d: pd.DataFrame) -> dict[str, float]:
         "Min. Batterie-SOC (GWh)": max(0.0, d["soc_battery"].min()),
         "Min. H2-SOC (GWh)": max(0.0, d["soc_h2"].min()),
         "H2-Strom (TWh)": d["h2"].sum() / 1000,
+        "DR-Entlastung (TWh)": d["dr"].sum() / 1000,
+        "DR-Ladung (TWh)": d["dr_charge"].sum() / 1000,
     }
 
 
@@ -372,6 +397,10 @@ def main() -> None:
         "I 3 TWh H2": Params(import_cap_gw=9.0, h2_twh=3.0),
         "J 15 GW + 3 TWh H2": Params(import_cap_gw=15.0, h2_twh=3.0),
         "K Stress 14 d, 9 GW + 3 TWh": Params(import_cap_gw=9.0, h2_twh=3.0),
+        "A2 9 GW + DR": Params(import_cap_gw=9.0, dr_gw=3.0, dr_gwh=24.0),
+        "L 9 GW + 3 TWh H2 + DR": Params(import_cap_gw=9.0, h2_twh=3.0,
+                                          dr_gw=3.0, dr_gwh=24.0),
+        "N 9 GW + DR 100 GWh": Params(import_cap_gw=9.0, dr_gw=3.0, dr_gwh=100.0),
     }
     # Stress: 14 Tage Dunkelflaute (Wind/PV 10 %), Kälte +15 %, Import 2 GW
     stress = p.copy()
@@ -382,11 +411,13 @@ def main() -> None:
     demand_stress[mask] *= 1.15
     scenarios["F Stress 14 d (2 GW)"] = Params(import_cap_gw=2.0)
     scenarios["G Stress 14 d (9 GW)"] = Params(import_cap_gw=9.0)
+    scenarios["M Stress 2 GW + DR"] = Params(import_cap_gw=2.0, dr_gw=3.0, dr_gwh=24.0)
+    scenarios["O Stress 2 GW + DR 100"] = Params(import_cap_gw=2.0, dr_gw=3.0, dr_gwh=100.0)
 
     rows = []
     results = {}
     for name, prm in scenarios.items():
-        if name.startswith(("F ", "G ", "K ")):
+        if name.startswith(("F ", "G ", "K ", "M ", "O ")):
             d = dispatch(stress, demand_stress, prm)
         else:
             d = dispatch(p, demand, prm)

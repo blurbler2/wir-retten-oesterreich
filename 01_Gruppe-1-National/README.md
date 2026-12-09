@@ -75,7 +75,7 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 |---|---|
 | `01_Diagnose.md` | Das Problem in Zahlen, fünf Diagnosen, fünf Irrtümer |
 | `02_Plan-2040.md` | Zielszenario, Erzeugung, Leistung, Speicher, Sektoren, Zeitplan |
-| `03_Massnahmen.md` | 12 Maßnahmen mit Akteur, Kosten, Rechtsgrundlage, KPI |
+| `03_Massnahmen.md` | 16 Maßnahmen mit Akteur, Kosten, Rechtsgrundlage, KPI |
 | `04_Finanzierung.md` | 144 Mrd. €, wer zahlt, was zurückkommt |
 | `05_Risiken.md` | Risikomatrix, Sensitivitäten, Gegenmaßnahmen |
 | `06_Verteidigung.md` | 25 Angriffe und Antworten |

@@ -209,6 +209,7 @@ die ehrliche Grenze.
 | Last | 131,2 TWh, Peak ~25 GW | Temperatur + Tagesgang + Industrie + EV |
 | Speicher | Hydro 3 TWh/6 GW, Batterie 40 GWh/10 GW, H₂ 1,5 TWh/2 GW | konservativ |
 | Import | 9/15/2/0 GW | Szenarien |
+| Demand Response | 3 GW, 24 GWh, 90 % | Peak-Shaving; kein Saisonspeicher |
 | Dispatch | Must-run → Hydro → Batterie → H₂ → Import → Lastabwurf | keine Nachfrageflexibilität |
 
 **Grenzen:** ein Wetterjahr, keine Netzengpässe, keine Intraday-Märkte, keine

@@ -124,9 +124,10 @@ Gesundheit; Anpassung als Pflichtteil jedes Infrastrukturprojekts.
 **3,4 TWh Lastabwurf** (1.007 h, Spitze 9,3 GW). Mit 15 GW sinkt er auf
 0,16 TWh. Eine 14-Tage-Dunkelflaute mit 9 GW hinterlässt 4,8 TWh ungedeckt.
 
-**Gegenmaßnahme:** 12–15 GW Grenzkuppel, 3 TWh H₂, 2–3 GW Demand Response;
-Stressfall mit 5–8 TWh H₂. **Das ist die wichtigste quantitative Korrektur
-des Plans.**
+**Gegenmaßnahme:** 12–15 GW Grenzkuppel, 3 TWh H₂, 3 GW Demand Response.
+DR ist Peak-Shaving, **kein Ersatz** für Import oder Saisonspeicher
+(3 GW/24 GWh verschieben nur 0,15 TWh). Stressfall mit 5–8 TWh H₂.
+**Das ist die wichtigste quantitative Korrektur des Plans.**
 
 ---
 
