@@ -566,9 +566,9 @@ def slide_sources(prs, n):
     rule(s)
     rows = [
         ["Zahl", "Quelle"],
-        ["292,8 TWh; 64 %; 12,7 Mrd. €", "BMWET, Energie in Österreich 2026"],
-        ["121 TWh; 13,9 Mrd. €/a", "eigenes Modell, 03_Modell/"],
-        ["1,5 TWh Lastabwurf", "ERA5 2024, 9 Standorte, 9 GW Import"],
+        ["292,8 TWh; 64 %; 12,7 Mrd. €", "BMWET 2026 (Datenjahr 2025)"],
+        ["121 TWh; 13,9 Mrd. €/a", "eigenes Modell, annahmen.yaml"],
+        ["1,49 TWh Lastabwurf; 501 h", "ERA5 1995–2024, 9 Standorte, 9 GW"],
         ["5,29 Mio. Pkw; 573/1.000", "Statistik Austria, Kfz-Bestand 2025"],
         ["19 Mrd. € externe Kosten", "VCÖ 2022"],
         ["93 Empfehlungen", "Klimarat der Bürger:innen 2022"],
@@ -576,20 +576,26 @@ def slide_sources(prs, n):
     table(s, rows, 0.7, 1.95, 8.3, 3.6, [4.2, 4.1], font_size=11)
     textbox(s, 9.3, 1.95, 3.2, 0.4, "Grenzen", size=16, bold=True, color=ORANGE)
     bullets(s, 9.3, 2.45, 3.4, 3.2, [
-        "Ein Wetterjahr (2024)",
+        "30 historische Wetterjahre, keine Klimaprojektion",
         "Keine Netzengpässe",
         "Keine Intraday-Märkte",
-        "Keine Nachfrageflexibilität",
+        "DR als virtueller Speicher",
         "Politische Machbarkeit geschätzt",
+        "2050 ohne Plan: Extrapolation",
     ], size=11, space_after=6)
+    src = textbox(s, 0.7, 5.55, 12.0, 0.28,
+                  "Quelle: BMWET, Energie in Österreich 2026 (PDF)",
+                  size=10, color=TEAL)
+    src.text_frame.paragraphs[0].runs[0].hyperlink.address = "https://www.bmwet.gv.at/dam/jcr:977280a2-105d-4c9d-8f0a-d8616af5db72/BMWET_EnOE2026_final_barrierefrei.pdf"
     textbox(s, 0.7, 5.9, 12.0, 0.4,
-            "Reproduzierbar: python3 modell.py · varianten.py · stundensimulation.py · zusatzgrafiken.py",
+            "Reproduzierbar: uv run python 03_Modell/modell.py · stundensimulation.py · adaequanz_analyse.py",
             size=11, color=TEAL)
     textbox(s, 0.7, 6.35, 12.0, 0.3,
             "github.com/blurbler2/wir-retten-oesterreich", size=11, color=GRAY)
-    footer(s, n, "Alle Annahmen in 03_Modell/annahmen.md; Präsentationsskript in 05_Praesentation/pitch-gruppe-1.md.")
+    footer(s, n, "Annahmen in 03_Modell/annahmen.yaml; Skript in 05_Praesentation/pitch-gruppe-1.md.")
     notes(s, "Backup für Fragen: Zahlen, Quellen, Grenzen. Das Modell ist reproduzierbar; "
-             "die wichtigste Grenze ist das eine Wetterjahr und die fehlende Netzsimulation.")
+             "die wichtigsten Grenzen sind die fehlende Netzsimulation und die "
+             "historische Wetterverteilung ohne Klimaprojektion.")
 
 
 def slide_law(prs, n):
