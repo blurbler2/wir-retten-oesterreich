@@ -12,7 +12,9 @@
 
 ## In 60 Sekunden
 
-Österreich verbraucht **292,8 TWh** Endenergie. Nur **63,9 TWh** davon sind Strom – und dieser Strom ist bereits zu **90 %** erneuerbar. Das Problem sind die anderen **78 %**: Öl (33 %), Gas (17 %), Kohle und Abfälle. **64 %** der Energie kommen aus Importen; 2025 kostete das **12,7 Mrd. €**, der Außenhandelssaldo lag bei **−7,8 Mrd. €**.
+Österreich verbraucht **292,8 TWh** Endenergie **(2025)**\*. Nur **63,9 TWh** davon sind Strom – und dieser Strom ist bereits zu **90 %** erneuerbar. Das Problem sind die anderen **78 %**: Öl (33 %), Gas (17 %), Kohle und Abfälle. **64 %** der Energie kommen aus Importen; 2025 kostete das **12,7 Mrd. €**, der Außenhandelssaldo lag bei **−7,8 Mrd. €**.
+
+\*Datenjahr 2025; die Publikation „Energie in Österreich 2026“ erscheint 2026.
 
 **Kurz zu den Begriffen:** Ein *Adäquanzmodell* prüft, ob Erzeugung, Speicher und Importe die Last in jeder Stunde decken (engl. *resource adequacy*). Wir spielen dafür **30 historische Wetterjahre (1995–2024)** durch, jedes Stunde für Stunde: **30 einzelne Jahresläufe** mit insgesamt **262.992 Stunden**, keine Live-Prognose, sondern ein Stresstest. Der **3-h-Standard** bedeutet **LOLE ≤ 3 h/a**: höchstens drei Stunden pro Jahr bleibt die Last ungedeckt. Das ist ein verbreiteter Planungsrichtwert, kein Naturgesetz. Zahlenstand: Modell v2.2 (2026); Basisdaten 2025 (BMWET/Statistik Austria); Wetter ERA5/Open-Meteo.
 

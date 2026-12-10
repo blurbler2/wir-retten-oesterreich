@@ -872,7 +872,7 @@ def slide_status(prs, n):
             size=10.5, color=GRAY)
     cols = [
         ("Heute (2025)", ORANGE, [
-            "292,8 TWh Endenergie",
+            "292,8 TWh Endenergie (2025)*",
             "64 % Importe; 12,7 Mrd. €/a",
             "~68 Mt CO₂e",
             "Strom: 22 %, davon 90 % erneuerbar",
@@ -904,7 +904,7 @@ def slide_status(prs, n):
     textbox(s, 0.7, 6.15, 11.9, 0.3,
             "„2050 ohne Plan“ ist eine Extrapolation, kein eigener Modelllauf.",
             size=9.5, italic=True, color=GRAY)
-    footer(s, n, "Quellen: BMWET 2026, AAR2 2025, eigenes Modell v2.2.")
+    footer(s, n, "Quellen: BMWET 2026 (Datenjahr 2025), AAR2 2025, eigenes Modell v2.2.")
     notes(s, "Die Ausgangslage in drei Spalten: heute, 2050 ohne Strukturreform, "
              "2050 mit dem Plan. Ohne Plan bleiben Importe, Emissionen und Schäden; "
              "die Ziele 2030/2040/2050 werden verfehlt. Mit Plan sinkt die bezahlte "
