@@ -904,7 +904,11 @@ def slide_status(prs, n):
     textbox(s, 0.7, 6.15, 11.9, 0.3,
             "„2050 ohne Plan“ ist eine Extrapolation, kein eigener Modelllauf.",
             size=9.5, italic=True, color=GRAY)
-    footer(s, n, "Quellen: BMWET 2026 (Datenjahr 2025), AAR2 2025, eigenes Modell v2.2.")
+    src = textbox(s, 0.7, 6.55, 11.9, 0.22,
+                  "Quelle: BMWET, Energie in Österreich 2026 (PDF)",
+                  size=8.5, color=GRAY)
+    src.text_frame.paragraphs[0].runs[0].hyperlink.address = "https://www.bmwet.gv.at/dam/jcr:977280a2-105d-4c9d-8f0a-d8616af5db72/BMWET_EnOE2026_final_barrierefrei.pdf"
+    footer(s, n, "Datenjahr 2025; AAR2 2025; eigenes Modell v2.2.")
     notes(s, "Die Ausgangslage in drei Spalten: heute, 2050 ohne Strukturreform, "
              "2050 mit dem Plan. Ohne Plan bleiben Importe, Emissionen und Schäden; "
              "die Ziele 2030/2040/2050 werden verfehlt. Mit Plan sinkt die bezahlte "
