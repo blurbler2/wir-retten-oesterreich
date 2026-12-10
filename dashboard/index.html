@@ -19,7 +19,10 @@
   header.hero{background:radial-gradient(1200px 500px at 85% -10%,#23576b 0%,var(--navy) 55%);
        color:#fff;padding:46px 24px 34px;position:relative;overflow:hidden}
   header.hero:after{content:"";position:absolute;right:-90px;bottom:-120px;width:420px;height:420px;
-       border:1px solid rgba(255,255,255,.12);border-radius:50%}
+       border:1px solid rgba(255,255,255,.12);border-radius:50%;
+       pointer-events:none;z-index:0}
+  header.hero .wrap{position:relative;z-index:1}
+  .hero-actions a{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:40px}
   .eyebrow{color:var(--orange2);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
   h1{font-size:clamp(34px,5.6vw,64px);line-height:.98;letter-spacing:-.03em;margin:14px 0 14px;max-width:880px}
   .dek{color:#c9d9df;font-size:clamp(16px,1.6vw,20px);max-width:800px;margin:0}
