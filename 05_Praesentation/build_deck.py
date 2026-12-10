@@ -713,7 +713,7 @@ def slide_value(prs, n):
 
 def slide_honest(prs, n):
     s = blank(prs, NAVY)
-    kicker(s, "Ehrliche Antwort", color=ORANGE)
+    kicker(s, "Umsetzung", color=ORANGE)
     title(s, "Wie retten wir Österreich wirklich?", color=WHITE)
     rule(s)
     textbox(s, 0.8, 1.95, 5.6, 0.35, "Die fünf Hebel", size=15, bold=True, color=ORANGE)
@@ -743,7 +743,7 @@ def slide_honest(prs, n):
     textbox(s, 0.8, 6.45, 11.8, 0.5,
             "Die Physik ist gelöst, die Ökonomie rechnet sich, die Legitimation liegt vor. Was fehlt, ist Beharrlichkeit.",
             size=10, color=RGBColor(0xC9, 0xD8, 0xDE))
-    footer(s, n, "Details: 01_Gruppe-1-National/13_Ehrliche-Antwort.md")
+    footer(s, n, "Details: 01_Gruppe-1-National/13_Umsetzung.md")
     notes(s, "Die ehrliche Antwort: Österreich rettet nicht das Weltklima, aber "
              "sich selbst vor Abhängigkeit und Schäden. Der Engpass ist nicht "
              "Technik oder Geld, sondern Umsetzung. Fünf Hebel: Verfahren/Netze, "
@@ -754,13 +754,13 @@ def slide_honest(prs, n):
 
 def slide_world(prs, n):
     s = blank(prs, NAVY)
-    kicker(s, "Ehrliche Antwort — Welt", color=ORANGE)
-    title(s, "Die Welt rettet man anders.", color=WHITE)
+    kicker(s, "Welt", color=ORANGE)
+    title(s, "Was Österreich für die Welt tun kann.", color=WHITE)
     rule(s)
     textbox(s, 0.8, 1.95, 5.8, 0.35, "Die Mechanik: Lernkurven", size=15, bold=True, color=ORANGE)
     bullets(s, 0.8, 2.4, 5.9, 2.6, [
         "PV seit 1990: >99 % billiger; Batterien ~97 %; Wind ~70 %",
-        "Sauber muss billiger sein als dreckig — dann skaliert es",
+        "Sauber muss billiger sein als fossil, sonst skaliert es nicht",
         "Jedes gebaute GW senkt den Preis für alle, weltweit",
         "China baut PV nicht wegen Paris, sondern wegen des Preises",
     ], size=11.5, color=WHITE, space_after=6)
@@ -772,7 +772,7 @@ def slide_world(prs, n):
         "Kooperation: CBAM, Standards, Klubs statt Weltgesetz",
     ], size=11.5, color=WHITE, space_after=6)
     textbox(s, 0.8, 4.55, 11.8, 0.7,
-            "Du musst nicht die Emissionen senken — du musst die Kostenkurve senken.",
+            "Der Hebel ist die Kostenkurve: sauber muss billiger werden.",
             size=21, bold=True, color=ORANGE)
     textbox(s, 0.8, 5.3, 11.8, 0.5,
             "Karriere im Engpass > Konsum: Netze, Speicher-Systemtechnik, Steuerung, Klimafinanzierung.",
@@ -780,7 +780,7 @@ def slide_world(prs, n):
     textbox(s, 0.8, 6.0, 11.8, 0.5,
             "Österreich ist dein Pilotprojekt. Du bist in der Ausbildung zum Betriebspersonal.",
             size=10, italic=True, color=RGBColor(0xC9, 0xD8, 0xDE))
-    footer(s, n, "Details: 01_Gruppe-1-National/14_Welt-Ehrliche-Antwort.md")
+    footer(s, n, "Details: 01_Gruppe-1-National/14_Welt.md")
     notes(s, "Die Welt wird nicht von Helden oder Konferenzen gerettet, sondern "
              "von Kostenkurven, Kapitalströmen und Kopiervorlagen. PV ist seit "
              "1990 um über 99 Prozent billiger geworden — deshalb skaliert sie. "
@@ -792,8 +792,8 @@ def slide_world(prs, n):
 
 def slide_balance(prs, n):
     s = blank(prs, WHITE)
-    kicker(s, "Backup — Energiebilanz")
-    title(s, "Import, Export, Abregelung — sauber getrennt.")
+    kicker(s, "Backup: Energiebilanz")
+    title(s, "Import, Export und Abregelung getrennt.")
     rule(s)
     rows = [
         ["Szenario", "Import", "Export", "Abregelung", "Netto", "Lastabwurf"],

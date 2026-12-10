@@ -1,7 +1,6 @@
 # Wir retten Österreich — Gruppe 1: Der nationale Ansatz
 
-**Ein Plan, eine Gegenprobe: klimaneutral, versorgungssicher, leistbar.**
-Arbeitsgrundlage für die ILV „Grundlagen erneuerbarer Energien“, LV-Aufgabe
+**Nationaler Plan und europäische Gegenprobe.** Arbeitsgrundlage für die ILV „Grundlagen erneuerbarer Energien“, LV-Aufgabe
 „Wir retten Österreich/die Welt“.
 
 > **Fokus:** Dieses Verzeichnis ist auf **Gruppe 1 (nationaler Ansatz)**
@@ -29,7 +28,7 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 | Jahreskosten 2050 | 13,9 Mrd. €/a | 13,8 Mrd. €/a |
 | CO₂ 2050 (brutto) | 9,6 Mt | 9,6 Mt |
 
-**Die zentrale Erkenntnis:** Der nationale Weg ist physikalisch möglich, aber **nicht autark**. Auch bei maximalem Ausbau bleiben 23 TWh Winterimport – nicht weil im Jahr zu wenig Strom da ist, sondern weil im Jänner zu wenig Sonne und zu viel Heizlast da sind. Der europäische Weg ist ähnlich teuer, aber importabhängiger und resilienter gegen einzelne Ausfälle. Beide brauchen **dieselben No-regret-Maßnahmen**: Effizienz, Wärmepumpen, Netze, PV, Wind – und eine Verkehrswende, die den Autoverkehr reduziert statt ihn nur zu elektrifizieren.
+**Was daraus folgt:** Der nationale Weg ist physikalisch möglich, aber **nicht autark**. Auch bei maximalem Ausbau bleiben 23 TWh Winterimport – nicht weil im Jahr zu wenig Strom da ist, sondern weil im Jänner zu wenig Sonne und zu viel Heizlast da sind. Der europäische Weg ist ähnlich teuer, aber importabhängiger und resilienter gegen einzelne Ausfälle. Beide brauchen **dieselben No-regret-Maßnahmen**: Effizienz, Wärmepumpen, Netze, PV, Wind – und eine Verkehrswende, die den Autoverkehr reduziert statt ihn nur zu elektrifizieren.
 
 ---
 
@@ -38,10 +37,10 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 **Endenergie 2025 vs. 2050:** Der Stromanteil wächst, Öl und Gas fallen.
 <img src="03_Modell/abbildungen/endenergie.png" alt="Endenergie 2025 und 2050" width="760">
 
-**Der Winter ist das Problem:** 23 TWh Lücke, 13 TWh Überschuss – im Monatsmittel.
+**Monatsbilanz 2050:** 23 TWh Lücke im Winter, 13 TWh Überschuss im Sommer.
 <img src="03_Modell/abbildungen/monatsbilanz.png" alt="Monatsbilanz 2050" width="760">
 
-**Die Stunde ist das Problem:** 9 GW Import decken die Energie, aber nicht die Spitze.
+**Stündliche Bilanz:** 9 GW Import decken die Jahresenergie, nicht die Spitze.
 <img src="03_Modell/abbildungen/stunden_winter.png" alt="Stündliche Bilanz, schlimmste 14 Tage" width="760">
 
 **Speicher sind saisonal:** Hydro und H₂ sind im Dezember leer.
@@ -53,10 +52,10 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
 **Was es kostet:** 13,9 Mrd. €/a gegen 317 Mrd. € Importe beim Weiter-so.
 <img src="03_Modell/abbildungen/kosten.png" alt="Jahreskosten 2050" width="760">
 
-**Raumwärme ist primitiv:** 86,5 % Exergie rein, 4,9 % raus.
+**Raumwärme:** 86,5 % Exergie rein, 4,9 % raus.
 <img src="03_Modell/abbildungen/exergie_raumwaerme.png" alt="Exergie der Raumwärme" width="760">
 
-**Demand Response ist Peak-Shaving:** 0,15 TWh verschoben, kein Winterersatz.
+**Demand Response:** 0,15 TWh verschoben, kein Winterersatz.
 <img src="03_Modell/abbildungen/dr_vergleich.png" alt="Demand-Response-Vergleich" width="760">
 
 ---
@@ -98,8 +97,8 @@ Beide Gruppen elektrifizieren und sparen. Der Unterschied ist die Arbeitsteilung
   10_Stundensimulation.md       ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf
   11_Aufgabenstellung-Check.md  Mapping aller Aspekte, Recht, Geschäftsmodelle, Nutzen
   12_Review-Korrekturen.md      Review-Antwort: Fehler, Fixes, offene Punkte
-  13_Ehrliche-Antwort.md        Wie rettet man Österreich wirklich? Umsetzung, persönliche Hebel
-  14_Welt-Ehrliche-Antwort.md    Die Welt rettet man anders: Lernkurven, Kapital, Leapfrogging
+  13_Umsetzung.md        Wie rettet man Österreich wirklich? Umsetzung, persönliche Hebel
+  14_Welt.md    Welt: Lernkurven, Kapital, Leapfrogging und Österreichs Beitrag
 
 02_Gruppe-2-Europa-Welt/
   README.md                     Europäische Gegenprobe auf einer Seite

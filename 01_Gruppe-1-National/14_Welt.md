@@ -1,4 +1,4 @@
-# 14 Die Welt rettet man anders als Österreich
+# 14 Welt: Was Österreich beitragen kann
 
 Beim österreichischen Plan war die Pointe: Der Engpass ist nicht Technik,
 sondern Umsetzung. Bei der Welt verschiebt sich die Diagnose — und damit der

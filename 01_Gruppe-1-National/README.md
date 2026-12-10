@@ -95,8 +95,8 @@ Winterreserve, die vertraglich und technisch gesichert ist.
 | `10_Stundensimulation.md` | ERA5-Stundenbilanz, Dunkelflaute, Lastabwurf |
 | `11_Aufgabenstellung-Check.md` | Mapping aller Aspekte, Recht, Geschäftsmodelle, Nutzen |
 | `12_Review-Korrekturen.md` | Review-Antwort: Fehler, Fixes, offene Punkte |
-| `13_Ehrliche-Antwort.md` | Wie rettet man Österreich wirklich? |
-| `14_Welt-Ehrliche-Antwort.md` | Die Welt rettet man anders: Lernkurven, Kapital, Leapfrogging |
+| `13_Umsetzung.md` | Wie rettet man Österreich wirklich? |
+| `14_Welt.md` | Welt: Lernkurven, Kapital, Leapfrogging und Österreichs Beitrag |
 
 ---
 

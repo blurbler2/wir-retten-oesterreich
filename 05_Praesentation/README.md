@@ -35,8 +35,8 @@ oder Weitergeben; die PPTX bleibt die editierbare Quelle.
 | 16 | Backup: Recht — der Engpass ist das Recht | – |
 | 17 | Backup: Geschäftsmodelle — das ist ein Markt | – |
 | 18 | Backup: Nutzen, Effizienz-Dividende, Erfindungen | – |
-| 19 | Ehrliche Antwort: Wie retten wir Österreich wirklich? | – |
-| 20 | Die Welt rettet man anders: Lernkurven, Kapital, Leapfrogging | – |
+| 19 | Umsetzung: Wie retten wir Österreich wirklich? | – |
+| 20 | Was Österreich für die Welt tun kann: Lernkurven, Kapital, Leapfrogging | – |
 | 21 | Backup: Stundenbilanz Import/Export/Abregelung | – |
 
 ## Roter Faden

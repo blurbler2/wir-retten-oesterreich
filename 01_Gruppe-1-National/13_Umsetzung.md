@@ -1,4 +1,4 @@
-# 13 Ehrliche Antwort — wie rettet man Österreich wirklich?
+# 13 Umsetzung: Wie rettet man Österreich wirklich?
 
 Diese Datei ist bewusst keine weitere Folie mit Zahlen, sondern die unbequeme
 Einordnung. Sie gehört zur Verteidigung: Wer nur den Plan verteidigt, aber

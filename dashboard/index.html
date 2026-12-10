@@ -141,9 +141,9 @@
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Wir retten Österreich · Adäquanzmodell v2.2</div>
   <h1>Bau dir dein Österreich 2050.</h1>
-  <p class="dek">Nicht ein Wetterjahr, sondern <b>30</b>. Nicht eine Zahl, sondern eine Verteilung.
-     Stell PV, Wind, Kuppelkapazität, Reserve und Wasserstoffspeicher ein — und sieh sofort,
-     ob das System den <b>3-h-Standard</b> hält.</p>
+  <p class="dek">Das Modell rechnet <b>30 Wetterjahre</b> stündlich. Stell PV, Wind,
+     Kuppelkapazität, Reserve und Wasserstoffspeicher ein und sieh, ob der
+     <b>3-h-Standard</b> hält.</p>
   <div class="hero-stats">
     <div class="hero-stat"><b>30</b><span>ERA5-Wetterjahre</span></div>
     <div class="hero-stat"><b>162</b><span>vorberechnete Szenarien</span></div>
@@ -159,9 +159,9 @@
 
 <div class="how">
   <div class="how-inner">
-    <div><b>1</b><span><strong>Stell ein.</strong> Die Regler springen zwischen exakt vorberechneten Grid-Punkten — keine Interpolation, keine Scheingenauigkeit.</span></div>
-    <div><b>2</b><span><strong>Lies ab.</strong> LOLE sagt, wie viele Stunden pro Jahr die Last nicht gedeckt ist. EENS sagt, wie viel Energie fehlt.</span></div>
-    <div><b>3</b><span><strong>Entscheide.</strong> Der Vergleich zeigt, was 9 GW, was 12+6 GW und was maximaler Ausbau leisten.</span></div>
+    <div><b>1</b><span><strong>Einstellen.</strong> Die Punkte sind vorberechnet, nicht interpoliert. Was du siehst, ist das Modell.</span></div>
+    <div><b>2</b><span><strong>Ablesen.</strong> LOLE zählt Stunden ohne Deckung, EENS die fehlende Energiemenge.</span></div>
+    <div><b>3</b><span><strong>Vergleichen.</strong> 9 GW, 12+6 GW und maximaler Ausbau stehen direkt nebeneinander.</span></div>
   </div>
 </div>
 
@@ -169,14 +169,14 @@
   <div class="context-inner">
     <div>
       <div class="eyebrow">Worum es geht · in 60 Sekunden</div>
-      <h2>Österreich hat kein Strommengenproblem. Es hat ein Winterproblem.</h2>
-      <p>Von <b>292,8 TWh</b> Endenergie sind nur <b>63,9 TWh Strom</b> — und der ist bereits zu
-         <b>90 % erneuerbar</b>. Die anderen 78 % sind Öl, Gas und Kohle: Verkehr, Wärme, Industrie.
-         Die Jahresbilanz 2050 wirkt ausgeglichen, aber im Winter fehlen <b>23 TWh</b>, während im
-         Sommer <b>12,8 TWh</b> Überschuss anfallen.</p>
-      <p>Dieses Dashboard rechnet deshalb <b>stündlich über 30 Wetterjahre</b> — und zeigt, ob ein
+      <h2>Im Jänner entscheidet sich, ob das System funktioniert.</h2>
+      <p>Von <b>292,8 TWh</b> Endenergie sind nur <b>63,9 TWh Strom</b>. Dieser Strom ist bereits
+         zu <b>90 % erneuerbar</b>. Die restlichen 78 % stecken in Öl, Gas und Kohle: Verkehr,
+         Wärme, Industrie. Im Jahresmittel sieht die Bilanz 2050 ausgeglichen aus. Im Winter
+         fehlen <b>23 TWh</b>, im Sommer fallen <b>12,8 TWh</b> Überschuss an.</p>
+      <p>Das Dashboard rechnet deshalb <b>stündlich über 30 Wetterjahre</b> und zeigt, ob ein
          Szenario den <b>3-h-Standard</b> hält. Es verspricht keine Autarkie: <b>87 % Selbstversorgung</b>,
-         Importe über Kuppelkapazität, die Versicherung ist die <b>inländische Reserve</b>.
+         Importe laufen über Kuppelkapazität, die Absicherung kommt aus der <b>inländischen Reserve</b>.
          Der <a href="artikel.html">Erklärtext</a> führt in fünf Minuten durch die Zahlen.</p>
     </div>
     <div class="context-facts">
@@ -254,7 +254,7 @@
 
     <section class="card glossary" aria-labelledby="gloss">
       <h2 id="gloss">Abkürzungen, kurz erklärt</h2>
-      <p class="sub">Damit niemand raten muss.</p>
+      <p class="sub">Kurzdefinitionen.</p>
       <dl>
         <dt><abbr title="Loss of Load Expectation">LOLE</abbr></dt>
         <dd>Loss of Load Expectation: Stunden pro Jahr, in denen die Last nicht vollständig gedeckt ist. Standard hier: <b>≤ 3 h/a</b>.</dd>
@@ -349,7 +349,7 @@ function update(){
   const std = findResult(38,28,12,6,3);
   const ok = r.years_ok===30;
 
-  $("status-title").textContent = ok ? "Standard erfüllt — in allen 30 Jahren." : `Standard verfehlt — in ${30-r.years_ok} von 30 Jahren.`;
+  $("status-title").textContent = ok ? "Standard erfüllt: alle 30 Jahre." : `Standard verfehlt: ${30-r.years_ok} von 30 Jahren.`;
   $("status-sub").textContent = `PV ${state.pv} TWh · Wind ${state.wind} TWh · ${state.import} GW Kuppel · ${state.reserve} GW Reserve · ${state.h2} TWh H₂`;
   const badge = $("status-badge");
   badge.textContent = ok ? "robust" : "Lücke";
@@ -367,8 +367,8 @@ function update(){
 
   const worst = r.years.reduce((a,b)=>b.lole>a.lole?b:a, r.years[0]);
   $("interpretation").innerHTML = ok
-    ? `Dieses Szenario hält den 3-h-Standard in <b>allen 30 Jahren</b>. Das schlechteste Jahr ist <b>${worst.year}</b> mit <b>${worst.lole.toFixed(0)} h</b> — und selbst dort fehlen maximal <b>${r.eens_max.toFixed(2)} TWh</b>.`
-    : `Dieses Szenario verfehlt den Standard in <b>${30-r.years_ok} von 30 Jahren</b>. Das schlechteste Jahr ist <b>${worst.year}</b> mit <b>${worst.lole.toFixed(0)} h</b>; es fehlen <b>${r.eens_max.toFixed(2)} TWh</b>.`;
+    ? `Der Standard hält in allen 30 Jahren. Das schlechteste Jahr ist <b>${worst.year}</b> mit <b>${worst.lole.toFixed(0)} h</b>; die größte Lücke bleibt bei <b>${r.eens_max.toFixed(2)} TWh</b>.`
+    : `Der Standard verfehlt in <b>${30-r.years_ok} von 30 Jahren</b>. Das schlechteste Jahr ist <b>${worst.year}</b> mit <b>${worst.lole.toFixed(0)} h</b>; es fehlen bis zu <b>${r.eens_max.toFixed(2)} TWh</b>.`;
 
   const siblings = data.results.filter(x=>same(x.pv,state.pv)&&same(x.wind,state.wind)&&same(x.import,state.import)&&same(x.h2,state.h2));
   const need = siblings.filter(x=>x.years_ok===30).sort((a,b)=>a.reserve-b.reserve)[0];
