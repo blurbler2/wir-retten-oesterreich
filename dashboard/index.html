@@ -39,8 +39,6 @@
   .how-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 24px}
   .how div{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
   .how h3{font-size:13px;color:var(--navy);margin:0 0 4px;letter-spacing:-.01em}
-  .how b{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;
-       background:var(--navy);color:#fff;font-size:12px;flex:0 0 auto;margin-right:7px;vertical-align:middle}
   .context{background:#fff;border-bottom:1px solid var(--line)}
   .context-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.45fr .55fr;gap:28px;
        padding:26px 24px;align-items:start}
@@ -162,19 +160,19 @@
 
 <div class="how">
   <div class="how-inner">
-    <div><h3><b>1</b>Was ist ein Adäquanzmodell?</h3>
+    <div><h3>Was ist ein Adäquanzmodell?</h3>
       <span>Es prüft, ob Erzeugung, Speicher und Importe die Last in <em>jeder Stunde</em> decken.
       „Adäquanz“ (engl. <em>adequacy</em>, auch <em>resource adequacy</em>) ist der Fachbegriff
       dafür; Übertragungsnetzbetreiber und ENTSO-E rechnen solche Analysen.</span></div>
-    <div><h3><b>2</b>30 Wetterjahre stündlich?</h3>
+    <div><h3>30 Wetterjahre stündlich?</h3>
       <span>Wir wiederholen 30 historische Wetterjahre (1995–2024), jedes Stunde für Stunde:
       Temperatur, Sonne, Wind. Das sind 30 einzelne Jahresläufe mit <b>262.992 Stunden</b>,
       kein fortlaufender 30-Jahres-Lauf. Keine Live-Prognose, keine Zufallszahlen.</span></div>
-    <div><h3><b>3</b>Warum der 3-h-Standard?</h3>
+    <div><h3>Warum der 3-h-Standard?</h3>
       <span><b>LOLE ≤ 3 h/a</b> heißt: Im Modell bleibt höchstens drei Stunden pro Jahr
       die Last ungedeckt. Das ist ein verbreiteter Planungsrichtwert für Versorgungssicherheit,
       kein Naturgesetz; konkrete Ziele unterscheiden sich je nach Land und Netz.</span></div>
-    <div><h3><b>4</b>Woher die Zahlen?</h3>
+    <div><h3>Woher die Zahlen?</h3>
       <span>Modellstand <b>v2.2 (2026)</b>. Basisdaten <b>2025</b>: BMWET/Statistik Austria.
       Wetter: <b>ERA5/Open-Meteo 1995–2024</b>, 9 Standorte. Annahmen offen in
       <a href="https://github.com/blurbler2/wir-retten-oesterreich/blob/main/03_Modell/annahmen.yaml">annahmen.yaml</a>.</span></div>
@@ -195,6 +193,9 @@
          <b>87 % Selbstversorgung</b>, Importe laufen über Kuppelkapazität, die Absicherung kommt
          aus der <b>inländischen Reserve</b>. Der <a href="artikel.html">Erklärtext</a> führt in
          fünf Minuten durch die Zahlen.</p>
+      <p><b>Ohne Plan</b> bleiben 292,8 TWh, 64 % Importe und rund 68 Mt CO₂e pro Jahr;
+         die Ziele 2040/2050 werden verfehlt. <b>Mit Plan</b> sinkt die bezahlte Endenergie
+         auf 135,5 TWh, der Importanteil auf 13 %, und es bleiben 9,6 Mt Restemissionen.</p>
       <p class="source">Zahlenstand: Modell v2.2 (2026). Basisjahr 2025: BMWET/Statistik Austria.
          Wetter: ERA5/Open-Meteo, 1995–2024, 9 Standorte. <a href="https://github.com/blurbler2/wir-retten-oesterreich/blob/main/03_Modell/annahmen.yaml">Annahmen</a>.</p>
     </div>

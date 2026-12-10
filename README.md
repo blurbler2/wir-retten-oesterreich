@@ -138,8 +138,8 @@ dashboard/                     statisches GitHub-Pages-Dashboard (index.html, da
 
 05_Praesentation/
   pitch-gruppe-1.md             10-Minuten-Pitch mit Folienplan
-  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 21-Folien-Präsentation (15 + 6 Backup)
-  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF (21 Seiten)
+  Wir-retten-Oesterreich_Gruppe1.pptx  fertige 23-Folien-Präsentation (16 + 7 Backup)
+  Wir-retten-Oesterreich_Gruppe1.pdf   dieselbe Präsentation als PDF (23 Seiten)
   build_deck.py                 erzeugt die PPTX reproduzierbar
   README.md                     Präsentieren, Export, Timing
   pruefungsfragen.md            30 Fragen mit Kurzantworten
@@ -150,7 +150,7 @@ dashboard/                     statisches GitHub-Pages-Dashboard (index.html, da
 ## Wie man das benutzt
 
 **Für die Präsentation:** `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pptx`
-öffnen — 21 Folien (15 Haupt + 6 Backup), Sprechernotizen in der Presenter View. Fertig zum Zeigen
+öffnen — 23 Folien (16 Haupt + 7 Backup), Sprechernotizen in der Presenter View. Fertig zum Zeigen
 auch als `05_Praesentation/Wir-retten-Oesterreich_Gruppe1.pdf`. Das Skript steht
 in `05_Praesentation/pitch-gruppe-1.md`.
 Jeder Pitch hat 8 Folien, eine Kernaussage pro Folie, eine Zahl pro Folie und einen

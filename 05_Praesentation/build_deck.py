@@ -819,29 +819,113 @@ def slide_balance(prs, n):
 
 
 
+def slide_method(prs, n):
+    s = blank(prs, NAVY)
+    kicker(s, "Methodik · in 30 Sekunden")
+    title(s, "Was hier gerechnet wird.", color=WHITE)
+    rule(s)
+    cols = [
+        ("Adäquanz", [
+            "Fachbegriff: resource adequacy",
+            "Jede Stunde: Erzeugung + Speicher + Importe ≥ Last?",
+            "Netzbetreiber und ENTSO-E nutzen solche Analysen.",
+        ]),
+        ("Wetterjahr", [
+            "Ein historisches Jahr mit stündlichem Wetter.",
+            "30 Jahre 1995–2024, je 8.760/8.784 Stunden.",
+            "30 einzelne Jahresläufe, 262.992 h; keine Prognose.",
+        ]),
+        ("3-h-Standard", [
+            "LOLE ≤ 3 h/a",
+            "Höchstens 3 Stunden pro Jahr ohne Deckung.",
+            "Planungsrichtwert, kein Naturgesetz; Ziele variieren.",
+        ]),
+    ]
+    for i, (head, items) in enumerate(cols):
+        x = 0.7 + i * 4.05
+        textbox(s, x, 2.0, 3.7, 0.35, head, size=16, bold=True, color=ORANGE)
+        bullets(s, x, 2.45, 3.7, 2.7, items, size=12, color=WHITE,
+                space_after=9, bullet_color=WHITE)
+    textbox(s, 0.7, 5.55, 11.9, 0.6,
+            "30 Wetterjahre sind kein 30-Jahres-Lauf: Wir rechnen jedes Jahr einzeln, "
+            "damit ein schlechtes Jahr nicht im Mittel verschwindet.",
+            size=14, bold=True, color=WHITE)
+    textbox(s, 0.7, 6.2, 11.9, 0.35,
+            "Zahlenstand v2.2 (2026) · Basis 2025: BMWET/Statistik Austria · "
+            "Wetter: ERA5/Open-Meteo 1995–2024, 9 Standorte",
+            size=10, color=RGBColor(0xC9, 0xD8, 0xDE))
+    footer(s, n, "Details: 10_Stundensimulation.md; Annahmen: annahmen.yaml")
+    notes(s, "Kurz die Begriffe: Adäquanz ist der Fachbegriff dafür, ob das System "
+             "jede Stunde die Last decken kann. Wir spielen 30 historische Wetterjahre "
+             "einzeln durch, nicht ein fortlaufendes 30-Jahres-Szenario. Der 3-h-Standard "
+             "bedeutet LOLE kleiner gleich 3 Stunden pro Jahr; das ist ein Planungsrichtwert, "
+             "kein Naturgesetz.")
+
+
+def slide_status(prs, n):
+    s = blank(prs, WHITE)
+    kicker(s, "Ausgangslage")
+    title(s, "Heute, 2050 ohne Plan, 2050 mit Plan.")
+    rule(s)
+    textbox(s, 0.7, 1.72, 11.9, 0.28,
+            "Politische Ziele: Österreich klimaneutral 2040 · EU 2050 · −55 % bis 2030 (EU)",
+            size=10.5, color=GRAY)
+    cols = [
+        ("Heute (2025)", ORANGE, [
+            "292,8 TWh Endenergie",
+            "64 % Importe; 12,7 Mrd. €/a",
+            "~68 Mt CO₂e",
+            "Strom: 22 %, davon 90 % erneuerbar",
+        ]),
+        ("2050 ohne Plan", RED, [
+            "292,8 TWh bleiben",
+            "12,7 Mrd. €/a Importe → 317 Mrd. € bis 2050",
+            "~68 Mt CO₂e/a bleiben",
+            "Klimaschäden 2 → 10 Mrd. €/a",
+            "Ziele 2030/2040/2050 verfehlt",
+        ]),
+        ("2050 mit Plan", GREEN, [
+            "135,5 TWh bezahlt (−52 %)",
+            "121 TWh heimisch; 13 % Import",
+            "9,6 Mt Rest-CO₂e",
+            "87 % Selbstversorgung; 13,9 Mrd. €/a",
+            "2040 non-ETS netto null; 2050 Senken",
+        ]),
+    ]
+    for i, (head, color, items) in enumerate(cols):
+        x = 0.7 + i * 4.05
+        textbox(s, x, 2.05, 3.7, 0.35, head, size=16, bold=True, color=color)
+        bullets(s, x, 2.5, 3.7, 2.9, items, size=11, color=INK,
+                space_after=8, bullet_color=INK)
+    textbox(s, 0.7, 5.55, 11.9, 0.5,
+            "Agenda: 2026–30 Netze, Verfahren, Wärme, Verkehr → 2030–40 PV/Wind, "
+            "Wärmepumpen, Industrie → 2040–50 Speicher, H₂, Senken.",
+            size=12.5, bold=True, color=NAVY)
+    textbox(s, 0.7, 6.15, 11.9, 0.3,
+            "„2050 ohne Plan“ ist eine Extrapolation, kein eigener Modelllauf.",
+            size=9.5, italic=True, color=GRAY)
+    footer(s, n, "Quellen: BMWET 2026, AAR2 2025, eigenes Modell v2.2.")
+    notes(s, "Die Ausgangslage in drei Spalten: heute, 2050 ohne Strukturreform, "
+             "2050 mit dem Plan. Ohne Plan bleiben Importe, Emissionen und Schäden; "
+             "die Ziele 2030/2040/2050 werden verfehlt. Mit Plan sinkt die bezahlte "
+             "Endenergie auf 135,5 TWh, 121 TWh kommen heimisch, 13 Prozent Import, "
+             "9,6 Mt Restemissionen. Die Agenda: 2026–30 Netze/Verfahren/Wärme/Verkehr, "
+             "2030–40 Ausbau und Industrie, 2040–50 Speicher/Senken. Die BAU-Spalte ist "
+             "eine Extrapolation, kein Modelllauf.")
+
+
 def main():
     prs = new_deck()
     slide_title(prs)
-    slide_problem(prs, 2)
-    slide_blocks(prs, 3)
-    slide_winter(prs, 4)
-    slide_plan(prs, 5)
-    slide_build(prs, 6)
-    slide_hour(prs, 7)
-    slide_storage(prs, 8)
-    slide_heat(prs, 9)
-    slide_car(prs, 10)
-    slide_dr(prs, 11)
-    slide_money(prs, 12)
-    slide_conditions(prs, 13)
-    slide_decision(prs, 14)
-    slide_sources(prs, 15)
-    slide_law(prs, 16)
-    slide_business(prs, 17)
-    slide_value(prs, 18)
-    slide_honest(prs, 19)
-    slide_world(prs, 20)
-    slide_balance(prs, 21)
+    slides = [
+        slide_method, slide_status, slide_problem, slide_blocks, slide_winter, slide_plan,
+        slide_build, slide_hour, slide_storage, slide_heat, slide_car,
+        slide_dr, slide_money, slide_conditions, slide_decision,
+        slide_sources, slide_law, slide_business, slide_value,
+        slide_honest, slide_world, slide_balance,
+    ]
+    for n, fn in enumerate(slides, start=2):
+        fn(prs, n)
     prs.save(OUT)
     print("Geschrieben:", OUT)
 
