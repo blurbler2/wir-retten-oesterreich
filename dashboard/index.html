@@ -36,16 +36,19 @@
        padding:8px 12px;border-radius:8px;font-size:13px}
   .hero-actions a.primary{background:var(--orange);border-color:var(--orange);color:#1a1208;font-weight:750}
   .how{background:#fff;border-bottom:1px solid var(--line)}
-  .how-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:16px 24px}
-  .how div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+  .how-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 24px}
+  .how div{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .how h3{font-size:13px;color:var(--navy);margin:0 0 4px;letter-spacing:-.01em}
   .how b{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;
-       background:var(--navy);color:#fff;font-size:12px;flex:0 0 auto}
+       background:var(--navy);color:#fff;font-size:12px;flex:0 0 auto;margin-right:7px;vertical-align:middle}
   .context{background:#fff;border-bottom:1px solid var(--line)}
   .context-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.45fr .55fr;gap:28px;
        padding:26px 24px;align-items:start}
   .context .eyebrow{color:var(--orange)}
   .context h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;letter-spacing:-.02em;margin:7px 0 10px}
   .context p{font-size:14.5px;color:#3d5058;margin:0 0 9px;max-width:760px}
+  .context p.source{font-size:11.5px;color:#7b8a91;margin-top:4px}
+  .context p.source a{color:var(--teal)}
   .context-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .context-facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px}
   .context-facts b{display:block;font-size:22px;line-height:1.1;color:var(--navy)}
@@ -141,12 +144,12 @@
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Wir retten Österreich · Adäquanzmodell v2.2</div>
   <h1>Bau dir dein Österreich 2050.</h1>
-  <p class="dek">Das Modell rechnet <b>30 Wetterjahre</b> stündlich. Stell PV, Wind,
-     Kuppelkapazität, Reserve und Wasserstoffspeicher ein und sieh, ob der
-     <b>3-h-Standard</b> hält.</p>
+  <p class="dek">Das Modell spielt <b>30 historische Wetterjahre</b> Stunde für Stunde
+     durch. Stell PV, Wind, Kuppelkapazität, Reserve und Wasserstoffspeicher ein und
+     sieh, ob der <b>3-h-Standard</b> hält.</p>
   <div class="hero-stats">
-    <div class="hero-stat"><b>30</b><span>ERA5-Wetterjahre</span></div>
-    <div class="hero-stat"><b>162</b><span>vorberechnete Szenarien</span></div>
+    <div class="hero-stat"><b>30</b><span>Wetterjahre, 1995–2024</span></div>
+    <div class="hero-stat"><b>262.992</b><span>simulierte Stunden</span></div>
     <div class="hero-stat"><b>≤ 3 h</b><span>LOLE-Standard pro Jahr</span></div>
     <div class="hero-stat"><b>0</b><span>Lastabwurf im Standard-Szenario</span></div>
   </div>
@@ -159,9 +162,22 @@
 
 <div class="how">
   <div class="how-inner">
-    <div><b>1</b><span><strong>Einstellen.</strong> Die Punkte sind vorberechnet, nicht interpoliert. Was du siehst, ist das Modell.</span></div>
-    <div><b>2</b><span><strong>Ablesen.</strong> LOLE zählt Stunden ohne Deckung, EENS die fehlende Energiemenge.</span></div>
-    <div><b>3</b><span><strong>Vergleichen.</strong> 9 GW, 12+6 GW und maximaler Ausbau stehen direkt nebeneinander.</span></div>
+    <div><h3><b>1</b>Was ist ein Adäquanzmodell?</h3>
+      <span>Es prüft, ob Erzeugung, Speicher und Importe die Last in <em>jeder Stunde</em> decken.
+      „Adäquanz“ (engl. <em>adequacy</em>, auch <em>resource adequacy</em>) ist der Fachbegriff
+      dafür; Übertragungsnetzbetreiber und ENTSO-E rechnen solche Analysen.</span></div>
+    <div><h3><b>2</b>30 Wetterjahre stündlich?</h3>
+      <span>Wir wiederholen 30 historische Wetterjahre (1995–2024) Stunde für Stunde:
+      Temperatur, Sonne, Wind. Das sind <b>262.992 Stunden</b>. Keine Live-Prognose,
+      keine Zufallszahlen — ein Stresstest mit vergangenen Wettermustern.</span></div>
+    <div><h3><b>3</b>Warum der 3-h-Standard?</h3>
+      <span><b>LOLE ≤ 3 h/a</b> heißt: Im Modell bleibt höchstens drei Stunden pro Jahr
+      die Last ungedeckt. Das ist ein verbreiteter Planungsrichtwert für Versorgungssicherheit,
+      kein Naturgesetz; konkrete Ziele unterscheiden sich je nach Land und Netz.</span></div>
+    <div><h3><b>4</b>Woher die Zahlen?</h3>
+      <span>Modellstand <b>v2.2 (2026)</b>. Basisdaten <b>2025</b>: BMWET/Statistik Austria.
+      Wetter: <b>ERA5/Open-Meteo 1995–2024</b>, 9 Standorte. Annahmen offen in
+      <a href="https://github.com/blurbler2/wir-retten-oesterreich/blob/main/03_Modell/annahmen.yaml">annahmen.yaml</a>.</span></div>
   </div>
 </div>
 
@@ -174,10 +190,13 @@
          zu <b>90 % erneuerbar</b>. Die restlichen 78 % stecken in Öl, Gas und Kohle: Verkehr,
          Wärme, Industrie. Im Jahresmittel sieht die Bilanz 2050 ausgeglichen aus. Im Winter
          fehlen <b>23 TWh</b>, im Sommer fallen <b>12,8 TWh</b> Überschuss an.</p>
-      <p>Das Dashboard rechnet deshalb <b>stündlich über 30 Wetterjahre</b> und zeigt, ob ein
-         Szenario den <b>3-h-Standard</b> hält. Es verspricht keine Autarkie: <b>87 % Selbstversorgung</b>,
-         Importe laufen über Kuppelkapazität, die Absicherung kommt aus der <b>inländischen Reserve</b>.
-         Der <a href="artikel.html">Erklärtext</a> führt in fünf Minuten durch die Zahlen.</p>
+      <p>Das Dashboard spielt deshalb <b>30 historische Wetterjahre</b> Stunde für Stunde durch
+         und zeigt, ob ein Szenario den <b>3-h-Standard</b> hält. Es verspricht keine Autarkie:
+         <b>87 % Selbstversorgung</b>, Importe laufen über Kuppelkapazität, die Absicherung kommt
+         aus der <b>inländischen Reserve</b>. Der <a href="artikel.html">Erklärtext</a> führt in
+         fünf Minuten durch die Zahlen.</p>
+      <p class="source">Zahlenstand: Modell v2.2 (2026). Basisjahr 2025: BMWET/Statistik Austria.
+         Wetter: ERA5/Open-Meteo, 1995–2024, 9 Standorte. <a href="https://github.com/blurbler2/wir-retten-oesterreich/blob/main/03_Modell/annahmen.yaml">Annahmen</a>.</p>
     </div>
     <div class="context-facts">
       <div><b>23 TWh</b><span>Winterlücke</span></div>
@@ -256,6 +275,8 @@
       <h2 id="gloss">Abkürzungen, kurz erklärt</h2>
       <p class="sub">Kurzdefinitionen.</p>
       <dl>
+        <dt>Adäquanz</dt>
+        <dd>Fachbegriff für die Frage, ob Erzeugung, Speicher und Importe die Last in jeder Stunde decken (engl. <i>resource adequacy</i>).</dd>
         <dt><abbr title="Loss of Load Expectation">LOLE</abbr></dt>
         <dd>Loss of Load Expectation: Stunden pro Jahr, in denen die Last nicht vollständig gedeckt ist. Standard hier: <b>≤ 3 h/a</b>.</dd>
         <dt><abbr title="Expected Energy Not Served">EENS</abbr></dt>
@@ -270,6 +291,8 @@
         <dd>Photovoltaik: Strom aus Solarzellen, in TWh Jahreserzeugung.</dd>
         <dt>H₂</dt>
         <dd>Wasserstoff. Hier: Speichermenge in TWh, nicht der gesamte Jahresbedarf.</dd>
+        <dt>Wetterjahr</dt>
+        <dd>Ein historisches Jahr mit stündlichen Wetterdaten, das als ein möglicher Verlauf durchgerechnet wird. 30 Jahre = 30 Verläufe, kein Mittelwert.</dd>
         <dt>GW / TWh</dt>
         <dd>GW = Leistung (wie schnell); TWh = Energie (wie viel über ein Jahr). 1 GW ein Jahr lang ≈ 8,76 TWh.</dd>
       </dl>
